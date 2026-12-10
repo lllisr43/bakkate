@@ -162,7 +162,12 @@ function applyTheme() {
 matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', applyTheme);
 
 function inRange(e, from, to) { return parse(e.start) <= to && parse(e.end || e.start) >= from; }
-function byRegion(e) { return S.region === '전체' || (e.region || '').indexOf(S.region) === 0; }
+function regionKey(r) {
+  let s = String(r || '').split(' ')[0].replace(/(특별시|광역시|특별자치시|특별자치도)$/, '');
+  if (/도$/.test(s)) s = s.length === 4 ? s[0] + s[2] : s.slice(0, -1);
+  return s;
+}
+function byRegion(e) { return S.region === '전체' || regionKey(e.region || e.address) === S.region; }
 function dayEvents(ds, withCat = true) {
   const day = parse(ds);
   let list = S.events.filter(e => inRange(e, day, day) && byRegion(e) && (!withCat || S.cat === '전체' || cat(e) === S.cat));
@@ -172,7 +177,7 @@ function dayEvents(ds, withCat = true) {
 }
 function regions() {
   const set = {};
-  S.events.forEach(e => { const r = (e.region || '').split(' ')[0].replace(/(특별시|광역시|특별자치시|특별자치도|도)$/, ''); if (r) set[r] = (set[r] || 0) + 1; });
+  S.events.forEach(e => { const r = regionKey(e.region || e.address); if (r) set[r] = (set[r] || 0) + 1; });
   return Object.keys(set).sort((a, b) => set[b] - set[a]);
 }
 function whenParts(e) {
