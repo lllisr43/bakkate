@@ -442,12 +442,37 @@ def merge(all_events):
     return out
 
 
+def refresh_sheet_only(a):
+    url = os.environ.get("SHEET_CSV_URL", "").strip()
+    if not url:
+        print("SHEET_CSV_URL 없음 - 건너뜀")
+        return 0
+    try:
+        payload = json.load(open(a.out, encoding="utf-8"))
+    except Exception:
+        print("기존 events.json이 없어 건너뜀")
+        return 0
+    start, end = TODAY, TODAY + dt.timedelta(days=a.days)
+    fresh = fetch_sheet(url, start, end)
+    others = [e for e in payload.get("events", []) if e.get("source") != "직접 등록"]
+    events = merge(fresh + others)
+    payload.update(events=events, count=len(events))
+    payload.setdefault("sources", {})["직접 등록"] = f"{len(fresh)}건"
+    with open(a.out, "w", encoding="utf-8") as f:
+        json.dump(payload, f, ensure_ascii=False, indent=1)
+    print(f"직접 등록 {len(fresh)}건 반영, 전체 {len(events)}건")
+    return 0
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="바까테 전국 행사 수집기")
     ap.add_argument("--days", type=int, default=60, help="오늘부터 며칠 뒤까지 모을지 (기본 60)")
     ap.add_argument("--out", default="events.json")
     ap.add_argument("--kopis-geo", action="store_true", help="KOPIS 공연의 위치·가격까지 가져오기 (호출 많음)")
+    ap.add_argument("--only-sheet", action="store_true", help="기존 파일은 두고 주최자 직접 등록 행사만 새로 반영 (매시간용)")
     a = ap.parse_args(argv)
+    if a.only_sheet:
+        return refresh_sheet_only(a)
 
     start, end = TODAY, TODAY + dt.timedelta(days=a.days)
     keys = {k: os.environ.get(k, "").strip() for k in ("SEOUL_API_KEY", "KOPIS_API_KEY", "TOUR_API_KEY", "SHEET_CSV_URL")}

@@ -138,7 +138,7 @@ const SAMPLE = (() => {
 const S = {
   events: [], sample: false, updated: '', tab: 'home', cat: '전체', region: '전체',
   calMonth: null, calDay: null, savedTab: 'up', sheet: null, limit: 20,
-  saved: new Set(load('bk_saved', [])), rsvps: load('bk_rsvps', []), theme: load('bk_theme', 'system'), pos: null
+  saved: new Set(load('bk_saved', [])), rsvps: load('bk_rsvps', []), host: load('bk_host', null), hostData: null, theme: load('bk_theme', 'system'), pos: null
 };
 function load(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
 function store(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
@@ -325,7 +325,7 @@ function rsvpDone(r, e) {
 }
 function registerView() {
   const t = iso(new Date());
-  return '<div class="bar"><button class="iconbtn" data-act="close" aria-label="닫기">' + svg(P.x, 2.2) + '</button></div>' +
+  return '<div class="bar"><button class="iconbtn" data-act="host" aria-label="뒤로">' + svg(P.back, 2.2) + '</button></div>' +
     '<div class="hero" style="padding-bottom:10px"><h1>어떤 행사를 여시나요?</h1><span style="align-self:flex-start;background:var(--tint);color:var(--blue);border-radius:10px;padding:6px 10px;font-size:13px;font-weight:700">지금은 등록 수수료 0원이에요</span></div>' +
     '<form class="form" id="reg-form"><label>행사 이름<input name="title" required maxlength="100" placeholder="예) 성수 빈티지 플리마켓"></label>' +
     '<label>종류<select name="category">' + ['팝업', '마켓', '공연', '전시', '러닝', '기타'].map(c => '<option>' + c + '</option>').join('') + '</select></label>' +
@@ -335,15 +335,82 @@ function registerView() {
     '<label>가격 (유료일 때)<input name="price" maxlength="50" placeholder="예) 1만 원"></label>' +
     '<label>소개<textarea name="desc" maxlength="1000" placeholder="어떤 행사인지 짧게 알려주세요"></textarea></label>' +
     '<label>포스터 이미지 주소<input name="poster" type="url" maxlength="500" placeholder="https://"></label>' +
-    '<label>연락처 (공개되지 않아요)<input name="contact" required maxlength="100" placeholder="전화번호나 이메일"></label>' +
-    '<p style="margin:0;font-size:13px;line-height:1.6;color:var(--sub)">확인 후 24시간 안에 앱에 올라가요.</p>' +
+    '<p style="margin:0;font-size:13px;line-height:1.6;color:var(--sub)">' + esc(S.host ? S.host.name : '') + ' 이름으로 등록돼요. 앱에는 1시간 안에 올라가고, 운영 원칙에 맞지 않으면 내려갈 수 있어요.</p>' +
     '<button class="btn blue" type="submit">무료로 등록하기</button></form>';
+}
+const ST = { '승인': ['var(--tint)', 'var(--blue)', '공개 중'], '검토 중': ['#FFF4D6', '#8A5A00', '검토 중'], '반려': ['#FFECE5', '#B3401A', '반려'], '취소': ['var(--bg)', 'var(--sub)', '취소함'],
+  '신청': ['#FFF4D6', '#8A5A00', '신청'], '확정': ['var(--tint)', 'var(--blue)', '확정'], '입장': ['#E3F7EA', '#1A7A3D', '입장'] };
+function badge(s) { const c = ST[s] || ['var(--bg)', 'var(--sub)', s || '-']; return '<span style="flex-shrink:0;background:' + c[0] + ';color:' + c[1] + ';border-radius:8px;padding:4px 8px;font-size:12px;font-weight:700">' + esc(c[2]) + '</span>'; }
+const back = (act) => '<div class="bar"><button class="iconbtn" data-act="' + act + '" aria-label="뒤로">' + svg(P.back, 2.2) + '</button></div>';
+function hostGate() {
+  return back('close') + '<div class="hero"><span style="font-size:14px;font-weight:700;color:var(--blue)">바까테 주최자</span><h1>행사를 여는 분만<br>등록할 수 있어요</h1>' +
+    '<span style="font-size:15px;line-height:1.6;color:var(--sub)">아무나 행사를 올리면 사용자가 피해를 볼 수 있어서, 확인을 거친 주최자만 등록할 수 있게 했어요. 승인되면 이메일로 로그인 코드를 보내드려요.</span></div>' +
+    '<form class="form" id="host-login"><label>이메일<input name="email" type="email" required autocomplete="email" maxlength="100"></label>' +
+    '<label>로그인 코드<input name="code" required minlength="8" maxlength="8" autocomplete="one-time-code" placeholder="메일로 받은 8자리" style="text-transform:uppercase;letter-spacing:2px"></label>' +
+    '<button class="btn blue" type="submit">주최자 로그인</button></form><div class="gap"></div>' +
+    '<div class="form" style="padding-top:20px"><div style="display:flex;flex-direction:column;gap:4px"><b style="font-size:17px">처음이신가요?</b><span style="font-size:14px;color:var(--sub)">주최자 신청 후 확인까지 보통 1~2일 걸려요.</span></div>' +
+    '<button class="btn gray" data-act="host-apply">주최자 신청하기</button></div>';
+}
+function hostApplyView() {
+  return back('host') + '<div class="hero" style="padding-bottom:6px"><h1>주최자 신청</h1><span style="font-size:15px;color:var(--sub);line-height:1.6">실제로 행사를 여는 분인지 확인하는 데 쓰여요. 활동 링크를 넣어주시면 빨리 확인할 수 있어요.</span></div>' +
+    '<form class="form" id="host-apply"><label>주최자명 (상호, 팀, 단체 이름)<input name="name" required maxlength="60" placeholder="예) 성수 빈티지 마켓"></label>' +
+    '<div class="two"><label>담당자 이름<input name="person" required maxlength="30" autocomplete="name"></label><label>연락처<input name="phone" required maxlength="30" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000"></label></div>' +
+    '<label>이메일 (로그인 코드를 받아요)<input name="email" type="email" required maxlength="100" autocomplete="email"></label>' +
+    '<label>활동 링크 (인스타그램, 홈페이지 등)<input name="link" type="url" maxlength="300" placeholder="https://"></label>' +
+    '<label>사업자등록번호 (있으면)<input name="biz" maxlength="20" inputmode="numeric" placeholder="000-00-00000"></label>' +
+    '<label>어떤 행사를 여시나요?<textarea name="about" maxlength="500" placeholder="예) 매달 둘째 주 토요일 성수동에서 빈티지 마켓을 열어요"></textarea></label>' +
+    '<p style="margin:0;font-size:13px;line-height:1.6;color:var(--sub)">신청 정보는 주최자 확인에만 쓰고, 연락처와 이메일은 공개되지 않아요.</p>' +
+    '<button class="btn blue" type="submit">신청하기</button></form>';
+}
+function hostSent(already, status) {
+  return back('close') + '<div class="hero" style="align-items:center;text-align:center;padding-top:48px"><span style="width:72px;height:72px;border-radius:50%;background:var(--tint);color:var(--blue);display:flex;align-items:center;justify-content:center">' + svg('<path d="M5 12l5 5 9-10"/>', 2.8) + '</span>' +
+    '<h1>' + (already ? '이미 신청한 이메일이에요' : '신청했어요') + '</h1><span style="font-size:15px;line-height:1.6;color:var(--sub)">' + (status === '승인' ? '이미 승인됐어요. 메일로 받은 코드로 로그인해 주세요.' : '확인이 끝나면 이메일로 로그인 코드를 보내드려요. 보통 1~2일 걸려요.') + '</span></div>' +
+    '<div class="actions"><button class="btn blue" data-act="host">확인</button></div>';
+}
+function hostHome() {
+  const D = S.hostData;
+  if (!D) return back('close') + '<div class="empty" style="padding-top:80px">불러오는 중…</div>';
+  const t0 = iso(new Date());
+  const cnt = (id) => D.rsvps.filter(r => r.eventId === id && r.status !== '취소');
+  const up = D.events.filter(e => (e.end || e.start) >= t0 && e.status !== '취소'), past = D.events.filter(e => !((e.end || e.start) >= t0 && e.status !== '취소'));
+  const people = up.reduce((s, e) => s + cnt(e.id).reduce((a, r) => a + r.people, 0), 0);
+  const li = (e) => '<button class="row" data-hev="' + esc(e.id) + '"><span class="when"><small>' + esc(md(e.start).split(' ')[0]) + '</small><b>' + esc(String(parse(e.start).getDate())) + '</b></span><span class="vline"></span>' +
+    '<span class="rbody"><span class="t">' + esc(e.title) + '</span><span class="s">신청 ' + cnt(e.id).length + '건 · ' + cnt(e.id).reduce((a, r) => a + r.people, 0) + '명</span></span>' + badge(e.status) + '</button>';
+  return '<div class="bar"><button class="iconbtn" data-act="close" aria-label="닫기">' + svg(P.x, 2.2) + '</button><button class="chip sm" data-act="host-logout" style="margin:6px 8px 0 0">로그아웃</button></div>' +
+    '<div class="hero" style="padding-bottom:16px"><span style="font-size:14px;font-weight:700;color:var(--blue)">주최자 모드</span><h1>' + esc(D.host.name) + '</h1></div>' +
+    '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0 20px 16px">' +
+    '<div style="background:var(--bg);border-radius:18px;padding:16px"><span style="font-size:13px;color:var(--sub)">다가오는 행사</span><b style="display:block;font-size:26px;margin-top:4px">' + up.length + '개</b></div>' +
+    '<div style="background:var(--bg);border-radius:18px;padding:16px"><span style="font-size:13px;color:var(--sub)">신청 인원</span><b style="display:block;font-size:26px;margin-top:4px">' + people + '명</b></div></div>' +
+    '<div style="display:flex;gap:8px;padding:0 20px 20px"><button class="btn blue" data-act="register" style="min-height:52px;font-size:16px">새 행사 등록</button><button class="btn gray" data-act="checkin" style="min-height:52px;font-size:16px">입장 확인</button></div>' +
+    '<div class="gap"></div><div class="sec">다가오는 행사</div><div style="padding:4px 8px">' + (up.length ? up.map(li).join('') : '<div class="empty">아직 등록한 행사가 없어요</div>') + '</div>' +
+    (past.length ? '<div class="sec">지난 행사·취소</div><div style="padding:4px 8px 24px">' + past.map(li).join('') + '</div>' : '');
+}
+function hostEvent(id) {
+  const D = S.hostData, e = D.events.find(x => x.id === id);
+  if (!e) return hostHome();
+  const rs = D.rsvps.filter(r => r.eventId === id);
+  const total = rs.filter(r => r.status !== '취소').reduce((a, r) => a + r.people, 0);
+  return back('host') + '<div class="hero" style="padding-bottom:12px">' + badge(e.status) + '<h1>' + esc(e.title) + '</h1><span style="font-size:15px;color:var(--sub)">' + esc(md(e.start) + (e.end && e.end !== e.start ? ' – ' + md(e.end) : '') + (e.time ? ' · ' + e.time : '') + ' · ' + (e.place || '')) + '</span>' +
+    (e.status === '반려' && e.memo ? '<span style="font-size:14px;color:#B3401A">반려 사유: ' + esc(e.memo) + '</span>' : '') + '</div>' +
+    '<div class="gap"></div><div class="sec">신청자 ' + rs.length + '건 · ' + total + '명</div><div style="padding:4px 12px 8px">' +
+    (rs.length ? rs.map(r => '<div style="display:flex;flex-direction:column;gap:10px;padding:14px 12px;border-bottom:1px solid var(--line)"><div style="display:flex;align-items:center;gap:10px"><span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px">' +
+      '<b style="font-size:16px">' + esc(r.name) + ' · ' + r.people + '명</b><span style="font-size:13px;color:var(--sub)">' + esc(r.code) + ' · <a style="color:var(--blue)" href="tel:' + esc(String(r.contact).replace(/[^0-9+]/g, '')) + '">' + esc(r.contact) + '</a>' + (r.memo ? ' · ' + esc(r.memo) : '') + '</span></span>' + badge(r.status) + '</div>' +
+      (r.status === '신청' || r.status === '확정' ? '<div style="display:flex;gap:6px">' + (r.status === '신청' ? '<button class="chip sm" data-rs="' + esc(r.code) + '" data-to="확정">확정</button>' : '') +
+        '<button class="chip sm" data-rs="' + esc(r.code) + '" data-to="입장">입장 처리</button><button class="chip sm" data-rs="' + esc(r.code) + '" data-to="취소">취소</button></div>' : '') + '</div>').join('')
+      : '<div class="empty">아직 신청한 사람이 없어요</div>') + '</div>' +
+    (e.status === '승인' || e.status === '검토 중' ? '<div style="padding:16px 20px 32px"><button class="btn gray" data-act="ev-cancel" data-id="' + esc(e.id) + '" style="min-height:50px;font-size:15px;color:#B3401A">' + (S.sheet.confirm ? '한 번 더 누르면 행사가 취소돼요' : '행사 취소하기') + '</button></div>' : '');
+}
+function checkinView() {
+  const r = S.sheet.result;
+  return back('host') + '<div class="hero" style="padding-bottom:6px"><h1>입장 확인</h1><span style="font-size:15px;color:var(--sub)">참가자가 보여주는 신청번호를 입력하세요.</span></div>' +
+    '<form class="form" id="checkin"><label>신청번호<input name="code" required maxlength="8" autocomplete="off" placeholder="BK-XXXXX" style="text-transform:uppercase;letter-spacing:2px;font-size:20px"></label><button class="btn blue" type="submit">입장 처리</button></form>' +
+    (r ? '<div style="margin:0 24px;padding:20px;border-radius:20px;background:' + (r.ok ? '#E3F7EA;color:#1A7A3D' : '#FFECE5;color:#B3401A') + '"><b style="font-size:18px">' + esc(r.ok ? r.rsvp.name + ' · ' + r.rsvp.people + '명 입장 완료' : r.error) + '</b></div>' : '');
 }
 function settingsView() {
   return '<div class="bar"><button class="iconbtn" data-act="close" aria-label="뒤로">' + svg(P.back, 2.2) + '</button></div>' +
     '<div class="hero" style="padding-bottom:8px"><h1>설정</h1></div><section class="card" style="background:var(--bg)"><h2 style="font-size:13px;color:var(--sub)">화면 테마</h2>' +
     [['system','기기 설정 따르기'],['light','라이트 모드'],['dark','다크 모드']].map(([k, l]) => '<button class="opt" data-theme-set="' + k + '"><span style="flex:1;font-size:16px;font-weight:600">' + l + '</span><span class="radio' + (S.theme === k ? ' on' : '') + '"></span></button>').join('') +
-    '</section><div class="src" style="line-height:1.7">행사 정보는 서울시 문화행사 정보, 공연예술통합전산망(KOPIS), 한국관광공사 TourAPI, 주최자 직접 등록을 모아 보여줘요. 각 행사의 출처는 상세 화면 아래에 있어요.</div>';
+    '</section><button class="promo" data-act="host" style="margin-top:4px"><span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:16px;font-weight:700">주최자 모드</span><span style="font-size:13px;color:var(--sub)">행사 등록, 신청자 관리, 입장 확인</span></span><span class="cta">열기</span></button><div class="src" style="line-height:1.7">행사 정보는 서울시 문화행사 정보, 공연예술통합전산망(KOPIS), 한국관광공사 TourAPI, 주최자 직접 등록을 모아 보여줘요. 각 행사의 출처는 상세 화면 아래에 있어요.</div>';
 }
 
 /* ---------- 그리기 ---------- */
@@ -356,8 +423,9 @@ function render() {
     '<button data-tab="' + k + '" class="' + (S.tab === k ? 'on' : '') + '"' + (S.tab === k ? ' aria-current="page"' : '') + '>' + svg(p, S.tab === k ? 2.4 : 2) + l + '</button>').join('') + '</nav>';
   if (S.sheet) {
     const body = S.sheet.type === 'event' ? detail(S.sheet.e) : S.sheet.type === 'rsvp' ? rsvpView(S.sheet.e) : S.sheet.type === 'done' ? rsvpDone(S.sheet.r, S.sheet.e)
-      : S.sheet.type === 'register' ? registerView() : settingsView();
-    const key = S.sheet.type + (S.sheet.e ? S.sheet.e.id : '');
+      : S.sheet.type === 'register' ? registerView() : S.sheet.type === 'host' ? (S.host ? hostHome() : hostGate()) : S.sheet.type === 'host-apply' ? hostApplyView()
+      : S.sheet.type === 'host-sent' ? hostSent(S.sheet.already, S.sheet.status) : S.sheet.type === 'host-event' ? hostEvent(S.sheet.id) : S.sheet.type === 'checkin' ? checkinView() : settingsView();
+    const key = S.sheet.type + (S.sheet.e ? S.sheet.e.id : '') + (S.sheet.id || '');
     html += '<div class="sheet' + (key !== lastSheet ? ' anim' : '') + '" role="dialog" aria-modal="true">' + body + '</div>';
     lastSheet = key;
   } else { lastSheet = '';
@@ -386,11 +454,25 @@ function send(obj) {
   // Apps Script는 다른 도메인이라 응답을 읽지 않고 보내기만 해요 (no-cors)
   return fetch(CONFIG.REGISTER_URL, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(obj) }).then(() => true);
 }
+async function api(obj) {
+  if (!CONFIG.REGISTER_URL) return { ok: false, error: '아직 서버 주소가 연결되지 않았어요' };
+  if (S.host) obj = Object.assign({ email: S.host.email, code: S.host.code }, obj);
+  try {
+    const r = await fetch(CONFIG.REGISTER_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(obj) });
+    return await r.json();
+  } catch (x) { return { ok: false, error: '연결이 불안정해요. 잠시 후 다시 시도해 주세요' }; }
+}
+async function loadHost(quiet) {
+  const r = await api({ type: 'hostLogin' });
+  if (r.ok) { S.hostData = r; S.host.name = r.host.name; store('bk_host', S.host); }
+  else if (!quiet) { toast(r.error); if (/승인|코드|로그인/.test(r.error || '')) { S.host = null; store('bk_host', null); } }
+  render();
+}
 function code() { const c = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let s = 'BK-'; for (let i = 0; i < 5; i++) s += c[Math.floor(Math.random() * c.length)]; return s; }
-function toast(t) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 2200); }
+function toast(t) { document.querySelectorAll('.toast').forEach(x => x.remove()); const d = document.createElement('div'); d.setAttribute('role', 'status'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 2200); }
 
 document.addEventListener('click', async (ev) => {
-  const b = ev.target.closest('[data-tab],[data-cat],[data-open],[data-act],[data-day],[data-mon],[data-st],[data-theme-set]');
+  const b = ev.target.closest('[data-hev],[data-rs],[data-tab],[data-cat],[data-open],[data-act],[data-day],[data-mon],[data-st],[data-theme-set]');
   if (!b) return;
   const d = b.dataset;
   if (d.tab) { S.tab = d.tab; S.sheet = null; scrollTo(0, 0); }
@@ -414,7 +496,17 @@ document.addEventListener('click', async (ev) => {
   }
   else if (d.act === 'more') S.limit += 20;
   else if (d.act === 'settings') S.sheet = { type: 'settings' };
-  else if (d.act === 'register') S.sheet = { type: 'register' };
+  else if (d.act === 'register') { if (!S.host) { S.sheet = { type: 'host' }; toast('승인된 주최자만 등록할 수 있어요'); } else S.sheet = { type: 'register' }; }
+  else if (d.act === 'host') { S.sheet = { type: 'host' }; if (S.host) loadHost(); }
+  else if (d.act === 'host-apply') S.sheet = { type: 'host-apply' };
+  else if (d.act === 'host-logout') { S.host = null; S.hostData = null; store('bk_host', null); S.sheet = { type: 'host' }; toast('로그아웃했어요'); }
+  else if (d.act === 'checkin') S.sheet = { type: 'checkin' };
+  else if (d.hev) S.sheet = { type: 'host-event', id: d.hev };
+  else if (d.rs) { const r = await api({ type: 'rsvpStatus', rsvpCode: d.rs, status: d.to }); if (r.ok) { toast(d.to + ' 처리했어요'); await loadHost(true); } else toast(r.error); }
+  else if (d.act === 'ev-cancel') {
+    if (!S.sheet.confirm) S.sheet.confirm = true;
+    else { const r = await api({ type: 'eventCancel', eventId: d.id }); if (r.ok) { toast('행사를 취소했어요'); S.sheet = { type: 'host' }; await loadHost(true); } else toast(r.error); }
+  }
   else if (d.act === 'save') { const id = S.sheet.e.id; S.saved.has(id) ? S.saved.delete(id) : S.saved.add(id); store('bk_saved', [...S.saved]); toast(S.saved.has(id) ? '저장했어요' : '저장을 취소했어요'); }
   else if (d.act === 'share') {
     const e = S.sheet.e, text = e.title + ' · ' + dateText(e) + ' · ' + (e.place || '');
@@ -442,16 +534,31 @@ document.addEventListener('submit', async (ev) => {
     } catch (x) { btn.disabled = false; btn.textContent = people + '명 신청하기'; toast('보내지 못했어요. 다시 시도해 주세요'); }
     return;
   }
-  if (ev.target.id !== 'reg-form') return;
+  const id = ev.target.id;
+  if (['reg-form', 'host-login', 'host-apply', 'checkin'].indexOf(id) < 0) return;
   ev.preventDefault();
   const f = Object.fromEntries(new FormData(ev.target).entries());
+  const btn = ev.target.querySelector('button[type=submit]'), label = btn.textContent; btn.disabled = true; btn.textContent = '보내는 중…';
+  const done = () => { btn.disabled = false; btn.textContent = label; };
+  if (id === 'host-login') {
+    S.host = { email: f.email.trim().toLowerCase(), code: f.code.trim().toUpperCase(), name: '' };
+    const r = await api({ type: 'hostLogin' });
+    if (!r.ok) { S.host = null; done(); return toast(r.error); }
+    S.host.name = r.host.name; S.hostData = r; store('bk_host', S.host); render(); return toast(r.host.name + ' 님, 반가워요');
+  }
+  if (id === 'host-apply') {
+    const r = await api({ type: 'hostApply', name: f.name, person: f.person, phone: f.phone, email: f.email, link: f.link, biz: f.biz, about: f.about });
+    if (!r.ok) { done(); return toast(r.error); }
+    S.sheet = { type: 'host-sent', already: !!r.already, status: r.status }; return render();
+  }
+  if (id === 'checkin') {
+    const c = f.code.trim().toUpperCase(), r = await api({ type: 'rsvpStatus', rsvpCode: /^BK-/.test(c) ? c : 'BK-' + c, status: '입장' });
+    S.sheet = { type: 'checkin', result: r }; if (r.ok) loadHost(true); return render();
+  }
   if (!f.end || f.end < f.start) f.end = f.start;
-  if (!CONFIG.REGISTER_URL) { toast('아직 등록 주소가 연결되지 않았어요'); return; }
-  const btn = ev.target.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = '보내는 중…';
-  try {
-    await send(Object.assign({ type: 'event' }, f));
-    S.sheet = null; render(); toast('접수했어요. 확인 후 올라가요');
-  } catch (x) { btn.disabled = false; btn.textContent = '무료로 등록하기'; toast('보내지 못했어요. 다시 시도해 주세요'); }
+  const r = await api(Object.assign({ type: 'event' }, f));
+  if (!r.ok) { done(); return toast(r.error); }
+  S.sheet = { type: 'host' }; await loadHost(true); toast('등록했어요. 1시간 안에 앱에 올라가요');
 });
 
 async function boot() {
