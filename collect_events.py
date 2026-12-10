@@ -237,7 +237,9 @@ def fetch_tour(key, start, end, rows=100, max_pages=100):
                                     "eventStartDate": start.strftime("%Y%m%d"), "eventEndDate": end.strftime("%Y%m%d"),
                                     "numOfRows": rows, "pageNo": page, "arrange": "C"})
         # 공공데이터포털 키는 이미 인코딩된 형태일 수 있어 직접 붙임
-        data = json.loads(http_get(f"{TOUR}?serviceKey={key}&{q}"))
+        # Encoding 키(%가 들어 있음)는 그대로, Decoding 키는 인코딩해서 붙임
+        k = key if "%" in key else urllib.parse.quote(key, safe="")
+        data = json.loads(http_get(f"{TOUR}?serviceKey={k}&{q}"))
         items, total = parse_tour(data)
         out.extend(items)
         if page * rows >= total or not items:
@@ -358,6 +360,9 @@ def main(argv=None):
     for name, env, fn in jobs:
         if not keys[env]:
             report[name] = "키 없음 - 건너뜀"
+            continue
+        if env != "SHEET_CSV_URL" and keys[env].lower().startswith("http"):
+            report[name] = f"실패: {env}에 주소가 들어 있어요. 인증키 값만 넣어 주세요"
             continue
         try:
             got = fn(keys[env])
