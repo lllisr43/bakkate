@@ -227,7 +227,8 @@ def add_kopis_geo(key, events):
 
 # ---------- 3) 한국관광공사 TourAPI 축제 ----------
 
-TOUR = "https://apis.data.go.kr/B551011/KorService2/searchFestival2"
+TOUR_BASE = "https://apis.data.go.kr/B551011/KorService2"
+TOUR = TOUR_BASE + "/searchFestival2"
 
 
 def fetch_tour(key, start, end, rows=100, max_pages=100):
@@ -238,15 +239,76 @@ def fetch_tour(key, start, end, rows=100, max_pages=100):
                                     "numOfRows": rows, "pageNo": page, "arrange": "C"})
         # 공공데이터포털 키는 이미 인코딩된 형태일 수 있어 직접 붙임
         # Encoding 키(%가 들어 있음)는 그대로, Decoding 키는 인코딩해서 붙임
-        k = key if "%" in key else urllib.parse.quote(key, safe="")
-        data = json.loads(http_get(f"{TOUR}?serviceKey={k}&{q}"))
+        data = json.loads(http_get(f"{TOUR}?serviceKey={tour_key(key)}&{q}"))
         items, total = parse_tour(data)
         out.extend(items)
         if page * rows >= total or not items:
             break
         page += 1
         time.sleep(0.2)
+    add_tour_details(key, out)
     return out
+
+
+def tour_key(key):
+    # Encoding 키(%가 들어 있음)는 그대로, Decoding 키는 인코딩해서 붙임
+    return key if "%" in key else urllib.parse.quote(key, safe="")
+
+
+def clean_html(v):
+    """TourAPI 글에 섞인 <br>, 링크 태그 등을 정리해 일반 글로 바꿈"""
+    import html as _h
+    if not v:
+        return None
+    v = re.sub(r"(?i)<br\s*/?>", "\n", str(v))
+    v = re.sub(r"<[^>]+>", "", v)
+    v = _h.unescape(v)
+    v = re.sub(r"[ \t]+", " ", v)
+    v = re.sub(r"\n\s*\n+", "\n", v).strip()
+    return v or None
+
+
+def first_link(v):
+    m = re.search(r'href=["\']?(https?://[^"\' >]+)', str(v or "")) or re.search(r"(https?://[^\s<\"']+)", str(v or ""))
+    return m.group(1) if m else None
+
+
+def tour_item(data):
+    items = ((data.get("response") or {}).get("body") or {}).get("items") or {}
+    it = items.get("item") if isinstance(items, dict) else None
+    if isinstance(it, list):
+        it = it[0] if it else None
+    return it or {}
+
+
+def add_tour_details(key, events):
+    """행사마다 소개글·시간·요금·주최·문의·홈페이지를 채움 (행사당 2번 호출)"""
+    base = {"MobileOS": "ETC", "MobileApp": "bakkate", "_type": "json"}
+    for e in events:
+        cid = e.get("_tour_id")
+        if not cid:
+            continue
+        try:
+            q = urllib.parse.urlencode({**base, "contentId": cid})
+            c = tour_item(json.loads(http_get(f"{TOUR_BASE}/detailCommon2?serviceKey={tour_key(key)}&{q}")))
+            q = urllib.parse.urlencode({**base, "contentId": cid, "contentTypeId": 15})
+            d = tour_item(json.loads(http_get(f"{TOUR_BASE}/detailIntro2?serviceKey={tour_key(key)}&{q}")))
+        except Exception as ex:
+            print(f"  관광공사 상세 건너뜀 {cid}: {ex}", file=sys.stderr)
+            continue
+        e["description"] = clean_html(c.get("overview"))
+        e["time"] = clean_html(d.get("playtime"))
+        fee = clean_html(d.get("usetimefestival"))
+        if fee:
+            e["price"] = fee
+            e["is_free"] = True if re.fullmatch(r"(무료|무료입장|무료 관람|무료\s*\(.*\))", fee) else (False if re.search(r"\d", fee) else None)
+        e["place"] = clean_html(d.get("eventplace")) or e.get("place")
+        e["program"] = clean_html(d.get("program"))
+        e["host"] = clean_html(d.get("sponsor1"))
+        e["tel"] = clean_html(d.get("sponsor1tel")) or clean_html(c.get("tel"))
+        e["age"] = clean_html(d.get("agelimit"))
+        e["url"] = first_link(d.get("eventhomepage")) or first_link(c.get("homepage"))
+        time.sleep(0.1)
 
 
 def parse_tour(data):
@@ -269,6 +331,7 @@ def parse_tour(data):
             lat=lat, lng=lng,
             image=it.get("firstimage") or None,
             attribution="출처: 한국관광공사 (TourAPI)",
+            _tour_id=str(it.get("contentid") or "") or None,
         ))
     return out, int(body.get("totalCount") or 0)
 
@@ -338,6 +401,7 @@ def merge(all_events):
     out = list(by_key.values())
     for e in out:
         e.pop("_kopis_id", None)
+        e.pop("_tour_id", None)
     out.sort(key=lambda e: (e["start"], e["title"]))
     return out
 

@@ -94,7 +94,9 @@ nav.tabs button.on{color:var(--text);font-weight:700}
 .hero h1{margin:0;font-size:26px;line-height:1.35;font-weight:800;letter-spacing:-.6px}
 .gap{height:12px;background:var(--bg)}
 .kv{padding:20px 24px;display:flex;flex-direction:column;gap:16px;font-size:15px}
-.kv div{display:flex;justify-content:space-between;gap:20px}.kv div span:first-child{color:var(--sub);flex-shrink:0}.kv div span:last-child{text-align:right;font-weight:500;word-break:keep-all}
+.kv div{display:flex;justify-content:space-between;gap:20px}.kv div span:first-child{color:var(--sub);flex-shrink:0}.kv div span:last-child{text-align:right;font-weight:500;word-break:keep-all;overflow-wrap:anywhere;min-width:0;white-space:pre-line}
+.sec{padding:20px 24px 4px;font-size:17px;font-weight:700}
+.sheet{overflow-x:hidden}
 .desc{padding:20px 24px;font-size:15px;line-height:1.7;color:var(--icon);white-space:pre-line}
 .src{padding:4px 24px 24px;font-size:12px;color:var(--sub)}
 .actions{position:sticky;bottom:0;display:flex;gap:8px;padding:12px 20px calc(16px + env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--line)}
@@ -277,22 +279,27 @@ function savedView() {
 }
 function detail(e) {
   const c = CAT[cat(e)], img = safeUrl(e.image), url = safeUrl(e.url), saved = S.saved.has(e.id);
-  const rsvp = e.source === '직접 등록', mine = S.rsvps.find(r => r.id === e.id);
+  const rsvp = e.source === '직접 등록', mine = S.rsvps.find(r => r.id === e.id), book = e.source === 'KOPIS' && url;
   const q = encodeURIComponent(e.address || e.place || e.title);
   return '<div class="bar"><button class="iconbtn" data-act="close" aria-label="뒤로">' + svg(P.back, 2.2) + '</button><span style="display:flex"><button class="iconbtn" data-act="share" aria-label="공유">' + svg(P.share) + '</button></span></div>' +
     '<div class="hero">' + (img ? '<div class="img" style="background-image:url(&quot;' + esc(img) + '&quot;)" role="img" aria-label="행사 포스터"></div>' : '') +
     '<span style="align-self:flex-start;background:' + c[0] + ';color:' + c[1] + ';border-radius:999px;padding:5px 11px;font-size:13px;font-weight:700">' + esc(cat(e)) + '</span>' +
     '<h1>' + esc(e.title) + '</h1><span style="font-size:15px;color:var(--sub)">' + esc(e.place || e.region || '') + '</span></div><div class="gap"></div>' +
     '<div class="kv"><div><span>날짜</span><span>' + esc(dateText(e)) + '</span></div>' + (e.time ? '<div><span>시간</span><span>' + esc(e.time) + '</span></div>' : '') +
-    '<div><span>장소</span><span>' + esc(e.address || e.place || '정보 없음') + '</span></div><div><span>입장료</span><span style="color:var(--blue);font-weight:700">' + esc(priceText(e)) + '</span></div></div>' +
-    (e.description ? '<div class="gap"></div><div class="desc">' + esc(e.description) + '</div>' : '') +
+    '<div><span>장소</span><span>' + esc([e.place, e.address].filter((v, i, a) => v && a.indexOf(v) === i).join('\n') || '정보 없음') + '</span></div>' +
+    '<div><span>입장료</span><span style="color:var(--blue);font-weight:700">' + esc(priceText(e)) + '</span></div>' +
+    (e.age ? '<div><span>관람 나이</span><span>' + esc(e.age) + '</span></div>' : '') +
+    (e.host ? '<div><span>주최</span><span>' + esc(e.host) + '</span></div>' : '') +
+    (e.tel ? '<div><span>문의</span><span><a style="color:var(--blue)" href="tel:' + esc(String(e.tel).replace(/[^0-9+]/g, '')) + '">' + esc(e.tel) + '</a></span></div>' : '') + '</div>' +
+    (e.description ? '<div class="gap"></div><div class="sec">소개</div><div class="desc">' + esc(e.description) + '</div>' : '') +
+    (e.program ? '<div class="gap"></div><div class="sec">프로그램</div><div class="desc">' + esc(e.program) + '</div>' : '') +
     '<div class="gap"></div><div class="kv" style="gap:10px"><a class="btn gray" style="min-height:50px;font-size:15px" target="_blank" rel="noopener" href="https://map.naver.com/p/search/' + q + '">네이버 지도에서 길찾기</a>' +
-    (url && rsvp ? '<a class="btn gray" style="min-height:50px;font-size:15px" target="_blank" rel="noopener" href="' + esc(url) + '">원본 정보 보기</a>' : '') + '</div>' +
+    (url && (rsvp || !book) ? '<a class="btn gray" style="min-height:50px;font-size:15px" target="_blank" rel="noopener" href="' + esc(url) + '">공식 홈페이지</a>' : '') + '</div>' +
     '<div class="src">정보 출처: ' + esc(e.attribution || e.source || '') + '</div>' +
     '<div class="actions"><button class="btn gray" data-act="save" style="flex:0 0 96px">' + (saved ? '저장됨' : '저장') + '</button>' +
     (mine ? '<button class="btn blue" data-act="mine">신청 완료 · ' + esc(mine.code) + '</button>'
       : rsvp ? '<button class="btn blue" data-act="rsvp">참가 신청</button>'
-      : url ? '<a class="btn blue" data-act="book" target="_blank" rel="noopener" href="' + esc(url) + '">예매하기</a>'
+      : book ? '<a class="btn blue" data-act="book" target="_blank" rel="noopener" href="' + esc(url) + '">예매하기</a>'
       : '<button class="btn blue" data-act="share">친구에게 보내기</button>') + '</div>';
 }
 function rsvpView(e) {

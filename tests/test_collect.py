@@ -47,6 +47,10 @@ def fake_get(url, **kw):
         return KOPIS_LIST if "cpage=1&" in url else "<dbs></dbs>"
     if "searchFestival2" in url:
         return json.dumps(TOUR)
+    if "detailCommon2" in url:
+        return json.dumps({"response": {"body": {"items": {"item": [{"overview": "부산의 겨울 밤을 밝히는<br>빛 축제예요.", "homepage": '<a href="https://busan.example/light" target="_blank">홈페이지</a>', "tel": "051-000-0000"}]}}}})
+    if "detailIntro2" in url:
+        return json.dumps({"response": {"body": {"items": {"item": [{"playtime": "18:00~23:00", "usetimefestival": "무료", "sponsor1": "해운대구", "sponsor1tel": "051-111-1111", "eventplace": "해운대 해수욕장", "program": "점등식<br>버스킹", "agelimit": "전연령"}]}}}})
     if "output=csv" in url:
         return SHEET_CSV
     raise AssertionError(url)
@@ -66,6 +70,10 @@ def test_all():
 
     tour = ce.fetch_tour("K", S, E)
     assert tour[0]["category"] == "축제" and tour[0]["region"] == "부산광역시" and tour[0]["lat"] == 35.16
+    t0 = tour[0]
+    assert t0["description"] == "부산의 겨울 밤을 밝히는\n빛 축제예요." and t0["time"] == "18:00~23:00", t0
+    assert t0["is_free"] is True and t0["url"] == "https://busan.example/light" and t0["tel"] == "051-111-1111"
+    assert t0["place"] == "해운대 해수욕장" and t0["program"] == "점등식\n버스킹" and t0["host"] == "해운대구"
 
     merged = ce.merge(seoul + kopis + tour)
     assert len(merged) == 3, [m["title"] for m in merged]   # 사진전 중복 합쳐짐
