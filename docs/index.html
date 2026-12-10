@@ -247,7 +247,7 @@ function home() {
       pk.map(e => {
         const c = CAT[cat(e)], img = safeUrl(e.image);
         return '<button class="pick' + (img ? ' img' : '') + '" data-open="' + esc(e.id) + '" style="' + (img ? '--img:url(&quot;' + esc(img) + '&quot;)' : 'background:' + c[0] + ';color:' + c[1]) + '">' +
-          '<span style="display:flex;justify-content:space-between;align-items:flex-start"><span class="tag">' + esc(cat(e)) + '</span><span class="badge">' + esc(priceText(e)) + '</span></span>' +
+          '<span style="display:flex;justify-content:space-between;align-items:flex-start"><span class="tag">' + esc(cat(e)) + '</span>' + (e.is_free != null || e.price ? '<span class="badge">' + esc(priceText(e)) + '</span>' : '') + '</span>' +
           (img ? '' : '<span style="font-size:40px;font-weight:900;letter-spacing:-2px;line-height:1;opacity:.9">' + esc(e.time && e.start === ds ? whenParts(e)[1] : e.start < ds ? '진행 중' : '하루') + '</span>') +
           '<span><span class="ttl">' + esc(e.title) + '</span><span class="sm" style="display:block">' + esc(e.place || e.region || '') + '</span></span></button>';
       }).join('') + '</div>';
