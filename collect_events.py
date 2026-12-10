@@ -1,0 +1,384 @@
+#!/usr/bin/env python3
+"""바까테 행사 수집기
+
+공공 API 3곳에서 전국 행사를 모아 events.json 하나로 합칩니다.
+  1) 서울시 문화행사 정보 (서울 열린데이터광장)  - SEOUL_API_KEY
+  2) KOPIS 공연예술통합전산망 (전국 공연)        - KOPIS_API_KEY
+  3) 한국관광공사 TourAPI 축제 (전국 축제·행사)   - TOUR_API_KEY (공공데이터포털 인증키)
+
+키가 없는 소스는 건너뜁니다. 표준 라이브러리만 씁니다 (설치할 것 없음).
+
+사용:
+  SEOUL_API_KEY=... KOPIS_API_KEY=... TOUR_API_KEY=... python collect_events.py
+  python collect_events.py --days 60 --out events.json --kopis-geo
+"""
+import argparse
+import datetime as dt
+import json
+import os
+import re
+import sys
+import time
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+
+UA = {"User-Agent": "bakkate-collector/1.0"}
+TODAY = dt.date.today()
+
+
+# ---------- 공통 ----------
+
+def http_get(url, retries=3, timeout=20):
+    last = None
+    for i in range(retries):
+        try:
+            req = urllib.request.Request(url, headers=UA)
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.read().decode("utf-8", errors="replace")
+        except Exception as e:  # 네트워크 오류는 잠깐 쉬고 재시도
+            last = e
+            time.sleep(1.5 * (i + 1))
+    raise RuntimeError(f"요청 실패: {redact(url)} ({last})")
+
+
+def redact(url):
+    return re.sub(r"(service=|serviceKey=|:8088/)[^&/]+", r"\1***", url)
+
+
+def ymd(s):
+    """'2026.12.12', '20261212', '2026-12-12 00:00:00.0' -> '2026-12-12'"""
+    if not s:
+        return None
+    d = re.sub(r"[^0-9]", "", str(s))[:8]
+    if len(d) != 8:
+        return None
+    try:
+        return dt.date(int(d[:4]), int(d[4:6]), int(d[6:8])).isoformat()
+    except ValueError:
+        return None
+
+
+def to_float(v):
+    try:
+        f = float(str(v).strip())
+        return f if f != 0 else None
+    except (TypeError, ValueError):
+        return None
+
+
+def fix_latlng(a, b):
+    """두 값 중 위도(33~39)와 경도(124~132)를 골라 (lat, lng)로 돌려줌.
+    서울시 API는 LOT/LAT 이름이 실제 값과 뒤바뀐 경우가 있어 범위로 판별합니다."""
+    a, b = to_float(a), to_float(b)
+    if a is None or b is None:
+        return None, None
+    for lat, lng in ((a, b), (b, a)):
+        if 33 <= lat <= 39 and 124 <= lng <= 132:
+            return round(lat, 6), round(lng, 6)
+    return None, None
+
+
+CATEGORY_RULES = [
+    ("팝업", ["팝업"]),
+    ("마켓", ["마켓", "장터", "플리", "바자회", "시장"]),
+    ("러닝", ["러닝", "마라톤", "달리기", "런 ", "걷기"]),
+    ("전시", ["전시", "미술", "갤러리", "사진전", "박람회"]),
+    ("공연", ["공연", "콘서트", "뮤지컬", "연극", "국악", "클래식", "오페라", "무용", "대중음악", "서커스", "재즈", "독주", "음악"]),
+    ("축제", ["축제", "페스티벌", "festival"]),
+    ("체험", ["체험", "교육", "강좌", "클래스", "워크숍"]),
+]
+
+
+def guess_category(*texts):
+    t = " ".join(x for x in texts if x).lower()
+    for cat, words in CATEGORY_RULES:
+        if any(w.lower() in t for w in words):
+            return cat
+    return "기타"
+
+
+def event(**kw):
+    base = dict(id=None, source=None, title=None, category="기타", start=None, end=None,
+                place=None, address=None, region=None, lat=None, lng=None,
+                is_free=None, price=None, image=None, url=None, attribution=None,
+                time=None, description=None)
+    base.update(kw)
+    return base
+
+
+# ---------- 1) 서울시 문화행사 정보 ----------
+
+def fetch_seoul(key, start, end, page=1000):
+    out, s = [], 1
+    while True:
+        url = f"http://openapi.seoul.go.kr:8088/{key}/json/culturalEventInfo/{s}/{s + page - 1}/"
+        data = json.loads(http_get(url))
+        body = data.get("culturalEventInfo")
+        if not body:
+            msg = data.get("RESULT", {}).get("MESSAGE", "응답 형식 오류")
+            if s == 1:
+                raise RuntimeError(f"서울시 API: {msg}")
+            break
+        rows = body.get("row", [])
+        out.extend(parse_seoul_rows(rows, start, end))
+        total = int(body.get("list_total_count", 0))
+        s += page
+        if s > total or not rows:
+            break
+    return out
+
+
+def parse_seoul_rows(rows, start, end):
+    out = []
+    for r in rows:
+        st, en = ymd(r.get("STRTDATE")), ymd(r.get("END_DATE"))
+        if not overlaps(st, en, start, end):
+            continue
+        lat, lng = fix_latlng(r.get("LOT"), r.get("LAT"))
+        free = (r.get("IS_FREE") or "").strip()
+        out.append(event(
+            id="seoul-" + re.sub(r"\W+", "", (r.get("TITLE") or "") + (st or ""))[:60],
+            source="서울시",
+            title=(r.get("TITLE") or "").strip(),
+            category=guess_category(r.get("CODENAME"), r.get("TITLE")),
+            start=st, end=en,
+            place=(r.get("PLACE") or "").strip() or None,
+            region=("서울 " + r["GUNAME"]) if r.get("GUNAME") else "서울",
+            lat=lat, lng=lng,
+            is_free=True if free == "무료" else False if free == "유료" else None,
+            price=(r.get("USE_FEE") or "").strip() or None,
+            image=r.get("MAIN_IMG") or None,
+            url=r.get("HMPG_ADDR") or r.get("ORG_LINK") or None,
+            attribution="출처: 서울특별시 서울문화포털 (서울 열린데이터광장)",
+        ))
+    return out
+
+
+# ---------- 2) KOPIS 공연예술통합전산망 ----------
+
+KOPIS = "http://www.kopis.or.kr/openApi/restful"
+
+
+def fetch_kopis(key, start, end, geo=False, rows=100, max_pages=200):
+    out, page = [], 1
+    while page <= max_pages:
+        q = urllib.parse.urlencode({"service": key, "stdate": start.strftime("%Y%m%d"),
+                                    "eddate": end.strftime("%Y%m%d"), "cpage": page, "rows": rows})
+        items = parse_kopis_list(http_get(f"{KOPIS}/pblprfr?{q}"))
+        if not items:
+            break
+        out.extend(items)
+        if len(items) < rows:
+            break
+        page += 1
+        time.sleep(0.2)
+    if geo:
+        add_kopis_geo(key, out)
+    return out
+
+
+def parse_kopis_list(xml_text):
+    root = ET.fromstring(xml_text)
+    out = []
+    for db in root.findall("db"):
+        g = lambda tag: (db.findtext(tag) or "").strip() or None
+        mid = g("mt20id")
+        out.append(event(
+            id="kopis-" + (mid or ""),
+            source="KOPIS",
+            title=g("prfnm"),
+            category=guess_category(g("genrenm"), g("prfnm")) if guess_category(g("genrenm"), g("prfnm")) != "기타" else "공연",
+            start=ymd(g("prfpdfrom")), end=ymd(g("prfpdto")),
+            place=g("fcltynm"), region=g("area"),
+            image=g("poster"),
+            url=f"https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id={mid}" if mid else None,
+            attribution="출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
+            _kopis_id=mid,
+        ))
+    return out
+
+
+def add_kopis_geo(key, events):
+    """공연 상세 -> 공연시설 ID -> 시설 상세(위도·경도). 시설별로 캐시해 호출 수를 줄임."""
+    fac_cache = {}
+    for e in events:
+        mid = e.get("_kopis_id")
+        if not mid:
+            continue
+        try:
+            d = ET.fromstring(http_get(f"{KOPIS}/pblprfr/{mid}?service={key}")).find("db")
+            if d is None:
+                continue
+            e["price"] = (d.findtext("pcseguidance") or "").strip() or None
+            if e["price"]:
+                e["is_free"] = "무료" in e["price"]
+            fid = (d.findtext("mt10id") or "").strip()
+            if fid and fid not in fac_cache:
+                f = ET.fromstring(http_get(f"{KOPIS}/prfplc/{fid}?service={key}")).find("db")
+                fac_cache[fid] = (None, None, None) if f is None else (
+                    *fix_latlng(f.findtext("la"), f.findtext("lo")), (f.findtext("adres") or "").strip() or None)
+            if fid:
+                e["lat"], e["lng"], e["address"] = fac_cache[fid]
+            time.sleep(0.1)
+        except Exception as ex:
+            print(f"  KOPIS 상세 건너뜀 {mid}: {ex}", file=sys.stderr)
+
+
+# ---------- 3) 한국관광공사 TourAPI 축제 ----------
+
+TOUR = "https://apis.data.go.kr/B551011/KorService2/searchFestival2"
+
+
+def fetch_tour(key, start, end, rows=100, max_pages=100):
+    out, page = [], 1
+    while page <= max_pages:
+        q = urllib.parse.urlencode({"MobileOS": "ETC", "MobileApp": "bakkate", "_type": "json",
+                                    "eventStartDate": start.strftime("%Y%m%d"), "eventEndDate": end.strftime("%Y%m%d"),
+                                    "numOfRows": rows, "pageNo": page, "arrange": "C"})
+        # 공공데이터포털 키는 이미 인코딩된 형태일 수 있어 직접 붙임
+        data = json.loads(http_get(f"{TOUR}?serviceKey={key}&{q}"))
+        items, total = parse_tour(data)
+        out.extend(items)
+        if page * rows >= total or not items:
+            break
+        page += 1
+        time.sleep(0.2)
+    return out
+
+
+def parse_tour(data):
+    body = (data.get("response") or {}).get("body") or {}
+    items = (body.get("items") or {})
+    items = items.get("item", []) if isinstance(items, dict) else []
+    if isinstance(items, dict):
+        items = [items]
+    out = []
+    for it in items:
+        lat, lng = fix_latlng(it.get("mapy"), it.get("mapx"))
+        out.append(event(
+            id="tour-" + str(it.get("contentid", "")),
+            source="한국관광공사",
+            title=(it.get("title") or "").strip(),
+            category=guess_category(it.get("title")) if guess_category(it.get("title")) != "기타" else "축제",
+            start=ymd(it.get("eventstartdate")), end=ymd(it.get("eventenddate")),
+            address=(it.get("addr1") or "").strip() or None,
+            region=((it.get("addr1") or "").split(" ")[0] or None),
+            lat=lat, lng=lng,
+            image=it.get("firstimage") or None,
+            attribution="출처: 한국관광공사 (TourAPI)",
+        ))
+    return out, int(body.get("totalCount") or 0)
+
+
+# ---------- 4) 직접 등록 (구글 시트 '공개용' 탭, 승인된 행만) ----------
+
+def fetch_sheet(csv_url, start, end):
+    import csv, io
+    rows = list(csv.DictReader(io.StringIO(http_get(csv_url))))
+    return parse_sheet_rows(rows, start, end)
+
+
+def parse_sheet_rows(rows, start, end):
+    out = []
+    for r in rows:
+        g = lambda k: (r.get(k) or "").strip() or None
+        st, en = ymd(g("시작일")), ymd(g("종료일")) or ymd(g("시작일"))
+        if not g("행사 이름") or not overlaps(st, en, start, end):
+            continue
+        fee = g("입장료")
+        out.append(event(
+            id="user-" + (g("접수 번호") or ""),
+            source="직접 등록",
+            title=g("행사 이름"),
+            category=g("종류") or "기타",
+            start=st, end=en,
+            place=g("장소"), address=g("장소"),
+            region=(g("장소") or "").split(" ")[0] or None,
+            is_free=True if fee == "무료" else False if fee == "유료" else None,
+            price=g("가격"), image=g("포스터 링크"),
+            time=g("시간"), description=g("소개"),
+        ))
+    return out
+
+
+# ---------- 합치기 ----------
+
+def overlaps(st, en, start, end):
+    if not st:
+        return False
+    s = dt.date.fromisoformat(st)
+    e = dt.date.fromisoformat(en) if en else s
+    return s <= end and e >= start
+
+
+def norm_key(e):
+    t = re.sub(r"^\s*\[[^\]]{1,10}\]", "", (e["title"] or "").lower())  # KOPIS의 [서울] 같은 머리말
+    t = re.sub(r"[\s\[\]()<>〈〉《》「」'\"·\-_:]", "", t)
+    return (t, e["start"])
+
+
+def merge(all_events):
+    """같은 행사(제목+시작일)가 여러 소스에 있으면 하나로 합치고 빈 칸을 채움."""
+    by_key = {}
+    for e in all_events:
+        if not e.get("title") or not e.get("start"):
+            continue
+        k = norm_key(e)
+        if k not in by_key:
+            by_key[k] = e
+            continue
+        keep = by_key[k]
+        for f, v in e.items():
+            if keep.get(f) in (None, "") and v not in (None, ""):
+                keep[f] = v
+        keep.setdefault("also_in", []).append(e["source"])
+    out = list(by_key.values())
+    for e in out:
+        e.pop("_kopis_id", None)
+    out.sort(key=lambda e: (e["start"], e["title"]))
+    return out
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description="바까테 전국 행사 수집기")
+    ap.add_argument("--days", type=int, default=60, help="오늘부터 며칠 뒤까지 모을지 (기본 60)")
+    ap.add_argument("--out", default="events.json")
+    ap.add_argument("--kopis-geo", action="store_true", help="KOPIS 공연의 위치·가격까지 가져오기 (호출 많음)")
+    a = ap.parse_args(argv)
+
+    start, end = TODAY, TODAY + dt.timedelta(days=a.days)
+    keys = {k: os.environ.get(k, "").strip() for k in ("SEOUL_API_KEY", "KOPIS_API_KEY", "TOUR_API_KEY", "SHEET_CSV_URL")}
+    jobs = [("서울시", "SEOUL_API_KEY", lambda k: fetch_seoul(k, start, end)),
+            ("KOPIS", "KOPIS_API_KEY", lambda k: fetch_kopis(k, start, end, geo=a.kopis_geo)),
+            ("한국관광공사", "TOUR_API_KEY", lambda k: fetch_tour(k, start, end)),
+            ("직접 등록", "SHEET_CSV_URL", lambda u: fetch_sheet(u, start, end))]
+
+    collected, report = [], {}
+    for name, env, fn in jobs:
+        if not keys[env]:
+            report[name] = "키 없음 - 건너뜀"
+            continue
+        try:
+            got = fn(keys[env])
+            collected.extend(got)
+            report[name] = f"{len(got)}건"
+        except Exception as ex:
+            report[name] = f"실패: {ex}"
+
+    collected.sort(key=lambda e: e["source"] != "직접 등록")
+    events = merge(collected)
+    payload = {"updated_at": dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).isoformat(timespec="seconds"),
+               "range": [start.isoformat(), end.isoformat()],
+               "sources": report, "count": len(events), "events": events}
+    with open(a.out, "w", encoding="utf-8") as f:
+        json.dump(payload, f, ensure_ascii=False, indent=1)
+
+    for k, v in report.items():
+        print(f"{k}: {v}")
+    print(f"합친 뒤 {len(events)}건 -> {a.out}")
+    return 0 if events or not any(keys.values()) else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

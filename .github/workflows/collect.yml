@@ -1,0 +1,32 @@
+name: 행사 수집
+
+on:
+  schedule:
+    - cron: "47 19 * * *"   # 매일 한국시간 새벽 4시 47분
+  workflow_dispatch:         # Actions 탭에서 직접 실행 가능
+
+permissions:
+  contents: write
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 행사 모으기
+        env:
+          SEOUL_API_KEY: ${{ secrets.SEOUL_API_KEY }}
+          KOPIS_API_KEY: ${{ secrets.KOPIS_API_KEY }}
+          TOUR_API_KEY: ${{ secrets.TOUR_API_KEY }}
+          SHEET_CSV_URL: ${{ secrets.SHEET_CSV_URL }}
+        run: python collect_events.py --days 60 --out docs/events.json --kopis-geo
+      - name: 바뀐 내용 저장
+        run: |
+          git config user.name "bakkate-bot"
+          git config user.email "bakkate-bot@users.noreply.github.com"
+          git add docs/events.json
+          git diff --cached --quiet || git commit -m "행사 업데이트 $(date +%F)"
+          git push
