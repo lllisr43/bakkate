@@ -432,6 +432,9 @@ def merge(all_events):
                 keep[f] = v
         keep.setdefault("also_in", []).append(e["source"])
     out = list(by_key.values())
+    for e in out:  # 앱 주소가 https라서 http 그림은 막힘 → https로 바꿈
+        if (e.get("image") or "").startswith("http://"):
+            e["image"] = "https://" + e["image"][7:]
     for e in out:
         e.pop("_kopis_id", None)
         e.pop("_tour_id", None)
