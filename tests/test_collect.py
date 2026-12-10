@@ -22,7 +22,7 @@ KOPIS_LIST = """<?xml version="1.0" encoding="UTF-8"?><dbs>
 <db><mt20id>PF2</mt20id><prfnm>[서울] 겨울 사진전</prfnm><prfpdfrom>2026.12.01</prfpdfrom><prfpdto>2027.01.10</prfpdto>
 <fcltynm>성수 갤러리</fcltynm><area>서울특별시</area><genrenm>복합</genrenm></db>
 </dbs>"""
-KOPIS_DETAIL = "<dbs><db><mt10id>FC1</mt10id><pcseguidance>전석 20,000원</pcseguidance></db></dbs>"
+KOPIS_DETAIL = "<dbs><db><mt10id>FC1</mt10id><pcseguidance>전석 20,000원</pcseguidance><dtguidance>토요일(19:30)</dtguidance><prfage>만 7세 이상</prfage><sty>밴드 &lt;b&gt;공연&lt;/b&gt;</sty><relates><relate><relatenm>NOL티켓</relatenm><relateurl>https://tickets.example/1</relateurl></relate></relates></db></dbs>"
 KOPIS_FAC = "<dbs><db><la>37.547</la><lo>127.066</lo><adres>서울 성동구 어딘가</adres></db></dbs>"
 
 TOUR = {"response": {"body": {"totalCount": 1, "items": {"item": [
@@ -36,7 +36,7 @@ SHEET_CSV = """접수 번호,행사 이름,종류,시작일,종료일,시간,장
 """
 
 
-def fake_get(url, **kw):
+def fake_get(url, **kw):  # accepts retries/timeout
     if "openapi.seoul.go.kr" in url:
         return json.dumps(SEOUL)
     if "/prfplc/" in url:
@@ -67,6 +67,8 @@ def test_all():
     kopis = ce.fetch_kopis("K", S, E, geo=True)
     assert len(kopis) == 2 and kopis[0]["category"] == "공연"
     assert kopis[0]["lat"] == 37.547 and kopis[0]["price"] == "전석 20,000원" and kopis[0]["is_free"] is False
+    assert kopis[0]["time"] == "토요일(19:30)" and kopis[0]["url"] == "https://tickets.example/1" and kopis[0]["booking"][0]["name"] == "NOL티켓"
+    assert kopis[0]["description"] == "밴드 공연" and "_fid" not in kopis[0]
 
     tour = ce.fetch_tour("K", S, E)
     assert tour[0]["category"] == "축제" and tour[0]["region"] == "부산광역시" and tour[0]["lat"] == 35.16

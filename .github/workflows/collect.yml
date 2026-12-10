@@ -11,6 +11,7 @@ permissions:
 jobs:
   collect:
     runs-on: ubuntu-latest
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -28,5 +29,6 @@ jobs:
           git config user.name "bakkate-bot"
           git config user.email "bakkate-bot@users.noreply.github.com"
           git add docs/events.json
-          git diff --cached --quiet || git commit -m "행사 업데이트 $(date +%F)"
+          git diff --cached --quiet || git commit -m "행사 업데이트 $(TZ=Asia/Seoul date +%F)"
+          git pull --rebase
           git push

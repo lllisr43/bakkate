@@ -29,7 +29,7 @@ TODAY = dt.date.today()
 
 # ---------- 공통 ----------
 
-def http_get(url, retries=3, timeout=20):
+def http_get(url, retries=3, timeout=20):  # noqa: D401
     last = None
     for i in range(retries):
         try:
@@ -199,30 +199,63 @@ def parse_kopis_list(xml_text):
     return out
 
 
-def add_kopis_geo(key, events):
-    """공연 상세 -> 공연시설 ID -> 시설 상세(위도·경도). 시설별로 캐시해 호출 수를 줄임."""
-    fac_cache = {}
-    for e in events:
-        mid = e.get("_kopis_id")
-        if not mid:
-            continue
+def add_kopis_geo(key, events, workers=8):
+    """공연 상세(시간·가격·줄거리·예매처) -> 공연시설 위도·경도. 여러 개를 동시에 불러 빠르게 처리."""
+    from concurrent.futures import ThreadPoolExecutor
+    targets = [e for e in events if e.get("_kopis_id")]
+
+    def detail(e):
         try:
-            d = ET.fromstring(http_get(f"{KOPIS}/pblprfr/{mid}?service={key}")).find("db")
+            d = ET.fromstring(http_get(f"{KOPIS}/pblprfr/{e['_kopis_id']}?service={key}", retries=2, timeout=15)).find("db")
+        except Exception as ex:
+            return e, None, str(ex)
+        return e, d, None
+
+    facilities = {}
+    done = 0
+    with ThreadPoolExecutor(workers) as pool:
+        for e, d, err in pool.map(detail, targets):
+            done += 1
+            if done % 200 == 0:
+                print(f"  KOPIS 상세 {done}/{len(targets)}", flush=True)
             if d is None:
                 continue
-            e["price"] = (d.findtext("pcseguidance") or "").strip() or None
+            g = lambda tag: (d.findtext(tag) or "").strip() or None
+            e["price"] = g("pcseguidance")
             if e["price"]:
-                e["is_free"] = "무료" in e["price"]
-            fid = (d.findtext("mt10id") or "").strip()
-            if fid and fid not in fac_cache:
-                f = ET.fromstring(http_get(f"{KOPIS}/prfplc/{fid}?service={key}")).find("db")
-                fac_cache[fid] = (None, None, None) if f is None else (
-                    *fix_latlng(f.findtext("la"), f.findtext("lo")), (f.findtext("adres") or "").strip() or None)
+                e["is_free"] = "무료" in e["price"] and not re.search(r"\d{1,3},?\d{3}원", e["price"])
+            e["time"] = g("dtguidance")
+            e["age"] = g("prfage")
+            e["host"] = g("entrpsnmH") or g("entrpsnmP") or g("entrpsnm")
+            e["description"] = clean_html(g("sty"))
+            rel = [(r.findtext("relatenm") or "", r.findtext("relateurl") or "") for r in d.findall("relates/relate")]
+            rel = [(n.strip(), u.strip()) for n, u in rel if u.strip().startswith("http")]
+            if rel:
+                e["url"] = rel[0][1]
+                e["booking"] = [{"name": n or "예매처", "url": u} for n, u in rel[:4]]
+            fid = g("mt10id")
             if fid:
-                e["lat"], e["lng"], e["address"] = fac_cache[fid]
-            time.sleep(0.1)
-        except Exception as ex:
-            print(f"  KOPIS 상세 건너뜀 {mid}: {ex}", file=sys.stderr)
+                e["_fid"] = fid
+                facilities.setdefault(fid, None)
+
+    def facility(fid):
+        try:
+            f = ET.fromstring(http_get(f"{KOPIS}/prfplc/{fid}?service={key}", retries=2, timeout=15)).find("db")
+        except Exception:
+            return fid, None
+        if f is None:
+            return fid, None
+        return fid, (*fix_latlng(f.findtext("la"), f.findtext("lo")), (f.findtext("adres") or "").strip() or None, (f.findtext("telno") or "").strip() or None)
+
+    with ThreadPoolExecutor(workers) as pool:
+        for fid, info in pool.map(facility, list(facilities)):
+            facilities[fid] = info
+    print(f"  KOPIS 공연장 {len(facilities)}곳 위치 확인", flush=True)
+    for e in targets:
+        info = facilities.get(e.pop("_fid", None))
+        if info:
+            e["lat"], e["lng"], e["address"], tel = info
+            e["tel"] = e.get("tel") or tel
 
 
 # ---------- 3) 한국관광공사 TourAPI 축제 ----------
@@ -428,6 +461,7 @@ def main(argv=None):
         if env != "SHEET_CSV_URL" and keys[env].lower().startswith("http"):
             report[name] = f"실패: {env}에 주소가 들어 있어요. 인증키 값만 넣어 주세요"
             continue
+        print(f"{name} 모으는 중…", flush=True)
         try:
             got = fn(keys[env])
             collected.extend(got)
