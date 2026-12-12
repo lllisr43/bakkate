@@ -82,7 +82,7 @@ def fix_latlng(a, b):
 CATEGORY_RULES = [
     ("팝업", ["팝업"]),
     ("마켓", ["마켓", "장터", "플리", "바자회", "시장"]),
-    ("러닝", ["러닝", "마라톤", "달리기", "런 ", "걷기"]),
+    ("러닝", ["러닝", "마라톤", "달리기", " 런 ", "런트립", "걷기"]),
     ("전시", ["전시", "미술", "갤러리", "사진전", "박람회"]),
     ("공연", ["공연", "콘서트", "뮤지컬", "연극", "국악", "클래식", "오페라", "무용", "대중음악", "서커스", "재즈", "독주", "음악"]),
     ("축제", ["축제", "페스티벌", "festival"]),
@@ -91,7 +91,7 @@ CATEGORY_RULES = [
 
 
 def guess_category(*texts):
-    t = " ".join(x for x in texts if x).lower()
+    t = " " + " ".join(x for x in texts if x).lower() + " "
     for cat, words in CATEGORY_RULES:
         if any(w.lower() in t for w in words):
             return cat

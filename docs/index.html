@@ -137,7 +137,7 @@ const SAMPLE = (() => {
 
 const S = {
   events: [], sample: false, updated: '', tab: 'home', cat: '전체', region: '전체',
-  calMonth: null, calDay: null, savedTab: 'up', sheet: null, limit: 20,
+  calMonth: null, calDay: null, savedTab: 'up', sheet: null, limit: 20, fun: localStorage.getItem('bk-fun') !== '0',
   saved: new Set(load('bk_saved', [])), rsvps: load('bk_rsvps', []), host: load('bk_host', null), hostData: null, theme: load('bk_theme', 'system'), pos: null
 };
 function load(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
@@ -173,7 +173,9 @@ function byRegion(e) { return S.region === '전체' || regionKey(e.region || e.a
 function dayEvents(ds, withCat = true) {
   const day = parse(ds);
   let list = S.events.filter(e => inRange(e, day, day) && byRegion(e) && (!withCat || S.cat === '전체' || cat(e) === S.cat));
+  if (withCat && S.fun) list = list.filter(isFun);
   if (S.pos) list = list.map(e => ({ e, k: km(e) })).sort((x, y) => (x.k ?? 1e9) - (y.k ?? 1e9)).map(x => x.e);
+  else if (withCat && S.fun) list.sort((x, y) => funScore(y) - funScore(x) || (x.time || '99').localeCompare(y.time || '99'));
   else list.sort((x, y) => (x.start === ds) === (y.start === ds) ? (x.time || '99').localeCompare(y.time || '99') : (x.start === ds ? -1 : 1));
   return list;
 }
@@ -193,6 +195,32 @@ function dateText(e) {
   return e.end && e.end !== e.start ? s + ' – ' + md(e.end) : s;
 }
 function priceText(e) { return e.is_free === true ? '무료' : (e.price || (e.is_free === false ? '유료' : '가격 정보 없음')); }
+/* 재미 점수: 팝업·마켓·축제·유명 공연장은 올리고, 강좌·어린이·구립 정기공연 등은 내림 */
+const FUN_UP = /팝업|페스티벌|페스타|festival|축제|마켓|플리|야시장|내한|라이브|live|파티|party|dj|불꽃|크리스마스|일루미|빛축제|재즈|jazz|인디|밴드|투어|tour|쇼케이스|팬미팅|단독|스탠드업|코미디|토크|전시회|미디어아트|몰입형|런|러닝|레이스|불빛|겨울왕국|스케이트|썰매|빙어|카운트다운/i;
+const FUN_DOWN = /어린이|유아|키즈|동요|인형극|마술|매직|벌룬|강좌|교실|교육|아카데미|워크숍|정기연주회|정기공연|정기 연주|발표회|합창|성가|찬양|송년음악회|신년음악회|예술단|학생|졸업|경연|콩쿠르|독주회|독창회|리사이틀|합동|협회|연합회|노인|어르신|실버|동호회|청소년|학예|기념식|시상식|세미나|포럼|설명회|상설|소장품/;
+const VENUE_DOWN = /구청|대강당|문화원|시민회관|군민회관|구민회관|복지관|교회|성당|도서관|주민센터|평생학습|청소년수련/;
+const VENUE_UP = /원더로크|무신사|롤링홀|블루스퀘어|KSPO|올림픽|고척|세종문화회관|예술의전당|LG아트센터|LG SIGNATURE|성수|코엑스|DDP|동대문디자인|롯데콘서트홀|샤롯데|디뮤지엄|그라운드시소|국립현대미술관|리움|아모레|웨스트브릿지|벨로주|홍대|명화라이브|YES24|예스24|유니플렉스|충무아트|세종M|노들섬|여의도|한강|잠실|대학로/i;
+function funScore(e) {
+  if (e._fun != null) return e._fun;
+  const t = e.title || '', p = (e.place || '') + ' ' + (e.host || '');
+  let s = 0;
+  const c = e.category;
+  if (e.source === '직접 등록' || e.source === '주최자') s += 6;
+  if (c === '팝업') s += 5; else if (c === '마켓' || c === '축제') s += 4; else if (c === '러닝' && /러닝|마라톤|달리기|(^|\s)런(\s|$)/.test(t)) s += 3; else if (c === '체험') s += 1;
+  if (FUN_UP.test(t)) s += 3;
+  if (FUN_DOWN.test(t)) s -= 4;
+  if (/시립|구립|군립|도립|시민|구민|군민/.test(t)) s -= 2;
+  if (VENUE_DOWN.test(p)) s -= 2;
+  if (VENUE_UP.test(p)) s += 2;
+  if (e.image) s += 1;
+  const won = Math.max(0, ...String(e.price || '').replace(/,/g, '').match(/\d{4,6}/g)?.map(Number) || [0]);
+  if (won >= 50000) s += 1;
+  const days = e.end && e.start ? (new Date(e.end) - new Date(e.start)) / 864e5 : 0;
+  if (days > 90) s -= 2;
+  return (e._fun = s);
+}
+const FUN_MIN = 2;
+const isFun = e => funScore(e) >= FUN_MIN;
 
 /* ---------- 화면 ---------- */
 const ICON = '<svg width="28" height="28" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" fill="#000"/><path d="M139 341V222a79.5 79.5 0 0 1 159 0v117" fill="none" stroke="#fff" stroke-width="22"/><path d="M196 370V254a83 83 0 0 1 166 0v116" fill="none" stroke="#fff" stroke-width="22"/><path d="M139 341l57 29m102-31l64 31" stroke="#fff" stroke-width="22" stroke-linecap="round"/><path d="M256 188c3 68 10 82 83 85-73 3-80 17-83 85-3-68-10-82-83-85 73-3 80-17 83-85z" fill="#9D99F7"/></svg>';
@@ -232,20 +260,22 @@ function calendar() {
 function home() {
   const ds = S.calDay, d = parse(ds), list = dayEvents(ds), all = dayEvents(ds, false);
   const t0 = iso(new Date()), rel = ds === t0 ? '오늘' : ds === iso(addDays(new Date(), 1)) ? '내일' : '';
-  const picks = list.filter(e => safeUrl(e.image)).slice(0, 8);
+  const funAll = all.filter(isFun), base = S.fun ? funAll : all;
+  const picks = all.filter(e => safeUrl(e.image) && isFun(e)).sort((x, y) => funScore(y) - funScore(x)).slice(0, 8);
   const pk = picks.length >= 2 ? picks : list.slice(0, 6);
   let h = header();
   if (S.sample) h += '<div class="banner">지금은 예시 데이터예요. 수집기가 events.json을 만들면 실제 행사가 나와요.</div>';
   h += calendar();
   h += '<section class="intro" id="day"><span class="meta">' + (rel ? rel + ' · ' : '') + md(ds) + ' ' + WD[d.getDay()] + '요일' + (S.pos ? ' · 가까운 순' : '') + '</span>' +
-    '<h1 class="big" style="font-size:27px">' + (all.length ? '이날 갈 수 있는 곳<br>' + all.length + '개 있어요' : '이날은 아직<br>등록된 행사가 없어요') + '</h1></section>';
+    '<h1 class="big" style="font-size:27px">' + (all.length ? (S.fun ? '이날 가볼 만한 곳<br>' + funAll.length + '개 골랐어요' : '이날 갈 수 있는 곳<br>' + all.length + '개 있어요') : '이날은 아직<br>등록된 행사가 없어요') + '</h1>' +
+    (all.length ? '<button class="chip sm' + (S.fun ? ' on' : '') + '" data-act="fun" style="margin-top:12px;align-self:flex-start" aria-pressed="' + S.fun + '">' + (S.fun ? '✓ 재밌는 것만 · 전체 ' + all.length + '개 보기' : '재밌는 것만 보기') + '</button>' : '') + '</section>';
   if (!all.length) return h + '<button class="promo" data-act="register"><span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:16px;font-weight:700">이날 행사를 여시나요?</span><span style="font-size:13px;color:var(--sub)">지금은 무료로 등록할 수 있어요</span></span><span class="cta">등록하기</span></button>';
   h += '<div class="chips hs" style="padding-bottom:16px;gap:6px">' + ['전체', '팝업', '마켓', '공연', '전시', '축제', '러닝', '체험'].map(c => {
-    const n = c === '전체' ? all.length : all.filter(e => cat(e) === c).length;
+    const n = c === '전체' ? base.length : base.filter(e => cat(e) === c).length;
     return n ? '<button class="chip sm' + (S.cat === c ? ' on' : '') + '" data-cat="' + c + '">' + c + ' ' + n + '</button>' : '';
   }).join('') + '</div>';
   if (pk.length > 1) {
-    h += '<div style="padding:0 20px 12px"><h2 style="margin:0;font-size:18px;font-weight:700;letter-spacing:-.4px">이날의 추천</h2></div><div class="picks hs">' +
+    h += '<div style="padding:0 20px 12px"><h2 style="margin:0;font-size:18px;font-weight:700;letter-spacing:-.4px">놓치면 아쉬운 곳</h2></div><div class="picks hs">' +
       pk.map(e => {
         const c = CAT[cat(e)], img = safeUrl(e.image);
         return '<button class="pick' + (img ? ' img' : '') + '" data-open="' + esc(e.id) + '" style="' + (img ? '--img:url(&quot;' + esc(img) + '&quot;)' : 'background:' + c[0] + ';color:' + c[1]) + '">' +
@@ -496,6 +526,7 @@ document.addEventListener('click', async (ev) => {
   }
   else if (d.act === 'more') S.limit += 20;
   else if (d.act === 'settings') S.sheet = { type: 'settings' };
+  else if (d.act === 'fun') { S.fun = !S.fun; S.cat = '전체'; S.limit = 20; try { localStorage.setItem('bk-fun', S.fun ? '1' : '0'); } catch (x) {} }
   else if (d.act === 'register') { if (!S.host) { S.sheet = { type: 'host' }; toast('승인된 주최자만 등록할 수 있어요'); } else S.sheet = { type: 'register' }; }
   else if (d.act === 'host') { S.sheet = { type: 'host' }; if (S.host) loadHost(); }
   else if (d.act === 'host-apply') S.sheet = { type: 'host-apply' };
