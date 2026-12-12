@@ -81,6 +81,7 @@ def fix_latlng(a, b):
 
 CATEGORY_RULES = [
     ("팝업", ["팝업"]),
+    ("파티", ["파티", "party", "디제잉", " dj ", "레이브", "클럽 "]),
     ("마켓", ["마켓", "장터", "플리", "바자회", "시장"]),
     ("러닝", ["러닝", "마라톤", "달리기", " 런 ", "런트립", "걷기"]),
     ("전시", ["전시", "미술", "갤러리", "사진전", "박람회"]),
@@ -194,6 +195,7 @@ def parse_kopis_list(xml_text):
             image=g("poster"),
             url=f"https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id={mid}" if mid else None,
             attribution="출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
+            genre=g("genrenm"),
             _kopis_id=mid,
         ))
     return out
@@ -414,6 +416,56 @@ def norm_key(e):
     t = re.sub(r"^\s*\[[^\]]{1,10}\]", "", (e["title"] or "").lower())  # KOPIS의 [서울] 같은 머리말
     t = re.sub(r"[\s\[\]()<>〈〉《》「」'\"·\-_:]", "", t)
     return (t, e["start"])
+
+
+# ---------- 핫한 행사만 남기기 ----------
+# 목표: 성수 팝업, 파티, 플리마켓, 인디·대중음악 공연처럼 사람들이 일부러 찾아가는 행사.
+# 구립·시립 정기공연, 강좌, 어린이 행사, 지역 예술단 공연은 뺌.
+PUBLIC_RE = re.compile(
+    r"구립|시립|군립|도립|구청|시청|군청|도청|문화원|시민회관|군민회관|구민회관|도서관|복지관|주민센터|평생학습|"
+    r"교육청|우리 아이|아이와|가족|패밀리|예술단|합창단|교향악단|관현악단|국악단|어린이|유아|키즈|동요|인형극|아동|청소년|학생|초등|어르신|노인|실버|"
+    r"강좌|교실|교육|아카데미|수업|세미나|포럼|설명회|정기연주|정기공연|발표회|성가|찬양|교회|성당|"
+    r"송년음악회|신년음악회|경연|콩쿠르|독주회|독창회|리사이틀|협회|연합회|동호회|기념식|시상식|북큐레이션|소장품|상설")
+HOT_RE = re.compile(
+    r"팝업|pop.?up|플리|플ea|마켓|market|야시장|파티|party|클럽|club|dj|레이브|rave|디제잉|"
+    r"인디|밴드|band|내한|단독|콘서트|concert|라이브|live|쇼케이스|팬미팅|페스티벌|festival|페스타|"
+    r"힙합|hip.?hop|재즈|jazz|r&b|edm|일렉|록|rock|스탠드업|코미디|미디어아트|몰입형|크리스마스|불꽃|빛초롱|"
+    r"러닝|런트립|마라톤", re.I)
+HOT_VENUE_RE = re.compile(
+    r"롤링홀|웨스트브릿지|벨로주|무신사|원더로크|예스24|YES24|명화라이브|블루스퀘어|KSPO|올림픽|핸드볼|고척|"
+    r"LG아트센터|LG SIGNATURE|코엑스|DDP|동대문디자인|성수|홍대|연남|합정|망원|이태원|한남|을지로|익선|"
+    r"노들섬|한강|그라운드시소|디뮤지엄|피크닉|아모레|리움|샤롯데|충무아트|유니플렉스|대학로|"
+    r"클럽|라운지|바이닐|무브홀|드림홀|프리즘홀|구름아래|스트레인지프룻|생기스튜디오", re.I)
+HOT_GENRES = {"대중음악"}
+STAGE_GENRES = {"뮤지컬", "연극", "서커스/마술"}
+BIG_CITIES = ("서울", "부산", "인천", "대구", "대전", "광주", "경기")
+
+
+def is_hot(e):
+    if e.get("source") == "직접 등록":
+        return True
+    title = e.get("title") or ""
+    where = " ".join(x for x in (e.get("place"), e.get("host"), e.get("address")) if x)
+    if PUBLIC_RE.search(title) or PUBLIC_RE.search(where):
+        return False
+    region = (e.get("region") or e.get("address") or "")
+    big = region.startswith(BIG_CITIES)
+    hot_title = bool(HOT_RE.search(title))
+    hot_venue = bool(HOT_VENUE_RE.search(where))
+    cat = e.get("category")
+    if cat in ("팝업", "마켓", "파티"):
+        return True
+    if e.get("source") == "KOPIS":
+        genre = e.get("genre") or ""
+        if genre in HOT_GENRES or (not genre and cat == "공연" and hot_title):
+            return True
+        if genre in STAGE_GENRES or not genre:
+            return big and (hot_venue or hot_title)
+        return hot_venue and hot_title  # 클래식·국악·무용은 유명 장소 + 핫한 제목일 때만
+    if cat == "축제":
+        return big or hot_title
+    return hot_title or hot_venue
+
 
 
 def merge(all_events):

@@ -8,12 +8,15 @@
  *  - 승인된 주최자만 행사 등록 가능 ('접수' 탭, 바로 '승인' 상태로 공개됨. 관리자가 언제든 '반려' 가능)
  *  - 주최자 로그인: 내 행사, 신청자 명단, 신청 상태 바꾸기(확정/취소/입장)
  *  - 일반 사용자의 참가 신청('신청' 탭)과 예매 클릭 기록('예매 클릭' 탭)
+ *  - 카카오·네이버 로그인, 내 리스트(저장), 팔로우 ('사용자'·'저장'·'팔로우' 탭은 없으면 자동으로 만듦)
+ *    필요한 키는 Apps Script > 프로젝트 설정 > 스크립트 속성에 넣기:
+ *    KAKAO_REST_KEY, (선택) KAKAO_SECRET, NAVER_CLIENT_ID, NAVER_SECRET
  *
  * 설치: 시트 메뉴 확장 프로그램 > Apps Script > 이 코드 붙여넣기 > 저장
  *       > 배포 > 새 배포 > 유형: 웹 앱, 실행: 나, 액세스: 모든 사용자 > 배포
  *       > 나온 웹 앱 URL을 앱(docs/index.html)의 REGISTER_URL에 넣기
  */
-const CATEGORIES = ['팝업', '마켓', '공연', '전시', '러닝', '기타'];
+const CATEGORIES = ['팝업', '파티', '마켓', '공연', '전시', '러닝', '기타'];
 const RSVP_STATUS = ['신청', '확정', '취소', '입장'];
 
 const cleanText = (v, n) => String(v == null ? '' : v).replace(/[\r\n\t]+/g, ' ').trim().slice(0, n);
@@ -39,6 +42,16 @@ function doPost(e) {
       case 'event': return addEvent(d);
       case 'rsvpStatus': return setRsvpStatus(d);
       case 'eventCancel': return cancelEvent(d);
+      case 'login': return login(d);
+      case 'me': return me(d);
+      case 'save': return saveEvent(d);
+      case 'unsave': return unsaveEvent(d);
+      case 'saveMany': return saveMany(d);
+      case 'follow': return follow(d, true);
+      case 'unfollow': return follow(d, false);
+      case 'profile': return profile(d);
+      case 'feed': return feed(d);
+      case 'setProfile': return setProfile(d);
       default: return json({ ok: false, error: '알 수 없는 요청이에요' });
     }
   } catch (err) {
@@ -204,4 +217,195 @@ function sendHostCodes() {
     sent++;
   }
   SpreadsheetApp.getUi().alert(sent ? sent + '명에게 코드를 보냈어요.' : '보낼 주최자가 없어요. 상태를 승인으로 바꿨는지 확인해 주세요.');
+}
+
+/* ---------- 사용자: 카카오·네이버 로그인, 내 리스트, 팔로우 ---------- */
+// 사용자 탭: A 가입 시각 | B 사용자 ID | C 로그인 | D 로그인 고유번호 | E 닉네임 | F 소개 | G 세션 | H 최근 접속
+// 저장 탭:   A 시각 | B 사용자 ID | C 행사 ID | D 행사 이름 | E 행사 날짜 | F 한마디
+// 팔로우 탭: A 시각 | B 팔로우하는 사용자 ID | C 팔로우 받는 사용자 ID
+const USER_HEAD = { '사용자': ['가입 시각', '사용자 ID', '로그인', '로그인 고유번호', '닉네임', '소개', '세션', '최근 접속'],
+  '저장': ['시각', '사용자 ID', '행사 ID', '행사 이름', '행사 날짜', '한마디'], '팔로우': ['시각', '팔로우하는 ID', '팔로우 받는 ID'] };
+function tab(name) {
+  let sh = sheet(name);
+  if (!sh) { sh = SpreadsheetApp.getActive().insertSheet(name); sh.appendRow(USER_HEAD[name]); sh.setFrozenRows(1); }
+  return sh;
+}
+const prop = (k) => PropertiesService.getScriptProperties().getProperty(k) || '';
+function randomId(n) { const abc = 'abcdefghijkmnpqrstuvwxyz23456789'; let s = ''; for (let i = 0; i < n; i++) s += abc[Math.floor(Math.random() * abc.length)]; return s; }
+
+// 로그인 코드로 카카오·네이버에 물어봐서 진짜 사용자인지 확인
+function oauthUser(provider, code, redirect, state) {
+  const opt = (payload) => ({ method: 'post', payload: payload, muteHttpExceptions: true });
+  if (provider === 'kakao') {
+    const key = prop('KAKAO_REST_KEY');
+    if (!key) throw new Error('카카오 로그인 준비 중이에요');
+    const p = { grant_type: 'authorization_code', client_id: key, redirect_uri: redirect, code: code };
+    if (prop('KAKAO_SECRET')) p.client_secret = prop('KAKAO_SECRET');
+    const t = JSON.parse(UrlFetchApp.fetch('https://kauth.kakao.com/oauth/token', opt(p)).getContentText());
+    if (!t.access_token) throw new Error('카카오 로그인이 만료됐어요. 다시 시도해 주세요');
+    const u = JSON.parse(UrlFetchApp.fetch('https://kapi.kakao.com/v2/user/me', { headers: { Authorization: 'Bearer ' + t.access_token }, muteHttpExceptions: true }).getContentText());
+    if (!u.id) throw new Error('카카오 정보를 받지 못했어요');
+    const nick = (u.kakao_account && u.kakao_account.profile && u.kakao_account.profile.nickname) || (u.properties && u.properties.nickname) || '';
+    return { uid: String(u.id), nick: nick };
+  }
+  if (provider === 'naver') {
+    const id = prop('NAVER_CLIENT_ID'), secret = prop('NAVER_SECRET');
+    if (!id || !secret) throw new Error('네이버 로그인 준비 중이에요');
+    const t = JSON.parse(UrlFetchApp.fetch('https://nid.naver.com/oauth2.0/token', opt({ grant_type: 'authorization_code', client_id: id, client_secret: secret, code: code, state: state })).getContentText());
+    if (!t.access_token) throw new Error('네이버 로그인이 만료됐어요. 다시 시도해 주세요');
+    const u = JSON.parse(UrlFetchApp.fetch('https://openapi.naver.com/v1/nid/me', { headers: { Authorization: 'Bearer ' + t.access_token }, muteHttpExceptions: true }).getContentText());
+    if (!u.response || !u.response.id) throw new Error('네이버 정보를 받지 못했어요');
+    return { uid: String(u.response.id), nick: u.response.nickname || u.response.name || '' };
+  }
+  throw new Error('지원하지 않는 로그인이에요');
+}
+
+function login(d) {
+  const provider = d.provider === 'naver' ? 'naver' : 'kakao';
+  const redirect = cleanText(d.redirect, 300);
+  if (!/^https:\/\/[^\s]+$/.test(redirect) || !cleanText(d.code, 500)) return json({ ok: false, error: '로그인 정보가 없어요' });
+  let o;
+  try { o = oauthUser(provider, cleanText(d.code, 500), redirect, cleanText(d.state, 100)); }
+  catch (err) { return json({ ok: false, error: err.message }); }
+  return withLock(() => {
+    const sh = tab('사용자'), rows = sh.getDataRange().getValues(), session = randomId(32);
+    for (let i = 1; i < rows.length; i++) {
+      if (rows[i][2] === provider && String(rows[i][3]).replace(/^'/, '') === o.uid) {
+        sh.getRange(i + 1, 7, 1, 2).setValues([[session, now()]]);
+        return json({ ok: true, session: session, user: { id: String(rows[i][1]), nickname: String(rows[i][4]), bio: String(rows[i][5]) } });
+      }
+    }
+    const id = randomId(6), nick = safeText(cleanText(o.nick, 20)) || '바까테 ' + id.slice(0, 4);
+    sh.appendRow([now(), id, provider, "'" + o.uid, nick, '', session, now()]);
+    return json({ ok: true, session: session, user: { id: id, nickname: nick, bio: '' }, isNew: true });
+  });
+}
+
+// 세션으로 사용자 찾기
+function userBySession(session) {
+  session = cleanText(session, 40);
+  if (session.length < 32) return null;
+  const rows = tab('사용자').getDataRange().getValues();
+  for (let i = 1; i < rows.length; i++) if (rows[i][6] === session) return { row: i + 1, id: String(rows[i][1]), nickname: String(rows[i][4]), bio: String(rows[i][5]) };
+  return null;
+}
+function userInfo(ids) {
+  const rows = tab('사용자').getDataRange().getValues(), out = {};
+  for (let i = 1; i < rows.length; i++) if (!ids || ids.indexOf(String(rows[i][1])) >= 0) out[String(rows[i][1])] = { id: String(rows[i][1]), nickname: String(rows[i][4]), bio: String(rows[i][5]) };
+  return out;
+}
+function savesOf(uid) {
+  const rows = tab('저장').getDataRange().getDisplayValues(), out = [];
+  for (let i = rows.length - 1; i >= 1; i--) if (rows[i][1] === uid) out.push({ at: rows[i][0], eventId: rows[i][2], title: rows[i][3], date: rows[i][4], note: rows[i][5] });
+  return out;
+}
+function followsOf(uid) {
+  const rows = tab('팔로우').getDataRange().getValues(), following = [], followers = [];
+  for (let i = 1; i < rows.length; i++) { if (rows[i][1] === uid) following.push(String(rows[i][2])); if (rows[i][2] === uid) followers.push(String(rows[i][1])); }
+  return { following: following, followers: followers };
+}
+
+function me(d) {
+  const u = userBySession(d.session);
+  if (!u) return json({ ok: false, error: '다시 로그인해 주세요', relogin: true });
+  const f = followsOf(u.id), info = userInfo(f.following);
+  return json({ ok: true, user: { id: u.id, nickname: u.nickname, bio: u.bio }, saves: savesOf(u.id), following: f.following.map(id => info[id]).filter(Boolean), followers: f.followers.length });
+}
+
+function saveEvent(d) {
+  const u = userBySession(d.session);
+  if (!u) return json({ ok: false, error: '다시 로그인해 주세요', relogin: true });
+  const eid = cleanText(d.eventId, 80);
+  if (!eid) return json({ ok: false, error: '행사 정보가 없어요' });
+  const note = safeText(cleanText(d.note, 80));
+  return withLock(() => {
+    const sh = tab('저장'), rows = sh.getDataRange().getValues();
+    for (let i = 1; i < rows.length; i++) {
+      if (rows[i][1] === u.id && rows[i][2] === eid) { if (d.note != null) sh.getRange(i + 1, 6).setValue(note); return json({ ok: true }); }
+    }
+    sh.appendRow([now(), u.id, eid, safeText(cleanText(d.title, 100)), cleanText(d.date, 10), note]);
+    CacheService.getScriptCache().remove('popular');
+    return json({ ok: true });
+  });
+}
+function saveMany(d) {
+  const u = userBySession(d.session);
+  if (!u) return json({ ok: false, error: '다시 로그인해 주세요', relogin: true });
+  const items = (Array.isArray(d.items) ? d.items : []).slice(0, 200);
+  return withLock(() => {
+    const sh = tab('저장'), have = {};
+    sh.getDataRange().getValues().forEach(r => { if (r[1] === u.id) have[r[2]] = true; });
+    const add = items.map(it => [now(), u.id, cleanText(it.eventId, 80), safeText(cleanText(it.title, 100)), cleanText(it.date, 10), ''])
+      .filter(r => r[2] && !have[r[2]] && (have[r[2]] = true));
+    if (add.length) sh.getRange(sh.getLastRow() + 1, 1, add.length, 6).setValues(add);
+    CacheService.getScriptCache().remove('popular');
+    return json({ ok: true, added: add.length });
+  });
+}
+function unsaveEvent(d) {
+  const u = userBySession(d.session);
+  if (!u) return json({ ok: false, error: '다시 로그인해 주세요', relogin: true });
+  return withLock(() => {
+    const sh = tab('저장'), rows = sh.getDataRange().getValues();
+    for (let i = rows.length - 1; i >= 1; i--) if (rows[i][1] === u.id && rows[i][2] === d.eventId) sh.deleteRow(i + 1);
+    CacheService.getScriptCache().remove('popular');
+    return json({ ok: true });
+  });
+}
+
+function follow(d, on) {
+  const u = userBySession(d.session);
+  if (!u) return json({ ok: false, error: '다시 로그인해 주세요', relogin: true });
+  const target = cleanText(d.userId, 10);
+  if (!target || target === u.id || !userInfo([target])[target]) return json({ ok: false, error: '팔로우할 수 없어요' });
+  return withLock(() => {
+    const sh = tab('팔로우'), rows = sh.getDataRange().getValues();
+    let found = 0;
+    for (let i = rows.length - 1; i >= 1; i--) if (rows[i][1] === u.id && rows[i][2] === target) { found++; if (!on) sh.deleteRow(i + 1); }
+    if (on && !found) sh.appendRow([now(), u.id, target]);
+    return json({ ok: true });
+  });
+}
+
+// 다른 사람의 리스트 (공개 정보만: 닉네임, 소개, 저장한 행사, 팔로워 수)
+function profile(d) {
+  const id = cleanText(d.userId, 10), u = userInfo([id])[id];
+  if (!u) return json({ ok: false, error: '없는 사용자예요' });
+  const f = followsOf(id), viewer = d.session ? userBySession(d.session) : null;
+  return json({ ok: true, user: u, saves: savesOf(id).slice(0, 200), followers: f.followers.length, following: f.following.length,
+    isFollowing: !!(viewer && f.followers.indexOf(viewer.id) >= 0), isMe: !!(viewer && viewer.id === id) });
+}
+
+// 내가 팔로우한 사람들이 최근 저장한 행사
+function feed(d) {
+  const u = userBySession(d.session);
+  if (!u) return json({ ok: false, error: '다시 로그인해 주세요', relogin: true });
+  const following = followsOf(u.id).following, info = userInfo(following);
+  const rows = tab('저장').getDataRange().getDisplayValues(), out = [];
+  for (let i = rows.length - 1; i >= 1 && out.length < 100; i--) {
+    if (following.indexOf(rows[i][1]) >= 0) out.push({ at: rows[i][0], user: info[rows[i][1]], eventId: rows[i][2], title: rows[i][3], date: rows[i][4], note: rows[i][5] });
+  }
+  return json({ ok: true, items: out });
+}
+
+function setProfile(d) {
+  const u = userBySession(d.session);
+  if (!u) return json({ ok: false, error: '다시 로그인해 주세요', relogin: true });
+  const nick = safeText(cleanText(d.nickname, 20)), bio = safeText(cleanText(d.bio, 80));
+  if (!nick) return json({ ok: false, error: '닉네임을 넣어 주세요' });
+  tab('사용자').getRange(u.row, 5, 1, 2).setValues([[nick, bio]]);
+  return json({ ok: true, user: { id: u.id, nickname: nick, bio: bio } });
+}
+
+// 행사별 저장 수 (앱이 '많이 저장한 순'으로 정렬할 때 씀). 10분 캐시
+function doGet(e) {
+  const type = e && e.parameter && e.parameter.type;
+  if (type !== 'popular') return json({ ok: true });
+  const cache = CacheService.getScriptCache(), hit = cache.get('popular');
+  if (hit) return ContentService.createTextOutput(hit).setMimeType(ContentService.MimeType.JSON);
+  const counts = {};
+  tab('저장').getDataRange().getValues().slice(1).forEach(r => { if (r[2]) counts[r[2]] = (counts[r[2]] || 0) + 1; });
+  const out = JSON.stringify({ ok: true, counts: counts });
+  if (out.length < 90000) cache.put('popular', out, 600);
+  return ContentService.createTextOutput(out).setMimeType(ContentService.MimeType.JSON);
 }

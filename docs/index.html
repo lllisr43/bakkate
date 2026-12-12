@@ -19,7 +19,9 @@
 /* ===== 설정: 여기만 바꾸면 돼요 ===== */
 window.CONFIG = {
   EVENTS_URL: 'events.json',   // 수집기가 만든 파일 (같은 폴더)
-  REGISTER_URL: 'https://script.google.com/macros/s/AKfycbw20TtqBRx-O3xSVSECZeBZtR6G6WgXPykyydi8J_DvvFUbn2j02Qx_GO9v-riR7hyWPw/exec' // 구글 Apps Script 웹 앱 주소
+  REGISTER_URL: 'https://script.google.com/macros/s/AKfycbw20TtqBRx-O3xSVSECZeBZtR6G6WgXPykyydi8J_DvvFUbn2j02Qx_GO9v-riR7hyWPw/exec', // 구글 Apps Script 웹 앱 주소
+  KAKAO_REST_KEY: '',          // 카카오 developers > 앱 키 > REST API 키 (공개돼도 되는 값)
+  NAVER_CLIENT_ID: ''          // 네이버 developers > Client ID (공개돼도 되는 값. Secret은 여기 넣지 말 것)
 };
 </script>
 <style>
@@ -121,7 +123,7 @@ nav.tabs button.on{color:var(--text);font-weight:700}
 (() => {
 const CAT = {
   '팝업':['#FFD66B','#3A2A00','#E8A400'], '마켓':['#8FE0A8','#0F2E1A','#1FA855'], '공연':['#B9B0FF','#1C1447','#6B5BD6'],
-  '전시':['#FFB39A','#3A1408','#E0602F'], '러닝':['#8CCBFF','#0B2440','#2F86E0'], '축제':['#FF9EC0','#3D0A1F','#D6336C'],
+  '전시':['#FFB39A','#3A1408','#E0602F'], '러닝':['#8CCBFF','#0B2440','#2F86E0'], '파티':['#C9A7FF','#22103F','#7B4DE0'], '축제':['#FF9EC0','#3D0A1F','#D6336C'],
   '체험':['#B8E986','#1F3300','#5C9E1F'], '기타':['#D1D6DB','#191F28','#8B95A1']
 };
 const SAMPLE = (() => {
@@ -137,7 +139,7 @@ const SAMPLE = (() => {
 
 const S = {
   events: [], sample: false, updated: '', tab: 'home', cat: '전체', region: '전체',
-  calMonth: null, calDay: null, savedTab: 'up', sheet: null, limit: 20, fun: localStorage.getItem('bk-fun') !== '0',
+  calMonth: null, calDay: null, savedTab: 'mine', sheet: null, limit: 20, user: load('bk_user', null), me: null, feed: null, pop: {},
   saved: new Set(load('bk_saved', [])), rsvps: load('bk_rsvps', []), host: load('bk_host', null), hostData: null, theme: load('bk_theme', 'system'), pos: null
 };
 function load(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
@@ -173,10 +175,8 @@ function byRegion(e) { return S.region === '전체' || regionKey(e.region || e.a
 function dayEvents(ds, withCat = true) {
   const day = parse(ds);
   let list = S.events.filter(e => inRange(e, day, day) && byRegion(e) && (!withCat || S.cat === '전체' || cat(e) === S.cat));
-  if (withCat && S.fun) list = list.filter(isFun);
   if (S.pos) list = list.map(e => ({ e, k: km(e) })).sort((x, y) => (x.k ?? 1e9) - (y.k ?? 1e9)).map(x => x.e);
-  else if (withCat && S.fun) list.sort((x, y) => funScore(y) - funScore(x) || (x.time || '99').localeCompare(y.time || '99'));
-  else list.sort((x, y) => (x.start === ds) === (y.start === ds) ? (x.time || '99').localeCompare(y.time || '99') : (x.start === ds ? -1 : 1));
+  else list.sort((x, y) => (S.pop[y.id] || 0) - (S.pop[x.id] || 0) || funScore(y) - funScore(x) || (x.time || '99').localeCompare(y.time || '99'));
   return list;
 }
 function regions() {
@@ -206,7 +206,7 @@ function funScore(e) {
   let s = 0;
   const c = e.category;
   if (e.source === '직접 등록' || e.source === '주최자') s += 6;
-  if (c === '팝업') s += 5; else if (c === '마켓' || c === '축제') s += 4; else if (c === '러닝' && /러닝|마라톤|달리기|(^|\s)런(\s|$)/.test(t)) s += 3; else if (c === '체험') s += 1;
+  if (c === '팝업' || c === '파티') s += 5; else if (c === '마켓' || c === '축제') s += 4; else if (c === '러닝' && /러닝|마라톤|달리기|(^|\s)런(\s|$)/.test(t)) s += 3; else if (c === '체험') s += 1;
   if (FUN_UP.test(t)) s += 3;
   if (FUN_DOWN.test(t)) s -= 4;
   if (/시립|구립|군립|도립|시민|구민|군민/.test(t)) s -= 2;
@@ -219,8 +219,6 @@ function funScore(e) {
   if (days > 90) s -= 2;
   return (e._fun = s);
 }
-const FUN_MIN = 2;
-const isFun = e => funScore(e) >= FUN_MIN;
 
 /* ---------- 화면 ---------- */
 const ICON = '<svg width="28" height="28" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" fill="#000"/><path d="M139 341V222a79.5 79.5 0 0 1 159 0v117" fill="none" stroke="#fff" stroke-width="22"/><path d="M196 370V254a83 83 0 0 1 166 0v116" fill="none" stroke="#fff" stroke-width="22"/><path d="M139 341l57 29m102-31l64 31" stroke="#fff" stroke-width="22" stroke-linecap="round"/><path d="M256 188c3 68 10 82 83 85-73 3-80 17-83 85-3-68-10-82-83-85 73-3 80-17 83-85z" fill="#9D99F7"/></svg>';
@@ -260,17 +258,17 @@ function calendar() {
 function home() {
   const ds = S.calDay, d = parse(ds), list = dayEvents(ds), all = dayEvents(ds, false);
   const t0 = iso(new Date()), rel = ds === t0 ? '오늘' : ds === iso(addDays(new Date(), 1)) ? '내일' : '';
-  const funAll = all.filter(isFun), base = S.fun ? funAll : all;
-  const picks = all.filter(e => safeUrl(e.image) && isFun(e)).sort((x, y) => funScore(y) - funScore(x)).slice(0, 8);
+  const base = all;
+  const picks = all.filter(e => safeUrl(e.image)).sort((x, y) => (S.pop[y.id] || 0) - (S.pop[x.id] || 0) || funScore(y) - funScore(x)).slice(0, 8);
   const pk = picks.length >= 2 ? picks : list.slice(0, 6);
   let h = header();
   if (S.sample) h += '<div class="banner">지금은 예시 데이터예요. 수집기가 events.json을 만들면 실제 행사가 나와요.</div>';
   h += calendar();
   h += '<section class="intro" id="day"><span class="meta">' + (rel ? rel + ' · ' : '') + md(ds) + ' ' + WD[d.getDay()] + '요일' + (S.pos ? ' · 가까운 순' : '') + '</span>' +
-    '<h1 class="big" style="font-size:27px">' + (all.length ? (S.fun ? '이날 가볼 만한 곳<br>' + funAll.length + '개 골랐어요' : '이날 갈 수 있는 곳<br>' + all.length + '개 있어요') : '이날은 아직<br>등록된 행사가 없어요') + '</h1>' +
-    (all.length ? '<button class="chip sm' + (S.fun ? ' on' : '') + '" data-act="fun" style="margin-top:12px;align-self:flex-start" aria-pressed="' + S.fun + '">' + (S.fun ? '✓ 재밌는 것만 · 전체 ' + all.length + '개 보기' : '재밌는 것만 보기') + '</button>' : '') + '</section>';
+    '<h1 class="big" style="font-size:27px">' + (all.length ? '이날 갈 수 있는 곳<br>' + all.length + '개 있어요' : '이날은 아직<br>등록된 행사가 없어요') + '</h1>' +
+'</section>';
   if (!all.length) return h + '<button class="promo" data-act="register"><span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:16px;font-weight:700">이날 행사를 여시나요?</span><span style="font-size:13px;color:var(--sub)">지금은 무료로 등록할 수 있어요</span></span><span class="cta">등록하기</span></button>';
-  h += '<div class="chips hs" style="padding-bottom:16px;gap:6px">' + ['전체', '팝업', '마켓', '공연', '전시', '축제', '러닝', '체험'].map(c => {
+  h += '<div class="chips hs" style="padding-bottom:16px;gap:6px">' + ['전체', '팝업', '파티', '마켓', '공연', '전시', '축제', '러닝'].map(c => {
     const n = c === '전체' ? base.length : base.filter(e => cat(e) === c).length;
     return n ? '<button class="chip sm' + (S.cat === c ? ' on' : '') + '" data-cat="' + c + '">' + c + ' ' + n + '</button>' : '';
   }).join('') + '</div>';
@@ -293,19 +291,126 @@ function mapView() {
   const d = parse(S.calDay);
   return header() + '<div style="padding:4px 20px 12px;display:flex;justify-content:space-between;align-items:center"><b style="font-size:20px;font-weight:800;letter-spacing:-.6px">' + md(S.calDay) + ' ' + WD[d.getDay()] + '요일 · ' + dayEvents(S.calDay).length + '곳</b><button class="chip sm" data-tab="home">날짜 바꾸기</button></div><div id="map" role="application" aria-label="행사 지도"></div>';
 }
+/* ---------- 내 리스트 · 로그인 · 팔로우 ---------- */
+const APP_URL = location.origin + location.pathname;
+const loginReady = { kakao: !!CONFIG.KAKAO_REST_KEY, naver: !!CONFIG.NAVER_CLIENT_ID };
+function loginButtons() {
+  return '<div style="display:flex;flex-direction:column;gap:8px">' +
+    '<button class="btn" data-act="login" data-p="kakao" style="background:#FEE500;color:#191919;min-height:52px;font-size:16px">카카오로 시작하기</button>' +
+    '<button class="btn" data-act="login" data-p="naver" style="background:#03C75A;color:#fff;min-height:52px;font-size:16px">네이버로 시작하기</button></div>';
+}
+function loginCard(msg) {
+  return '<section class="card" style="padding:22px 20px;display:flex;flex-direction:column;gap:14px"><span style="display:flex;flex-direction:column;gap:4px"><b style="font-size:18px">' + esc(msg) + '</b>' +
+    '<span style="font-size:14px;color:var(--sub);line-height:1.55">로그인하면 내가 저장한 행사를 친구에게 공유하고, 취향 맞는 사람을 팔로우할 수 있어요</span></span>' + loginButtons() + '</section>';
+}
+function noteRow(e, note, who) {
+  return '<div>' + row(e) + (note || who ? '<div style="padding:0 12px 12px 86px;margin-top:-6px;font-size:13px;color:var(--sub);line-height:1.5">' +
+    (who ? '<button data-user="' + esc(who.id) + '" style="border:0;background:none;padding:0;color:var(--text);font-weight:700;font-size:13px;cursor:pointer">' + esc(who.nickname) + '</button> ' : '') +
+    (note ? '“' + esc(note) + '”' : '님이 저장') + '</div>' : '') + '</div>';
+}
+function savedRows(saves, upcomingOnly) {
+  const t0 = iso(new Date()), byId = {}; S.events.forEach(e => byId[e.id] = e);
+  const items = saves.map(x => ({ x, e: byId[x.eventId] })).filter(o => o.e);
+  const up = items.filter(o => (o.e.end || o.e.start) >= t0).sort((a, b) => a.e.start < b.e.start ? -1 : 1);
+  const past = upcomingOnly ? [] : items.filter(o => (o.e.end || o.e.start) < t0);
+  return { up, past, html: up.map(o => noteRow(o.e, o.x.note)).join('') + (past.length ? '<div class="sec" style="padding:16px 12px 4px">지난 행사</div>' + past.map(o => noteRow(o.e, o.x.note)).join('') : '') };
+}
 function savedView() {
-  const t0 = iso(new Date()), all = S.events.filter(e => S.saved.has(e.id));
-  const seg = '<div class="seg">' + [['up','다가오는 행사'],['past','지난 행사'],['rsvp','신청 내역']].map(([k, l]) => '<button data-st="' + k + '" class="' + (S.savedTab === k ? 'on' : '') + '">' + l + '</button>').join('') + '</div>';
-  const top = header() + '<div style="padding:8px 20px 14px"><h1 class="big" style="font-size:26px">내 행사</h1></div>' + seg;
+  const t0 = iso(new Date());
+  const seg = '<div class="seg">' + [['mine','내 리스트'],['feed','팔로잉'],['rsvp','신청 내역']].map(([k, l]) => '<button data-st="' + k + '" class="' + (S.savedTab === k ? 'on' : '') + '">' + l + '</button>').join('') + '</div>';
+  let top = header();
+  if (S.user) {
+    const m = S.me;
+    top += '<div style="padding:8px 20px 16px;display:flex;flex-direction:column;gap:10px"><span style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px"><span style="display:flex;flex-direction:column;gap:4px;min-width:0">' +
+      '<h1 class="big" style="font-size:26px;margin:0">' + esc(S.user.nickname) + '</h1>' + (S.user.bio ? '<span style="font-size:14px;color:var(--sub)">' + esc(S.user.bio) + '</span>' : '') +
+      '<span style="font-size:13px;color:var(--sub)">팔로워 ' + (m ? m.followers : '-') + ' · 팔로잉 ' + (m ? m.following.length : '-') + '</span></span>' +
+      '<button class="chip sm" data-act="edit-profile">편집</button></span>' +
+      '<button class="btn blue" data-act="share-list" style="min-height:48px;font-size:15px">내 리스트 공유하기</button></div>';
+  } else top += '<div style="padding:8px 20px 14px"><h1 class="big" style="font-size:26px">내 리스트</h1></div>';
+  top += seg;
   if (S.savedTab === 'rsvp') {
     const rs = S.rsvps.slice().sort((x, y) => x.start < y.start ? -1 : 1);
     return top + (rs.length ? '<section class="card" style="padding-top:8px">' + rs.map(r => '<button class="row" data-open="' + esc(r.id) + '"><span class="when"><small>' + esc(md(r.start).split(' ')[0]) + '</small><b>' + esc(String(parse(r.start).getDate())) + '</b></span><span class="vline"></span>' +
       '<span class="rbody"><span class="t">' + esc(r.title) + '</span><span class="s">신청번호 ' + esc(r.code) + ' · ' + r.people + '명' + (r.start < t0 ? ' · 지난 행사' : '') + '</span></span></button>').join('') + '</section>'
       : '<div class="empty" style="padding:60px 20px"><b style="display:block;color:var(--text);font-size:17px;margin-bottom:8px">신청한 행사가 없어요</b>직접 등록된 행사에서 참가 신청을 할 수 있어요</div>');
   }
-  const list = all.filter(e => S.savedTab === 'up' ? (e.end || e.start) >= t0 : (e.end || e.start) < t0);
-  return top + (list.length ? '<section class="card" style="padding-top:8px">' + list.map(row).join('') + '</section>' :
-    '<div class="empty" style="padding:60px 20px"><b style="display:block;color:var(--text);font-size:17px;margin-bottom:8px">' + (S.savedTab === 'up' ? '저장한 행사가 없어요' : '지난 행사가 없어요') + '</b>마음에 드는 행사에서 저장을 눌러보세요<br><br><button class="chip on" data-tab="home">행사 둘러보기</button></div>');
+  if (S.savedTab === 'feed') {
+    if (!S.user) return top + loginCard('친구들이 저장한 행사를 볼 수 있어요');
+    if (!S.feed) return top + '<div class="empty">불러오는 중…</div>';
+    const byId = {}; S.events.forEach(e => byId[e.id] = e);
+    const t0b = iso(new Date()), items = S.feed.filter(x => byId[x.eventId] && (byId[x.eventId].end || byId[x.eventId].start) >= t0b);
+    const people = S.me && S.me.following.length ? '<div class="chips hs" style="padding-bottom:12px;gap:6px">' + S.me.following.map(u => '<button class="chip sm" data-user="' + esc(u.id) + '">' + esc(u.nickname) + '</button>').join('') + '</div>' : '';
+    return top + people + (items.length ? '<section class="card" style="padding-top:8px">' + items.map(x => noteRow(byId[x.eventId], x.note, x.user)).join('') + '</section>'
+      : '<div class="empty" style="padding:50px 20px"><b style="display:block;color:var(--text);font-size:17px;margin-bottom:8px">아직 볼 게 없어요</b>친구가 보낸 리스트 링크에서 팔로우하면<br>그 사람이 저장한 행사가 여기 떠요</div>');
+  }
+  const saves = S.user && S.me ? S.me.saves : [...S.saved].map(id => ({ eventId: id }));
+  const r = savedRows(saves);
+  return top + (r.up.length || r.past.length ? '<section class="card" style="padding-top:8px">' + r.html + '</section>' :
+    '<div class="empty" style="padding:50px 20px"><b style="display:block;color:var(--text);font-size:17px;margin-bottom:8px">저장한 행사가 없어요</b>마음에 드는 행사에서 저장을 눌러보세요<br><br><button class="chip on" data-tab="home">행사 둘러보기</button></div>') +
+    (S.user ? '' : loginCard('내 리스트를 친구에게 보여주세요'));
+}
+function profileView() {
+  const p = S.sheet.data;
+  const bar = '<div class="bar"><button class="iconbtn" data-act="close" aria-label="뒤로">' + svg(P.back, 2.2) + '</button><span style="display:flex"><button class="iconbtn" data-act="share-profile" aria-label="공유">' + svg(P.share) + '</button></span></div>';
+  if (!p) return bar + '<div class="empty" style="padding:60px 20px">불러오는 중…</div>';
+  if (!p.ok) return bar + '<div class="empty" style="padding:60px 20px">' + esc(p.error) + '</div>';
+  const r = savedRows(p.saves, true);
+  const btn = p.isMe ? '<button class="btn gray" data-act="my-list" style="min-height:48px;font-size:15px">내 리스트예요</button>'
+    : '<button class="btn ' + (p.isFollowing ? 'gray' : 'blue') + '" data-act="follow" style="min-height:48px;font-size:15px">' + (p.isFollowing ? '팔로잉 중' : '팔로우') + '</button>';
+  return bar + '<div class="hero" style="padding-bottom:12px;gap:8px"><span style="font-size:14px;font-weight:700;color:var(--blue)">바까테 리스트</span><h1>' + esc(p.user.nickname) + '</h1>' +
+    (p.user.bio ? '<span style="font-size:15px;color:var(--sub)">' + esc(p.user.bio) + '</span>' : '') +
+    '<span style="font-size:13px;color:var(--sub)">저장한 행사 ' + r.up.length + ' · 팔로워 ' + p.followers + ' · 팔로잉 ' + p.following + '</span>' + btn + '</div>' +
+    (r.up.length ? '<section class="card" style="padding-top:8px">' + r.html + '</section>' : '<div class="empty" style="padding:40px 20px">다가오는 저장 행사가 없어요</div>');
+}
+function profileEditView() {
+  return '<div class="bar"><button class="iconbtn" data-act="close" aria-label="뒤로">' + svg(P.back, 2.2) + '</button></div><div class="hero" style="padding-bottom:6px"><h1>프로필</h1></div>' +
+    '<form class="form" id="profile-form"><label>닉네임<input name="nickname" maxlength="20" required value="' + esc(S.user.nickname) + '"></label>' +
+    '<label>한 줄 소개<input name="bio" maxlength="80" placeholder="예: 성수 팝업 다 가보는 사람" value="' + esc(S.user.bio || '') + '"></label>' +
+    '<button class="btn blue" type="submit">저장</button><button class="btn gray" type="button" data-act="logout">로그아웃</button></form>';
+}
+async function loadMe() {
+  if (!S.user) return;
+  const r = await api({ type: 'me' });
+  if (r.ok) { S.me = r; S.user = Object.assign(S.user, r.user); store('bk_user', S.user); r.saves.forEach(x => S.saved.add(x.eventId)); store('bk_saved', [...S.saved]); }
+  else if (r.relogin) { S.user = null; S.me = null; store('bk_user', null); }
+  render();
+}
+async function loadFeed() { const r = await api({ type: 'feed' }); S.feed = r.ok ? r.items : []; render(); }
+async function openProfile(id) {
+  S.sheet = { type: 'profile', id, data: null }; render();
+  const r = await api({ type: 'profile', userId: id });
+  if (S.sheet && S.sheet.type === 'profile' && S.sheet.id === id) { S.sheet.data = r; render(); }
+}
+async function loadPopular() {
+  if (!CONFIG.REGISTER_URL) return;
+  try { const r = await (await fetch(CONFIG.REGISTER_URL + '?type=popular')).json(); if (r.ok) { S.pop = r.counts || {}; render(); } } catch (x) {}
+}
+function startLogin(p) {
+  if (!loginReady[p]) return toast((p === 'kakao' ? '카카오' : '네이버') + ' 로그인은 곧 열려요');
+  const st = p + '-' + Math.random().toString(36).slice(2, 12);
+  try { sessionStorage.setItem('bk_state', st); sessionStorage.setItem('bk_return', JSON.stringify({ tab: S.tab, day: S.calDay, u: S.sheet && S.sheet.type === 'profile' ? S.sheet.id : null })); } catch (x) {}
+  const q = (o) => Object.keys(o).map(k => k + '=' + encodeURIComponent(o[k])).join('&');
+  location.href = p === 'kakao'
+    ? 'https://kauth.kakao.com/oauth/authorize?' + q({ response_type: 'code', client_id: CONFIG.KAKAO_REST_KEY, redirect_uri: APP_URL, state: st })
+    : 'https://nid.naver.com/oauth2.0/authorize?' + q({ response_type: 'code', client_id: CONFIG.NAVER_CLIENT_ID, redirect_uri: APP_URL, state: st });
+}
+async function finishLogin(params) {
+  const code = params.get('code'), st = params.get('state') || '';
+  let want = '', back = {};
+  try { want = sessionStorage.getItem('bk_state') || ''; back = JSON.parse(sessionStorage.getItem('bk_return') || '{}'); sessionStorage.removeItem('bk_state'); } catch (x) {}
+  history.replaceState(null, '', APP_URL + (back.u ? '?u=' + encodeURIComponent(back.u) : ''));
+  if (!code || !st || st !== want) return params.get('error') ? toast('로그인을 취소했어요') : null;
+  toast('로그인하는 중…');
+  const r = await api({ type: 'login', provider: st.split('-')[0], code, state: st, redirect: APP_URL });
+  if (!r.ok) return toast(r.error);
+  S.user = Object.assign({ session: r.session }, r.user); store('bk_user', S.user);
+  if (S.saved.size) await api({ type: 'saveMany', items: [...S.saved].map(id => { const e = S.events.find(x => x.id === id); return { eventId: id, title: e ? e.title : '', date: e ? e.start : '' }; }) });
+  if (back.tab) S.tab = back.tab; if (back.day) S.calDay = back.day;
+  toast(r.isNew ? '환영해요, ' + r.user.nickname + ' 님' : r.user.nickname + ' 님, 반가워요');
+  await loadMe();
+}
+async function shareLink(title, text, url) {
+  try { if (navigator.share) await navigator.share({ title, text, url }); else { await navigator.clipboard.writeText(url); toast('링크를 복사했어요'); } } catch (x) {}
 }
 function detail(e) {
   const c = CAT[cat(e)], img = safeUrl(e.image), url = safeUrl(e.url), saved = S.saved.has(e.id);
@@ -314,7 +419,10 @@ function detail(e) {
   return '<div class="bar"><button class="iconbtn" data-act="close" aria-label="뒤로">' + svg(P.back, 2.2) + '</button><span style="display:flex"><button class="iconbtn" data-act="share" aria-label="공유">' + svg(P.share) + '</button></span></div>' +
     '<div class="hero">' + (img ? '<div class="img" style="background-image:url(&quot;' + esc(img) + '&quot;)" role="img" aria-label="행사 포스터"></div>' : '') +
     '<span style="align-self:flex-start;background:' + c[0] + ';color:' + c[1] + ';border-radius:999px;padding:5px 11px;font-size:13px;font-weight:700">' + esc(cat(e)) + '</span>' +
-    '<h1>' + esc(e.title) + '</h1><span style="font-size:15px;color:var(--sub)">' + esc(e.place || e.region || '') + '</span></div><div class="gap"></div>' +
+    '<h1>' + esc(e.title) + '</h1><span style="font-size:15px;color:var(--sub)">' + esc(e.place || e.region || '') + '</span>' +
+    (S.pop[e.id] ? '<span style="font-size:14px;font-weight:700;color:var(--blue)">' + S.pop[e.id] + '명이 저장했어요</span>' : '') + '</div>' +
+    (saved && S.user ? '<form id="note-form" style="display:flex;gap:8px;padding:0 20px 16px"><input name="note" maxlength="80" aria-label="한마디" placeholder="한마디 남기기 (예: 오픈런 추천)" value="' + esc(((S.me && S.me.saves.find(x => x.eventId === e.id)) || {}).note || '') + '" style="flex:1;min-width:0;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface);padding:0 12px;font-size:15px"><button class="chip sm on" type="submit">남기기</button></form>' : '') +
+    '<div class="gap"></div>' +
     '<div class="kv"><div><span>날짜</span><span>' + esc(dateText(e)) + '</span></div>' + (e.time ? '<div><span>시간</span><span>' + esc(e.time) + '</span></div>' : '') +
     '<div><span>장소</span><span>' + esc([e.place, e.address].filter((v, i, a) => v && a.indexOf(v) === i).join('\n') || '정보 없음') + '</span></div>' +
     '<div><span>입장료</span><span style="color:var(--blue);font-weight:700">' + esc(priceText(e)) + '</span></div>' +
@@ -358,7 +466,7 @@ function registerView() {
   return '<div class="bar"><button class="iconbtn" data-act="host" aria-label="뒤로">' + svg(P.back, 2.2) + '</button></div>' +
     '<div class="hero" style="padding-bottom:10px"><h1>어떤 행사를 여시나요?</h1><span style="align-self:flex-start;background:var(--tint);color:var(--blue);border-radius:10px;padding:6px 10px;font-size:13px;font-weight:700">지금은 등록 수수료 0원이에요</span></div>' +
     '<form class="form" id="reg-form"><label>행사 이름<input name="title" required maxlength="100" placeholder="예) 성수 빈티지 플리마켓"></label>' +
-    '<label>종류<select name="category">' + ['팝업', '마켓', '공연', '전시', '러닝', '기타'].map(c => '<option>' + c + '</option>').join('') + '</select></label>' +
+    '<label>종류<select name="category">' + ['팝업', '파티', '마켓', '공연', '전시', '러닝', '기타'].map(c => '<option>' + c + '</option>').join('') + '</select></label>' +
     '<div class="two"><label>시작일<input type="date" name="start" required min="' + t + '"></label><label>종료일<input type="date" name="end" min="' + t + '"></label></div>' +
     '<div class="two"><label>시간<input name="time" maxlength="30" placeholder="11:00"></label><label>입장료<select name="fee"><option>무료</option><option>유료</option></select></label></div>' +
     '<label>장소<input name="place" required maxlength="200" placeholder="주소나 장소 이름"></label>' +
@@ -448,13 +556,13 @@ let map = null, lastSheet = '';
 function render() {
   const root = document.getElementById('root');
   const main = S.tab === 'home' ? home() : S.tab === 'map' ? mapView() : savedView();
-  const tabs = [['home','캘린더',P.cal],['map','지도',P.map],['saved','내 행사',P.saved]];
+  const tabs = [['home','캘린더',P.cal],['map','지도',P.map],['saved','내 리스트',P.saved]];
   let html = '<div class="app">' + main + '</div><nav class="tabs" aria-label="메뉴">' + tabs.map(([k, l, p]) =>
     '<button data-tab="' + k + '" class="' + (S.tab === k ? 'on' : '') + '"' + (S.tab === k ? ' aria-current="page"' : '') + '>' + svg(p, S.tab === k ? 2.4 : 2) + l + '</button>').join('') + '</nav>';
   if (S.sheet) {
     const body = S.sheet.type === 'event' ? detail(S.sheet.e) : S.sheet.type === 'rsvp' ? rsvpView(S.sheet.e) : S.sheet.type === 'done' ? rsvpDone(S.sheet.r, S.sheet.e)
       : S.sheet.type === 'register' ? registerView() : S.sheet.type === 'host' ? (S.host ? hostHome() : hostGate()) : S.sheet.type === 'host-apply' ? hostApplyView()
-      : S.sheet.type === 'host-sent' ? hostSent(S.sheet.already, S.sheet.status) : S.sheet.type === 'host-event' ? hostEvent(S.sheet.id) : S.sheet.type === 'checkin' ? checkinView() : settingsView();
+      : S.sheet.type === 'host-sent' ? hostSent(S.sheet.already, S.sheet.status) : S.sheet.type === 'host-event' ? hostEvent(S.sheet.id) : S.sheet.type === 'checkin' ? checkinView() : S.sheet.type === 'profile' ? profileView() : S.sheet.type === 'profile-edit' ? profileEditView() : settingsView();
     const key = S.sheet.type + (S.sheet.e ? S.sheet.e.id : '') + (S.sheet.id || '');
     html += '<div class="sheet' + (key !== lastSheet ? ' anim' : '') + '" role="dialog" aria-modal="true">' + body + '</div>';
     lastSheet = key;
@@ -486,7 +594,8 @@ function send(obj) {
 }
 async function api(obj) {
   if (!CONFIG.REGISTER_URL) return { ok: false, error: '아직 서버 주소가 연결되지 않았어요' };
-  if (S.host) obj = Object.assign({ email: S.host.email, code: S.host.code }, obj);
+  if (S.host && /^(hostLogin|event|rsvpStatus|eventCancel)$/.test(obj.type)) obj = Object.assign({ email: S.host.email, code: S.host.code }, obj);
+  if (S.user && obj.session == null) obj = Object.assign({ session: S.user.session }, obj);
   try {
     const r = await fetch(CONFIG.REGISTER_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(obj) });
     return await r.json();
@@ -502,16 +611,17 @@ function code() { const c = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let s = 'BK-'; f
 function toast(t) { document.querySelectorAll('.toast').forEach(x => x.remove()); const d = document.createElement('div'); d.setAttribute('role', 'status'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 2200); }
 
 document.addEventListener('click', async (ev) => {
-  const b = ev.target.closest('[data-hev],[data-rs],[data-tab],[data-cat],[data-open],[data-act],[data-day],[data-mon],[data-st],[data-theme-set]');
-  if (!b) return;
+  const b = ev.target.closest('[data-hev],[data-rs],[data-tab],[data-cat],[data-open],[data-user],[data-act],[data-day],[data-mon],[data-st],[data-theme-set]');
+  if (!b || b.tagName === 'SELECT') return; // 지역 선택은 change에서 처리 (여기서 다시 그리면 선택창이 닫힘)
   const d = b.dataset;
-  if (d.tab) { S.tab = d.tab; S.sheet = null; scrollTo(0, 0); }
+  if (d.tab) { S.tab = d.tab; S.sheet = null; scrollTo(0, 0); if (d.tab === 'saved') { loadMe(); if (S.savedTab === 'feed') loadFeed(); } }
+  else if (d.user) return openProfile(d.user);
   else if (d.cat) { S.cat = d.cat; S.limit = 20; }
   else if (d.open) return open(d.open);
   else if (d.day) { S.calDay = d.day; S.cat = '전체'; S.limit = 20; }
   else if (d.mon) { const m = S.calMonth; S.calMonth = new Date(m.getFullYear(), m.getMonth() + Number(d.mon), 1); }
   else if (d.act === 'today') { const n = new Date(); S.calMonth = new Date(n.getFullYear(), n.getMonth(), 1); S.calDay = iso(n); S.cat = '전체'; }
-  else if (d.st) S.savedTab = d.st;
+  else if (d.st) { S.savedTab = d.st; if (d.st === 'feed' && S.user) loadFeed(); }
   else if (d.themeSet) { S.theme = d.themeSet; store('bk_theme', S.theme); applyTheme(); }
   else if (d.act === 'close') S.sheet = null;
   else if (d.act === 'rsvp') S.sheet = { type: 'rsvp', e: S.sheet.e, people: 2 };
@@ -526,7 +636,6 @@ document.addEventListener('click', async (ev) => {
   }
   else if (d.act === 'more') S.limit += 20;
   else if (d.act === 'settings') S.sheet = { type: 'settings' };
-  else if (d.act === 'fun') { S.fun = !S.fun; S.cat = '전체'; S.limit = 20; try { localStorage.setItem('bk-fun', S.fun ? '1' : '0'); } catch (x) {} }
   else if (d.act === 'register') { if (!S.host) { S.sheet = { type: 'host' }; toast('승인된 주최자만 등록할 수 있어요'); } else S.sheet = { type: 'register' }; }
   else if (d.act === 'host') { S.sheet = { type: 'host' }; if (S.host) loadHost(); }
   else if (d.act === 'host-apply') S.sheet = { type: 'host-apply' };
@@ -538,7 +647,25 @@ document.addEventListener('click', async (ev) => {
     if (!S.sheet.confirm) S.sheet.confirm = true;
     else { const r = await api({ type: 'eventCancel', eventId: d.id }); if (r.ok) { toast('행사를 취소했어요'); S.sheet = { type: 'host' }; await loadHost(true); } else toast(r.error); }
   }
-  else if (d.act === 'save') { const id = S.sheet.e.id; S.saved.has(id) ? S.saved.delete(id) : S.saved.add(id); store('bk_saved', [...S.saved]); toast(S.saved.has(id) ? '저장했어요' : '저장을 취소했어요'); }
+  else if (d.act === 'save') {
+    const e = S.sheet.e, on = !S.saved.has(e.id);
+    on ? S.saved.add(e.id) : S.saved.delete(e.id); store('bk_saved', [...S.saved]);
+    S.pop[e.id] = Math.max(0, (S.pop[e.id] || 0) + (S.user ? (on ? 1 : -1) : 0));
+    toast(on ? (S.user ? '내 리스트에 담았어요' : '저장했어요. 로그인하면 친구에게 공유할 수 있어요') : '저장을 취소했어요');
+    if (S.user) api(on ? { type: 'save', eventId: e.id, title: e.title, date: e.start } : { type: 'unsave', eventId: e.id }).then(r => { if (r.ok) loadMe(); });
+  }
+  else if (d.act === 'login') return startLogin(d.p);
+  else if (d.act === 'logout') { S.user = null; S.me = null; S.feed = null; store('bk_user', null); S.sheet = null; toast('로그아웃했어요'); }
+  else if (d.act === 'edit-profile') S.sheet = { type: 'profile-edit' };
+  else if (d.act === 'my-list') { S.sheet = null; S.tab = 'saved'; S.savedTab = 'mine'; }
+  else if (d.act === 'share-list') return shareLink(S.user.nickname + '님의 바까테 리스트', '요즘 가볼 만한 행사 모아놨어요', APP_URL + '?u=' + S.user.id);
+  else if (d.act === 'share-profile') { const p = S.sheet.data; if (p && p.ok) shareLink(p.user.nickname + '님의 바까테 리스트', '요즘 가볼 만한 행사 모아놨어요', APP_URL + '?u=' + p.user.id); return; }
+  else if (d.act === 'follow') {
+    if (!S.user) { toast('로그인하면 팔로우할 수 있어요'); S.sheet.needLogin = true; return startLogin(loginReady.kakao ? 'kakao' : 'naver'); }
+    const p = S.sheet.data, on = !p.isFollowing; p.isFollowing = on; p.followers += on ? 1 : -1; render();
+    const r = await api({ type: on ? 'follow' : 'unfollow', userId: p.user.id });
+    if (!r.ok) { p.isFollowing = !on; p.followers += on ? -1 : 1; toast(r.error); } else { toast(on ? '팔로우했어요' : '팔로우를 끊었어요'); S.feed = null; loadMe(); }
+  }
   else if (d.act === 'share') {
     const e = S.sheet.e, text = e.title + ' · ' + dateText(e) + ' · ' + (e.place || '');
     try { if (navigator.share) await navigator.share({ title: e.title, text, url: safeUrl(e.url) || location.href }); else { await navigator.clipboard.writeText(text); toast('복사했어요'); } } catch (x) {}
@@ -564,6 +691,19 @@ document.addEventListener('submit', async (ev) => {
       S.sheet = { type: 'done', r, e }; render();
     } catch (x) { btn.disabled = false; btn.textContent = people + '명 신청하기'; toast('보내지 못했어요. 다시 시도해 주세요'); }
     return;
+  }
+  if (ev.target.id === 'note-form') {
+    ev.preventDefault();
+    const e = S.sheet.e, note = new FormData(ev.target).get('note') || '';
+    const r = await api({ type: 'save', eventId: e.id, title: e.title, date: e.start, note });
+    if (r.ok) { toast('한마디를 남겼어요'); await loadMe(); } else toast(r.error);
+    return;
+  }
+  if (ev.target.id === 'profile-form') {
+    ev.preventDefault();
+    const f = Object.fromEntries(new FormData(ev.target).entries()), r = await api({ type: 'setProfile', nickname: f.nickname, bio: f.bio });
+    if (!r.ok) return toast(r.error);
+    S.user = Object.assign(S.user, r.user); store('bk_user', S.user); S.sheet = null; render(); return toast('바꿨어요');
   }
   const id = ev.target.id;
   if (['reg-form', 'host-login', 'host-apply', 'checkin'].indexOf(id) < 0) return;
@@ -603,6 +743,12 @@ async function boot() {
     if (j.updated_at) { const u = new Date(j.updated_at); S.updated = (u.getMonth() + 1) + '/' + u.getDate(); }
   } catch (x) { S.events = SAMPLE; S.sample = true; }
   render();
+  loadPopular();
+  const params = new URLSearchParams(location.search);
+  if (params.get('code') || params.get('error')) await finishLogin(params);
+  else if (S.user) loadMe();
+  const u = new URLSearchParams(location.search).get('u');
+  if (u && /^[a-z0-9]{4,10}$/.test(u)) openProfile(u);
 }
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 boot();
