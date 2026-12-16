@@ -1,16 +1,16 @@
 {
- "updated_at": "2026-12-16T06:01:15+09:00",
+ "updated_at": "2026-12-17T05:24:10+09:00",
  "range": [
-  "2026-12-15",
-  "2027-02-13"
+  "2026-12-16",
+  "2027-02-14"
  ],
  "sources": {
-  "서울시": "264건",
-  "KOPIS": "2343건",
+  "서울시": "276건",
+  "KOPIS": "2371건",
   "한국관광공사": "61건",
   "직접 등록": "0건"
  },
- "count": 2661,
+ "count": 2701,
  "events": [
   {
    "id": "kopis-PF185428",
@@ -493,6 +493,48 @@
    "tel": "010-6889-7388"
   },
   {
+   "id": "kopis-PF173894",
+   "source": "KOPIS",
+   "title": "프리즌 [H씨어터]",
+   "category": "공연",
+   "start": "2021-05-01",
+   "end": "2026-12-31",
+   "place": "에이치씨어터",
+   "address": "서울특별시 종로구 이화장길 54 (이화동)",
+   "region": "서울특별시",
+   "lat": 37.582617,
+   "lng": 126.998828,
+   "is_free": false,
+   "price": "전석 50,000원",
+   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF173894_260413_145942.gif",
+   "url": "https://ticket.11st.co.kr/Product/Detail?id=265154",
+   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
+   "time": "월요일(14:00), 화요일 ~ 금요일(16:00), 토요일(14:00,16:30), 일요일(15:00)",
+   "description": null,
+   "genre": "뮤지컬",
+   "age": "만 9세 이상",
+   "host": "(주)극단가게",
+   "booking": [
+    {
+     "name": "11번가",
+     "url": "https://ticket.11st.co.kr/Product/Detail?id=265154"
+    },
+    {
+     "name": "네이버N예약",
+     "url": "https://booking.naver.com/booking/12/bizes/348118"
+    },
+    {
+     "name": "네이버N예약",
+     "url": "https://booking.naver.com/booking/12/bizes/348118/items/3888901"
+    },
+    {
+     "name": "놀유니버스",
+     "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=21003285"
+    }
+   ],
+   "tel": "00-1566-0507"
+  },
+  {
    "id": "kopis-PF235543",
    "source": "KOPIS",
    "title": "난타 [명동]",
@@ -536,7 +578,7 @@
    "title": "늘근도둑이야기 [대학로]",
    "category": "공연",
    "start": "2022-03-05",
-   "end": "2026-12-31",
+   "end": "2027-01-31",
    "place": "아트포레스트 아트홀",
    "address": "서울특별시 종로구 대학로12길 22 (동숭동)",
    "region": "서울특별시",
@@ -3826,7 +3868,7 @@
    "title": "불편한 편의점1 [대학로]",
    "category": "공연",
    "start": "2026-04-03",
-   "end": "2026-12-31",
+   "end": "2027-01-31",
    "place": "올웨이즈 씨어터(구.아티스탄홀)",
    "address": "서울특별시 종로구 대학로 132 (동숭동)",
    "region": "서울특별시",
@@ -4029,30 +4071,6 @@
     }
    ],
    "tel": "070-8639-7883"
-  },
-  {
-   "id": "tour-4058556",
-   "source": "한국관광공사",
-   "title": "컬처라운지 경기, 장(場)",
-   "category": "축제",
-   "start": "2026-04-18",
-   "end": "2026-12-15",
-   "place": "컬처라운지 경기 장",
-   "address": "경기도 수원시 영통구 도청로 지하36 (이의동)",
-   "region": "경기도",
-   "lat": 37.287913,
-   "lng": 127.054491,
-   "is_free": true,
-   "price": "무료",
-   "image": "https://tong.visitkorea.or.kr/cms/resource/21/4058721_image2_1.png",
-   "url": "https://www.instagram.com/gyeonggi_jang",
-   "attribution": "출처: 한국관광공사 (TourAPI)",
-   "time": "10:00~18:00",
-   "description": "경기도 컬처라운지 '경기, 장'은 경기도의 로컬 콘텐츠를 한자리에서 소개하는 복합 문화 공간이다. 해당 공간은 방문객이 지역 기반 콘텐츠를 직접 경험할 수 있도록 체험형 중심 구조로 구성되어 있다. '로컬레이더'는 개인의 취향에 따라 경기 여행을 설계할 수 있는 맞춤형 체험 프로그램이다. '경기도자상점'은 도자공예체험과 차 시음을 통해 휴식과 체험을 동시에 제공하는 공간이다. 전체적으로 전시, 체험, 공연 기능이 결합된 복합 문화 플랫폼 형태이며, 방문객 참여를 기반으로 운영되는 것이 특징이다.",
-   "program": "나만의 경기 여행 커스텀 / 도자공예 체험 및 차 시음을 통한 힐링 제공\n다양한 전시 및 컬러링 체험 / 라이브 공연 및 영화 상영 프로그램 운영\n- 로컬레이더 : 개인 맞춤형 경기 여행 기획 체험\n- 경기도자상점 : 도자공예 체험 및 차 시음 프로그램\n- 아트 앤 굿즈 : 작품 전시 및 컬러링 체험 콘텐츠\n- 플레이:경기 : 라이브 공연 및 영화 상영 프로그램",
-   "host": "경기도",
-   "tel": "031-259-4724",
-   "age": null
   },
   {
    "id": "kopis-PF288040",
@@ -6188,6 +6206,26 @@
     }
    ],
    "tel": "070-8719-9106"
+  },
+  {
+   "id": "seoul-답십리영화미디어아트센터2026국립아시아문화전당재단미디어아트협력전시익숙한세계낯선감각20261013",
+   "source": "서울시",
+   "title": "[답십리영화미디어아트센터] 2026 국립아시아문화전당재단 미디어아트 협력전시 [익숙한 세계, 낯선 감각]",
+   "category": "전시",
+   "start": "2026-10-13",
+   "end": "2027-01-17",
+   "place": "답십리영화미디어아트센터 1층 기획전시실·홀",
+   "address": null,
+   "region": "서울 동대문구",
+   "lat": 37.571796,
+   "lng": 127.063764,
+   "is_free": true,
+   "price": null,
+   "image": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=940cf018b177430da1dc459e408df60f&thumb=Y",
+   "url": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160563&menuNo=200009",
+   "attribution": "출처: 서울특별시 서울문화포털 (서울 열린데이터광장)",
+   "time": null,
+   "description": null
   },
   {
    "id": "kopis-PF302374",
@@ -9034,36 +9072,6 @@
    "tel": null
   },
   {
-   "id": "kopis-PF307279",
-   "source": "KOPIS",
-   "title": "옷깃 프로젝트 [청주]",
-   "category": "공연",
-   "start": "2026-11-23",
-   "end": "2026-12-15",
-   "place": "예술나눔 터",
-   "address": "충청북도 청주시 상당구 중앙로 30 (북문로2가)",
-   "region": "충청북도",
-   "lat": 36.639674,
-   "lng": 127.488907,
-   "is_free": false,
-   "price": "전석 40,000원",
-   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF307279_261123_170819.jpg",
-   "url": "https://booking.naver.com/booking/5/bizes/1389967",
-   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
-   "time": "월요일 ~ 금요일(19:30), 토요일 ~ 일요일(17:00)",
-   "description": "[공연소개]\n사람들의 인연을 이어주는 일을 담당하는 영계의 부서인 은 어느날 대표님(옥황상제)으로부터 긴급지령을 받게되는데요, \n한쌍의 남녀를 이어줘야하는데 그 일시가 2월 29일 하루만에 이어주라는 것!\n2월 29일은 윤달인데 이를 영계에서는 귀신도 피해간다는 썩은달로 규정하고\n아무것도 해서는 안되는 숨죽여야하는 하루라고 생각하는데, 이 날 인연잇기를 하는 건 어찌보면 법을 어기는 일을 법을 만든 대표가 지시한 일이라 아리송할 지경. \n그래도 대표가 까라면 까야하니 옷깃프로젝트팀은 남자 '견우'와 여자 '클로트' 두 명을 이어주기 위해 판을 짜면서 이야기가 본격적으로 시작됩니다",
-   "genre": "연극",
-   "age": "만 15세 이상",
-   "host": "(사)예술나눔",
-   "booking": [
-    {
-     "name": "네이버N예약",
-     "url": "https://booking.naver.com/booking/5/bizes/1389967"
-    }
-   ],
-   "tel": "00-1661-1178"
-  },
-  {
    "id": "seoul-중구문화재단뮤지컬레베카20261124",
    "source": "서울시",
    "title": "[중구문화재단] 뮤지컬 [레베카]",
@@ -9577,12 +9585,16 @@
    "time": "화요일 ~ 목요일(15:00), 금요일(19:30), 토요일 ~ 일요일(15:00), HOL(15:00)",
    "description": null,
    "genre": "연극",
-   "age": "만 7세 이상",
+   "age": "8세 이상",
    "host": "국립극장",
    "booking": [
     {
      "name": "국립극장",
      "url": "https://www.ntok.go.kr/ntok/pm/prfmng/performanceDetail.do?mi=21008&perfId=267149"
+    },
+    {
+     "name": "나눔티켓",
+     "url": "https://www.nanumticket.or.kr/pe/detail.html?p_marking=&p_new=&start2=0&page_no2=&p_idx=14262"
     },
     {
      "name": "놀유니버스",
@@ -10331,7 +10343,7 @@
    "title": "더 벙커 [대학로]",
    "category": "공연",
    "start": "2026-12-01",
-   "end": "2026-12-31",
+   "end": "2027-01-31",
    "place": "더벙커 전용관",
    "address": "서울특별시 종로구 동숭길 143 (동숭동)",
    "region": "서울특별시",
@@ -10671,26 +10683,6 @@
    "price": null,
    "image": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=a89f526cd21041f2a1c9db0fb057945c&thumb=Y",
    "url": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160414&menuNo=200013",
-   "attribution": "출처: 서울특별시 서울문화포털 (서울 열린데이터광장)",
-   "time": null,
-   "description": null
-  },
-  {
-   "id": "seoul-노화랑최병철개인전숲은빛나고있다20261202",
-   "source": "서울시",
-   "title": "[노화랑]최병철 개인전 [숲은 빛나고 있다.]",
-   "category": "전시",
-   "start": "2026-12-02",
-   "end": "2026-12-15",
-   "place": "노화랑 1,2층 전시장",
-   "address": null,
-   "region": "서울 종로구",
-   "lat": 37.57486,
-   "lng": 126.984086,
-   "is_free": true,
-   "price": "무료",
-   "image": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=6e46e6f8f4384b759591ec214dbb14d6&thumb=Y",
-   "url": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160300&menuNo=200009",
    "attribution": "출처: 서울특별시 서울문화포털 (서울 열린데이터광장)",
    "time": null,
    "description": null
@@ -11922,6 +11914,26 @@
    "tel": "02-2204-6028"
   },
   {
+   "id": "seoul-도봉문화재단전시둘리가사는동네20261205",
+   "source": "서울시",
+   "title": "[도봉문화재단] 전시 [둘리가 사는 동네]",
+   "category": "전시",
+   "start": "2026-12-05",
+   "end": "2027-05-30",
+   "place": "둘리뮤지엄 도서관동 1층 작은 전시실",
+   "address": null,
+   "region": "서울 도봉구",
+   "lat": 37.65243,
+   "lng": 127.027639,
+   "is_free": false,
+   "price": "입장료 별도",
+   "image": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=2ef3a26e2a4e43fa82e2a09c408b8993&thumb=Y",
+   "url": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160561&menuNo=200009",
+   "attribution": "출처: 서울특별시 서울문화포털 (서울 열린데이터광장)",
+   "time": null,
+   "description": null
+  },
+  {
    "id": "seoul-상촌재주한체코문화원협력사업한옥에서만난Vanoce체코크리스마스오너먼트전시20261205",
    "source": "서울시",
    "title": "[상촌재] 주한체코문화원 협력 사업 [한옥에서 만난, Vanoce] 체코 크리스마스 오너먼트 전시",
@@ -12460,7 +12472,7 @@
    "description": null,
    "genre": "무용(서양/한국무용)",
    "age": "48개월 이상",
-   "host": "(사)서울시티발레단",
+   "host": "(사) 서울시티발레단",
    "booking": [
     {
      "name": "놀유니버스",
@@ -12587,6 +12599,26 @@
    "price": null,
    "image": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=36876a224e4d4ea28706d140c0257e35&thumb=Y",
    "url": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160426&menuNo=200009",
+   "attribution": "출처: 서울특별시 서울문화포털 (서울 열린데이터광장)",
+   "time": null,
+   "description": null
+  },
+  {
+   "id": "seoul-관악문화재단2026관악예술창작지원사업젊은예술가의창작노트성과공유회20261208",
+   "source": "서울시",
+   "title": "[관악문화재단] 2026 관악 예술창작 지원사업 [젊은 예술가의 창작노트] 성과공유회",
+   "category": "전시",
+   "start": "2026-12-08",
+   "end": "2026-12-20",
+   "place": "관천로 문화플랫폼 S1472 (서울 관악구 관천로 53)",
+   "address": null,
+   "region": "서울 관악구",
+   "lat": 37.484113,
+   "lng": 126.925775,
+   "is_free": true,
+   "price": null,
+   "image": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=7d77ca648c394544bf7cfe1f7719cece&thumb=Y",
+   "url": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160558&menuNo=200009",
    "attribution": "출처: 서울특별시 서울문화포털 (서울 열린데이터광장)",
    "time": null,
    "description": null
@@ -12761,16 +12793,16 @@
      "url": "http://www.ticketlink.co.kr/product/66840"
     },
     {
+     "name": "공기",
+     "url": "https://dash.gongki.com/reserve?eventId=1795421661"
+    },
+    {
      "name": "네이버N예약",
      "url": "https://booking.naver.com/booking/12/bizes/1783943"
     },
     {
      "name": "예스24",
      "url": "https://ticket.yes24.com/Perf/61029"
-    },
-    {
-     "name": "코스타(Coaster)",
-     "url": "https://ticket.co-star.kr/shop/item.php?it_id=1795428672"
     }
    ],
    "tel": null
@@ -14864,100 +14896,6 @@
    "tel": "032-310-3090"
   },
   {
-   "id": "kopis-PF304165",
-   "source": "KOPIS",
-   "title": "BBC 필하모닉 오케스트라 X 바이올린 김봄소리 [부산]",
-   "category": "공연",
-   "start": "2026-12-15",
-   "end": "2026-12-15",
-   "place": "낙동아트센터",
-   "address": "부산광역시 강서구 명지국제1로 141 (명지동)",
-   "region": "부산광역시",
-   "lat": 35.102094,
-   "lng": 128.903987,
-   "is_free": false,
-   "price": "R석 180,000원, S석 150,000원, A석 100,000원, B석 70,000원",
-   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF304165_261022_132509.jpg",
-   "url": "https://booking.naver.com/booking/12/bizes/1762146",
-   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
-   "time": "화요일(19:30)",
-   "description": null,
-   "genre": "서양음악(클래식)",
-   "age": "만 7세 이상",
-   "host": "낙동아트센터",
-   "booking": [
-    {
-     "name": "네이버N예약",
-     "url": "https://booking.naver.com/booking/12/bizes/1762146"
-    },
-    {
-     "name": "예스24",
-     "url": "https://ticket.yes24.com/Perf/60724"
-    }
-   ],
-   "tel": null
-  },
-  {
-   "id": "kopis-PF308274",
-   "source": "KOPIS",
-   "title": "OCTAVARIUM LIVE, 오늘도 아이돌 vol.39",
-   "category": "공연",
-   "start": "2026-12-15",
-   "end": "2026-12-15",
-   "place": "옥타바리움 라이브홀",
-   "address": "서울특별시 마포구 와우산로18길 16 (서교동)",
-   "region": "서울특별시",
-   "lat": 37.550916,
-   "lng": 126.923894,
-   "is_free": false,
-   "price": "현장판매 22,000원, 사전예약 20,000원",
-   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF308274_261207_104417.png",
-   "url": "https://booking.naver.com/booking/5/bizes/1092609",
-   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
-   "time": "화요일(19:00)",
-   "description": null,
-   "genre": "대중음악",
-   "age": "전체 관람가",
-   "host": "옥타바리움",
-   "booking": [
-    {
-     "name": "네이버N예약",
-     "url": "https://booking.naver.com/booking/5/bizes/1092609"
-    }
-   ],
-   "tel": null
-  },
-  {
-   "id": "kopis-PF307908",
-   "source": "KOPIS",
-   "title": "PIXEL PARTY vol.1",
-   "category": "파티",
-   "start": "2026-12-15",
-   "end": "2026-12-15",
-   "place": "긱하우스 [서대문]",
-   "address": "서울특별시 서대문구 연세로5길 26-17 (창천동)",
-   "region": "서울특별시",
-   "lat": 37.556783,
-   "lng": 126.934855,
-   "is_free": false,
-   "price": "현장판매 25,000원, 사전예약 20,000원",
-   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF307908_261201_124844.jpg",
-   "url": "https://booking.naver.com/booking/12/bizes/1640000",
-   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
-   "time": "화요일(19:00)",
-   "description": null,
-   "genre": "대중음악",
-   "age": "전체 관람가",
-   "host": null,
-   "booking": [
-    {
-     "name": "네이버N예약",
-     "url": "https://booking.naver.com/booking/12/bizes/1640000"
-    }
-   ],
-   "tel": null
-  },
-  {
    "id": "seoul-서울시립북서울미술관BukSeMA어린이방학프로그램배낭탐험가20261215",
    "source": "서울시",
    "title": "[서울시립 북서울미술관] Buk SeMA 어린이 방학 프로그램 [배낭 탐험가!]",
@@ -14998,220 +14936,6 @@
    "description": null
   },
   {
-   "id": "kopis-PF308112",
-   "source": "KOPIS",
-   "title": "고제 거문고산조 연구회 창단연주회",
-   "category": "공연",
-   "start": "2026-12-15",
-   "end": "2026-12-15",
-   "place": "국립국악원",
-   "address": "서울특별시 서초구 남부순환로 2364 (서초동) 국립국악원",
-   "region": "서울특별시",
-   "lat": 37.478609,
-   "lng": 127.011307,
-   "is_free": true,
-   "price": "전석무료",
-   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF308112_261203_131936.jpg",
-   "url": "https://www.gugak.go.kr/site/program/performance/detail?menuid=001001001001&performance_id=398191",
-   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
-   "time": "화요일(19:30)",
-   "description": null,
-   "genre": "한국음악(국악)",
-   "age": "7세 이상",
-   "host": "고제 거문고산조 연구회",
-   "booking": [
-    {
-     "name": "국립국악원",
-     "url": "https://www.gugak.go.kr/site/program/performance/detail?menuid=001001001001&performance_id=398191"
-    }
-   ],
-   "tel": "02-580-3300"
-  },
-  {
-   "id": "kopis-PF305526",
-   "source": "KOPIS",
-   "title": "광주시립교향악단, GSO 체임버 시리즈 Ⅷ. Winter Romance [전남 광주]",
-   "category": "공연",
-   "start": "2026-12-15",
-   "end": "2026-12-15",
-   "place": "전남광주통합특별시 예술의전당 (구. 광주예술의전당)",
-   "address": "전남광주통합특별시 북구 북문대로 60 (운암동)",
-   "region": "전남광주통합특별시",
-   "lat": 35.177712,
-   "lng": 126.881702,
-   "is_free": false,
-   "price": "전석 10,000원",
-   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF305526_261105_111402.jpg",
-   "url": "https://booking.naver.com/booking/12/bizes/1767678",
-   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
-   "time": "화요일(19:30)",
-   "description": null,
-   "genre": "서양음악(클래식)",
-   "age": "만 7세 이상",
-   "host": "전남광주통합특별시예술의전당 (구.광주예술의전당)",
-   "booking": [
-    {
-     "name": "네이버N예약",
-     "url": "https://booking.naver.com/booking/12/bizes/1767678"
-    },
-    {
-     "name": "예스24",
-     "url": "https://ticket.yes24.com/Perf/60897"
-    }
-   ],
-   "tel": "062-613-8333"
-  },
-  {
-   "id": "kopis-PF303553",
-   "source": "KOPIS",
-   "title": "금난새의 두시 데이트 [대구] (12월)",
-   "category": "공연",
-   "start": "2026-12-15",
-   "end": "2026-12-15",
-   "place": "대구문화예술회관",
-   "address": "대구광역시 달서구 공원순환로 201 (성당동)",
-   "region": "대구광역시",
-   "lat": 35.844659,
-   "lng": 128.558741,
-   "is_free": false,
-   "price": "전석 20,000원",
-   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF303553_261016_114113.gif",
-   "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26014771",
-   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
-   "time": "화요일(14:00)",
-   "description": "[PROGRAM]\n차이코프스키 - 현을 위한 세레나데, 작품번호 48, 1악장\nP. I. Tchaikovsky - Serenade For String Orchestra In C Major, Op.48 - I. Pezzo In Forma Di Sonatina\n로시니 – 오페라 중 ‘험담은 산들바람처럼’ 베이스바리톤 김성동\nG. Rossini - La calunnia è un venticello from Opera\n신고산타령(함경도 민요/장일남 편곡) 베이스바리톤 김성동, 반주 오채민\n디앙 – 탱고 앤 스카이 기타 지익환\nRoland Dyens - Tango en Skai\n그리그 - 피아노 협주곡 가단조, 작품번호 16, 1악장 피아노 찰리 올브라이트\nE. Grieg - Piano Concerto in A minor, Op. 16, I. Allegro molto moderato\n무디 – 불가리안 웨딩 댄스 하모니카 이윤석\nJames Moody - Bulgarian Wedding dance\n오펜바흐 – 자클린의 눈물\nJ. Offenbach – Les larmes du Jacqueline\n바르톡 – 루마니아 민속 춤곡 중\nB. Bartók – Romanian Folk Dances",
-   "genre": "서양음악(클래식)",
-   "age": "만 7세 이상",
-   "host": "대구문화예술진흥원, 대구문화예술회관",
-   "booking": [
-    {
-     "name": "놀유니버스",
-     "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26014771"
-    }
-   ],
-   "tel": "053-606-6114"
-  },
-  {
-   "id": "kopis-PF306463",
-   "source": "KOPIS",
-   "title": "김미경 더블베이스 독주회",
-   "category": "공연",
-   "start": "2026-12-15",
-   "end": "2026-12-15",
-   "place": "예술의전당 [서울]",
-   "address": "서울특별시 서초구 남부순환로 2406 (서초동)",
-   "region": "서울특별시",
-   "lat": 37.47869,
-   "lng": 127.011824,
-   "is_free": false,
-   "price": "전석 30,000원",
-   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF306463_261116_112138.gif",
-   "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016107",
-   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
-   "time": "화요일(19:30)",
-   "description": null,
-   "genre": "서양음악(클래식)",
-   "age": "만 7세 이상",
-   "host": "예인예술기획",
-   "booking": [
-    {
-     "name": "놀유니버스",
-     "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016107"
-    }
-   ],
-   "tel": "02-580-1300"
-  },
-  {
-   "id": "kopis-PF307764",
-   "source": "KOPIS",
-   "title": "김소연 피아노 리사이틀: 모차르트 피아노 솔로 전곡 시리즈 Ⅶ",
-   "category": "공연",
-   "start": "2026-12-15",
-   "end": "2026-12-15",
-   "place": "꿈의숲아트센터",
-   "address": "서울특별시 강북구 월계로 173 (번동)",
-   "region": "서울특별시",
-   "lat": 37.621431,
-   "lng": 127.040625,
-   "is_free": true,
-   "price": "전석무료",
-   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF307764_261130_132157.jpg",
-   "url": "https://www.sejongpac.or.kr/dfac/dfacPerformance/dfacPerformance/performTicket.do?performIdx=37902&menuNo=1200007",
-   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
-   "time": "화요일(11:00)",
-   "description": null,
-   "genre": "서양음악(클래식)",
-   "age": "7세 이상",
-   "host": null,
-   "booking": [
-    {
-     "name": "세종문화회관",
-     "url": "https://www.sejongpac.or.kr/dfac/dfacPerformance/dfacPerformance/performTicket.do?performIdx=37902&menuNo=1200007"
-    }
-   ],
-   "tel": "02-2289-5401"
-  },
-  {
-   "id": "kopis-PF304749",
-   "source": "KOPIS",
-   "title": "대구시립교향악단, 대구교육가족 힐링콘서트",
-   "category": "공연",
-   "start": "2026-12-15",
-   "end": "2026-12-15",
-   "place": "대구콘서트하우스",
-   "address": "대구광역시 중구 태평로 141 (태평로2가)",
-   "region": "대구광역시",
-   "lat": 35.876047,
-   "lng": 128.593844,
-   "is_free": null,
-   "price": null,
-   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF304749_261118_134320.gif",
-   "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015541",
-   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
-   "time": "화요일(19:30)",
-   "description": null,
-   "genre": "서양음악(클래식)",
-   "age": "만 7세 이상",
-   "host": "대구문화예술진흥원",
-   "booking": [
-    {
-     "name": "놀유니버스",
-     "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015541"
-    }
-   ],
-   "tel": "053-250-1400"
-  },
-  {
-   "id": "kopis-PF308764",
-   "source": "KOPIS",
-   "title": "더 스테이지 오브 윈터",
-   "category": "공연",
-   "start": "2026-12-15",
-   "end": "2026-12-15",
-   "place": "롯데콘서트홀",
-   "address": "서울특별시 송파구 올림픽로 300 (신천동) 롯데월드몰 8층 롯데문화재단",
-   "region": "서울특별시",
-   "lat": 37.513061,
-   "lng": 127.103495,
-   "is_free": true,
-   "price": "전석무료",
-   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF308764_261211_141039.jpg",
-   "url": "https://www.lotteconcerthall.com/product/performance/261325",
-   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
-   "time": "화요일(19:30)",
-   "description": null,
-   "genre": "서양음악(클래식)",
-   "age": "8세 이상",
-   "host": "롯데건설(LOTTE E&C)",
-   "booking": [
-    {
-     "name": "롯데콘서트홀",
-     "url": "https://www.lotteconcerthall.com/product/performance/261325"
-    }
-   ],
-   "tel": "00-1544-7744"
-  },
-  {
    "id": "kopis-PF300411",
    "source": "KOPIS",
    "title": "라이어 2탄 [대구]",
@@ -15246,96 +14970,6 @@
    "tel": "053-661-3500"
   },
   {
-   "id": "kopis-PF307323",
-   "source": "KOPIS",
-   "title": "명작의 선율: 시네마 콘서트 [부산 사하]",
-   "category": "공연",
-   "start": "2026-12-15",
-   "end": "2026-12-15",
-   "place": "을숙도문화회관",
-   "address": "부산광역시 사하구 낙동남로1233번길 25 (하단동)",
-   "region": "부산광역시",
-   "lat": 35.10991,
-   "lng": 128.944852,
-   "is_free": true,
-   "price": "전석무료",
-   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF307323_261124_120717.jpg",
-   "url": "https://esd.moonhwain.net:451/rsvc/rsv_pm.html?b_id=esd&p_idx=450",
-   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
-   "time": "화요일(19:30)",
-   "description": null,
-   "genre": "서양음악(클래식)",
-   "age": "만 7세 이상",
-   "host": "부산광역시",
-   "booking": [
-    {
-     "name": "을숙도문화회관",
-     "url": "https://esd.moonhwain.net:451/rsvc/rsv_pm.html?b_id=esd&p_idx=450"
-    }
-   ],
-   "tel": "051-220-5804"
-  },
-  {
-   "id": "kopis-PF307801",
-   "source": "KOPIS",
-   "title": "문진성 클라리넷 독주회 [전주]",
-   "category": "공연",
-   "start": "2026-12-15",
-   "end": "2026-12-15",
-   "place": "문화공간 이룸 [전주]",
-   "address": "전라북도 전주시 완산구 용머리로 36(효자동1가)",
-   "region": "전북특별자치도",
-   "lat": 35.805515,
-   "lng": 127.114469,
-   "is_free": false,
-   "price": "전석 35,000원",
-   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF307801_261130_144844.gif",
-   "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017039",
-   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
-   "time": "화요일(19:30)",
-   "description": null,
-   "genre": "서양음악(클래식)",
-   "age": "8세 이상",
-   "host": "톤픽쳐(Tonepicture)",
-   "booking": [
-    {
-     "name": "놀유니버스",
-     "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017039"
-    }
-   ],
-   "tel": "063-223-5323"
-  },
-  {
-   "id": "kopis-PF307943",
-   "source": "KOPIS",
-   "title": "사의찬미 [예산] (12.15)",
-   "category": "공연",
-   "start": "2026-12-15",
-   "end": "2026-12-15",
-   "place": "충남도청 문예회관",
-   "address": "충청남도 예산군 삽교읍 도청대로 600",
-   "region": "충청남도",
-   "lat": 36.681115,
-   "lng": 126.671012,
-   "is_free": false,
-   "price": "R석 30,000원, S석 25,000원, A석 20,000원",
-   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF307943_261201_150102.gif",
-   "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017252",
-   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
-   "time": "화요일(19:30)",
-   "description": null,
-   "genre": "뮤지컬",
-   "age": "만 14세 이상",
-   "host": "(재)예술경영지원센터, 충청남도",
-   "booking": [
-    {
-     "name": "놀유니버스",
-     "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017252"
-    }
-   ],
-   "tel": "041-635-3815"
-  },
-  {
    "id": "kopis-PF304936",
    "source": "KOPIS",
    "title": "산책: 신채호의 삶과 사랑이야기 [충주]",
@@ -15364,176 +14998,6 @@
     }
    ],
    "tel": "043-870-7832"
-  },
-  {
-   "id": "kopis-PF307593",
-   "source": "KOPIS",
-   "title": "서울 세계청년대회 특집 콘서트, THE WAY: 함께 걷는 길",
-   "category": "공연",
-   "start": "2026-12-15",
-   "end": "2026-12-15",
-   "place": "KBS [본관]",
-   "address": "서울특별시 영등포구 여의공원로 13 (여의도동)",
-   "region": "서울특별시",
-   "lat": 37.526273,
-   "lng": 126.915486,
-   "is_free": true,
-   "price": "전석무료",
-   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF307593_261126_162718.png",
-   "url": "https://dash.gongki.com/reserve?eventId=1795573316",
-   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
-   "time": "화요일(18:30)",
-   "description": "[공연소개]\n성탄절을 맞아 K-팝 콘서트를 통해 그리스도인과 비그리스도인이 함께하는 특별한 자리가 마련됩니다. \nK-컬처의 역동적인 에너지와 음악이라는 보편적인 언어를 통해 전 세계 젊은이들에게 영감을 전하고자 합니다.\n「THE WAY: Walking Together」(‘길: 동행’)를 주제로 열리는 이번 콘서트는 단순한 음악 축제를 넘어섭니다. \n2027 서울 세계청년대회의 정신을 담아 국경과 문화를 넘어 전 세계의 젊은이들이 함께 걸어가는 여정이 될 것입니다.\n세계 가족으로서 기쁨과 희망으로 하나가 될 이 특별한 축제에 여러분을 초대합니다.",
-   "genre": "대중음악",
-   "age": "전체 관람가",
-   "host": null,
-   "booking": [
-    {
-     "name": "공기",
-     "url": "https://dash.gongki.com/reserve?eventId=1795573316"
-    }
-   ],
-   "tel": "02-781-2283"
-  },
-  {
-   "id": "kopis-PF306726",
-   "source": "KOPIS",
-   "title": "서울숲 씨어터: 젊은 연출가 시리즈, 자전거 배우기",
-   "category": "공연",
-   "start": "2026-12-15",
-   "end": "2026-12-15",
-   "place": "더 서울라이티움 (갤러리아포레)",
-   "address": "서울특별시 성동구 서울숲2길 32-14 (성수동1가)",
-   "region": "서울특별시",
-   "lat": 37.545784,
-   "lng": 127.04248,
-   "is_free": false,
-   "price": "R석 10,000원",
-   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF306726_261117_145014.gif",
-   "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016567",
-   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
-   "time": "화요일(16:30,20:00)",
-   "description": null,
-   "genre": "연극",
-   "age": "만 13세 이상",
-   "host": "할리퀸크리에이션즈(주)",
-   "booking": [
-    {
-     "name": "놀유니버스",
-     "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016567"
-    }
-   ],
-   "tel": "02-516-2513"
-  },
-  {
-   "id": "seoul-서울오라토리오특별연주회헨델메시야20261215",
-   "source": "서울시",
-   "title": "서울오라토리오 특별연주회 [헨델 '메시야']",
-   "category": "공연",
-   "start": "2026-12-15",
-   "end": "2026-12-15",
-   "place": "호원아트홀 대극장",
-   "address": null,
-   "region": "서울 강동구",
-   "lat": 37.52629,
-   "lng": 127.130305,
-   "is_free": true,
-   "price": null,
-   "image": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=dbc9d56edeaf431f9e2f671a5b4e1234&thumb=Y",
-   "url": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160234&menuNo=200008",
-   "attribution": "출처: 서울특별시 서울문화포털 (서울 열린데이터광장)",
-   "time": null,
-   "description": null
-  },
-  {
-   "id": "kopis-PF307084",
-   "source": "KOPIS",
-   "title": "소프라노 박진숙 독창회: 가장 아름다운 인생 [안동]",
-   "category": "공연",
-   "start": "2026-12-15",
-   "end": "2026-12-15",
-   "place": "안동문화예술의전당",
-   "address": "경상북도 안동시 축제장길 66 (안흥동)",
-   "region": "경상북도",
-   "lat": 36.559526,
-   "lng": 128.725691,
-   "is_free": true,
-   "price": "전석무료",
-   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF307084_261120_134004.jpg",
-   "url": "http://www.ticketlink.co.kr/product/67466",
-   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
-   "time": "화요일(19:30)",
-   "description": null,
-   "genre": "서양음악(클래식)",
-   "age": "5세 이상",
-   "host": null,
-   "booking": [
-    {
-     "name": "NHN티켓링크",
-     "url": "http://www.ticketlink.co.kr/product/67466"
-    }
-   ],
-   "tel": "054-840-3600"
-  },
-  {
-   "id": "kopis-PF308972",
-   "source": "KOPIS",
-   "title": "숨결",
-   "category": "공연",
-   "start": "2026-12-15",
-   "end": "2026-12-15",
-   "place": "서울XR센터",
-   "address": "서울특별시 마포구 매봉산로 37 (상암동)",
-   "region": "서울특별시",
-   "lat": 37.576046,
-   "lng": 126.890599,
-   "is_free": false,
-   "price": "전석 20,000원",
-   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF308972_261215_132100.gif",
-   "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017532",
-   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
-   "time": "화요일(15:00)",
-   "description": null,
-   "genre": "복합",
-   "age": "전체 관람가",
-   "host": "(주)뉴작",
-   "booking": [
-    {
-     "name": "놀유니버스",
-     "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017532"
-    }
-   ],
-   "tel": null
-  },
-  {
-   "id": "kopis-PF307766",
-   "source": "KOPIS",
-   "title": "숨숨숨",
-   "category": "공연",
-   "start": "2026-12-15",
-   "end": "2026-12-15",
-   "place": "반포심산아트홀",
-   "address": "서울특별시 서초구 사평대로 55 (반포동)",
-   "region": "서울특별시",
-   "lat": 37.49886,
-   "lng": 126.990517,
-   "is_free": false,
-   "price": "전석 20,000원",
-   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF307766_261130_132648.jpg",
-   "url": "http://playticket.co.kr/nav/detail.html?idx=4822",
-   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
-   "time": "화요일(19:30)",
-   "description": null,
-   "genre": "복합",
-   "age": "12세 이상",
-   "host": null,
-   "booking": [
-    {
-     "name": "플레이티켓",
-     "url": "http://playticket.co.kr/nav/detail.html?idx=4822"
-    }
-   ],
-   "tel": "02-3477-2666"
   },
   {
    "id": "kopis-PF301656",
@@ -15612,66 +15076,6 @@
    "tel": "02-742-0300"
   },
   {
-   "id": "kopis-PF306954",
-   "source": "KOPIS",
-   "title": "아라비안 나이트",
-   "category": "공연",
-   "start": "2026-12-15",
-   "end": "2026-12-15",
-   "place": "이화여자대학교 삼성홀",
-   "address": "서울특별시 서대문구 이화여대길 52 (대현동)",
-   "region": "서울특별시",
-   "lat": 37.561424,
-   "lng": 126.946973,
-   "is_free": false,
-   "price": "R석 15,000원",
-   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF306954_261119_125001.png",
-   "url": "http://www.ticketlink.co.kr/product/66887",
-   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
-   "time": "화요일(15:00,19:30)",
-   "description": null,
-   "genre": "뮤지컬",
-   "age": "만 14세 이상",
-   "host": "(재)예술경영지원센터, 엔에이치엔링크(주)",
-   "booking": [
-    {
-     "name": "NHN티켓링크",
-     "url": "http://www.ticketlink.co.kr/product/66887"
-    }
-   ],
-   "tel": "02-6380-4430"
-  },
-  {
-   "id": "kopis-PF307678",
-   "source": "KOPIS",
-   "title": "애니메이션 심포니 [창원]",
-   "category": "공연",
-   "start": "2026-12-15",
-   "end": "2026-12-15",
-   "place": "성산아트홀",
-   "address": "경상남도 창원시 성산구 중앙대로 181 (용호동)",
-   "region": "경상남도",
-   "lat": 35.229387,
-   "lng": 128.683119,
-   "is_free": false,
-   "price": "전석 10,000원",
-   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF307678_261215_170926.gif",
-   "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017038",
-   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
-   "time": "화요일(19:30)",
-   "description": null,
-   "genre": "서양음악(클래식)",
-   "age": "7세 이상",
-   "host": "경상필하모닉오케스트라",
-   "booking": [
-    {
-     "name": "놀유니버스",
-     "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017038"
-    }
-   ],
-   "tel": "055-268-7900"
-  },
-  {
    "id": "kopis-PF306697",
    "source": "KOPIS",
    "title": "얼음공주의 겨울왕국 [울산]",
@@ -15700,36 +15104,6 @@
     }
    ],
    "tel": "070-4123-4666"
-  },
-  {
-   "id": "kopis-PF307815",
-   "source": "KOPIS",
-   "title": "예원 합창 연주회: 3학년 콘서트 콰이어",
-   "category": "공연",
-   "start": "2026-12-15",
-   "end": "2026-12-15",
-   "place": "서울아트센터",
-   "address": "서울특별시 종로구 평창문화로 70 (평창동)",
-   "region": "서울특별시",
-   "lat": 37.605757,
-   "lng": 126.967891,
-   "is_free": false,
-   "price": "전석 10,000원",
-   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF307815_261130_152627.gif",
-   "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017083",
-   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
-   "time": "화요일(17:00)",
-   "description": null,
-   "genre": "서양음악(클래식)",
-   "age": "8세 이상",
-   "host": "예원학교",
-   "booking": [
-    {
-     "name": "놀유니버스",
-     "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017083"
-    }
-   ],
-   "tel": "02-2287-0500"
   },
   {
    "id": "kopis-PF308364",
@@ -15762,36 +15136,6 @@
    "tel": "010-5366-4545"
   },
   {
-   "id": "kopis-PF307293",
-   "source": "KOPIS",
-   "title": "와이제이클래식 기획연주회, 시네마틱 모먼트: 선율로 만나는 영화 음악 [대전]",
-   "category": "공연",
-   "start": "2026-12-15",
-   "end": "2026-12-15",
-   "place": "대전시립연정국악원",
-   "address": "대전광역시 서구 둔산대로 181 (만년동)",
-   "region": "대전광역시",
-   "lat": 36.355551,
-   "lng": 127.389945,
-   "is_free": false,
-   "price": "전석 20,000원",
-   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF307293_261124_100918.gif",
-   "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016827",
-   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
-   "time": "화요일(19:30)",
-   "description": null,
-   "genre": "서양음악(클래식)",
-   "age": "만 7세 이상",
-   "host": "공연기획피움, 와이제이 클래식스",
-   "booking": [
-    {
-     "name": "놀유니버스",
-     "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016827"
-    }
-   ],
-   "tel": "042-270-8500"
-  },
-  {
    "id": "kopis-PF308012",
    "source": "KOPIS",
    "title": "우석훈 코미디 단편선",
@@ -15822,48 +15166,6 @@
    "tel": "02-747-5773"
   },
   {
-   "id": "kopis-PF302331",
-   "source": "KOPIS",
-   "title": "유키 구라모토 콘서트: Peacefully [김해]",
-   "category": "공연",
-   "start": "2026-12-15",
-   "end": "2026-12-15",
-   "place": "김해문화의전당",
-   "address": "경상남도 김해시 김해대로 2060 (내동)",
-   "region": "경상남도",
-   "lat": 35.227843,
-   "lng": 128.86391,
-   "is_free": false,
-   "price": "R석 90,000원, S석 80,000원, A석 70,000원, B석 60,000원, C석 50,000원",
-   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF302331_261002_124204.jpg",
-   "url": "https://www.ticketlink.co.kr/product/66007",
-   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
-   "time": "화요일(19:30)",
-   "description": null,
-   "genre": "서양음악(클래식)",
-   "age": "만 7세 이상",
-   "host": "(주)원앤원엔터테인먼트",
-   "booking": [
-    {
-     "name": "NHN티켓링크",
-     "url": "https://www.ticketlink.co.kr/product/66007"
-    },
-    {
-     "name": "네이버N예약",
-     "url": "https://booking.naver.com/booking/12/bizes/1747814"
-    },
-    {
-     "name": "놀유니버스",
-     "url": "https://nol.yanolja.com/ticket/products/26014068"
-    },
-    {
-     "name": "예스24",
-     "url": "https://ticket.yes24.com/Perf/60423"
-    }
-   ],
-   "tel": "055-320-1234"
-  },
-  {
    "id": "kopis-PF308046",
    "source": "KOPIS",
    "title": "작가의 서재 [대학로 (앵콜) ]",
@@ -15892,40 +15194,6 @@
     }
    ],
    "tel": "02-6404-5005"
-  },
-  {
-   "id": "kopis-PF308664",
-   "source": "KOPIS",
-   "title": "제12회 한양 솔로이스츠 정기연주회: 베토벤 피아노 소나타 전곡 시리즈 Last",
-   "category": "공연",
-   "start": "2026-12-15",
-   "end": "2026-12-15",
-   "place": "금호아트홀 연세",
-   "address": "서울특별시 서대문구 연세로 50 (신촌동) 연세대학교 백양누리 B1 금호아트홀 연세",
-   "region": "서울특별시",
-   "lat": 37.564089,
-   "lng": 126.938981,
-   "is_free": false,
-   "price": "전석 20,000원",
-   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF308664_261210_131400.gif",
-   "url": "https://www.nanumticket.or.kr/pe/detail.html?p_marking=&p_new=&start2=0&page_no2=&p_idx=14255",
-   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
-   "time": "화요일(19:30)",
-   "description": null,
-   "genre": "서양음악(클래식)",
-   "age": "8세 이상",
-   "host": "한양솔로이스츠",
-   "booking": [
-    {
-     "name": "나눔티켓",
-     "url": "https://www.nanumticket.or.kr/pe/detail.html?p_marking=&p_new=&start2=0&page_no2=&p_idx=14255"
-    },
-    {
-     "name": "놀유니버스",
-     "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017102"
-    }
-   ],
-   "tel": "02-6303-1977"
   },
   {
    "id": "kopis-PF306268",
@@ -15960,412 +15228,6 @@
     }
    ],
    "tel": "053-246-2925"
-  },
-  {
-   "id": "kopis-PF307916",
-   "source": "KOPIS",
-   "title": "제17회 헤이리챔버오케스트라 정기연주회: 파주시민을 위한 헤이리챔버오케스트라 송년음악회",
-   "category": "공연",
-   "start": "2026-12-15",
-   "end": "2026-12-15",
-   "place": "솔가람아트홀",
-   "address": "경기도 파주시 가람로116번길 170 (와동동)",
-   "region": "경기도",
-   "lat": 37.730118,
-   "lng": 126.763921,
-   "is_free": true,
-   "price": "전석무료",
-   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF307916_261201_132214.jpg",
-   "url": "http://paju.moonhwain.kr/rsvc/rsv_pm.html?b_id=paju&p_idx=867",
-   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
-   "time": "화요일(19:00)",
-   "description": null,
-   "genre": "서양음악(클래식)",
-   "age": "8세 이상",
-   "host": "파주 헤이리 챔버 오케스트라",
-   "booking": [
-    {
-     "name": "파주문화재단",
-     "url": "http://paju.moonhwain.kr/rsvc/rsv_pm.html?b_id=paju&p_idx=867"
-    }
-   ],
-   "tel": "031-950-1958"
-  },
-  {
-   "id": "kopis-PF287053",
-   "source": "KOPIS",
-   "title": "제210회 국립합창단 정기연주회: 헨델 메시아",
-   "category": "공연",
-   "start": "2026-12-15",
-   "end": "2026-12-15",
-   "place": "예술의전당 [서울]",
-   "address": "서울특별시 서초구 남부순환로 2406 (서초동)",
-   "region": "서울특별시",
-   "lat": 37.47869,
-   "lng": 127.011824,
-   "is_free": false,
-   "price": "R석 70,000원, S석 50,000원, A석 30,000원",
-   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF287053_260313_150405.gif",
-   "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26001421",
-   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
-   "time": "화요일(19:30)",
-   "description": "[프로그램]\n Händel, Messiah, HWV 56\nPart Ⅰ Propfecy, Birth (예언과 탄생)\nPart Ⅱ Suffering, Expiation (수난과 속죄)\nPart Ⅲ Resurrection, Immortality (부활과 영원한 생명)",
-   "genre": "서양음악(클래식)",
-   "age": "만 7세 이상",
-   "host": "(재)국립합창단",
-   "booking": [
-    {
-     "name": "놀유니버스",
-     "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26001421"
-    },
-    {
-     "name": "예스24",
-     "url": "https://ticket.yes24.com/Perf/57575"
-    }
-   ],
-   "tel": "02-580-1300"
-  },
-  {
-   "id": "kopis-PF306371",
-   "source": "KOPIS",
-   "title": "제23회 세계음악협회 정기연주회",
-   "category": "공연",
-   "start": "2026-12-15",
-   "end": "2026-12-15",
-   "place": "영산아트홀",
-   "address": "서울특별시 영등포구 여의공원로 101 (여의도동)",
-   "region": "서울특별시",
-   "lat": 37.529231,
-   "lng": 126.924872,
-   "is_free": false,
-   "price": "전석 40,000원",
-   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF306371_261113_140452.jpg",
-   "url": "https://ticket.yes24.com/Perf/61059",
-   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
-   "time": "화요일(19:30)",
-   "description": null,
-   "genre": "서양음악(클래식)",
-   "age": "만 6세 이상",
-   "host": "세계음악협회",
-   "booking": [
-    {
-     "name": "예스24",
-     "url": "https://ticket.yes24.com/Perf/61059"
-    }
-   ],
-   "tel": "02-6181-5260"
-  },
-  {
-   "id": "kopis-PF307570",
-   "source": "KOPIS",
-   "title": "제45회 칸티쿰합창단 정기연주회",
-   "category": "공연",
-   "start": "2026-12-15",
-   "end": "2026-12-15",
-   "place": "연세대학교 백주년기념관",
-   "address": "서울특별시 서대문구 연세로 50 (신촌동)",
-   "region": "서울특별시",
-   "lat": 37.56209,
-   "lng": 126.938057,
-   "is_free": false,
-   "price": "VIP석 70,000원, R석 50,000원, S석 30,000원",
-   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF307570_261126_152448.png",
-   "url": "http://www.ticketlink.co.kr/product/67330",
-   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
-   "time": "화요일(19:30)",
-   "description": null,
-   "genre": "서양음악(클래식)",
-   "age": "만 7세 이상",
-   "host": "S&S Music Company, 칸티쿰합창단",
-   "booking": [
-    {
-     "name": "NHN티켓링크",
-     "url": "http://www.ticketlink.co.kr/product/67330"
-    }
-   ],
-   "tel": "02-2123-3697"
-  },
-  {
-   "id": "kopis-PF308067",
-   "source": "KOPIS",
-   "title": "제4회 계성초등학교 오케스트라 & 합창단 정기연주회: 한 세기의 배움, 한 마음의 울림",
-   "category": "공연",
-   "start": "2026-12-15",
-   "end": "2026-12-15",
-   "place": "수성아트피아",
-   "address": "대구광역시 수성구 무학로 180 (지산동)",
-   "region": "대구광역시",
-   "lat": 35.829543,
-   "lng": 128.628415,
-   "is_free": true,
-   "price": "전석무료",
-   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF308067_261203_102535.jpg",
-   "url": "http://www.ticketlink.co.kr/product/67248",
-   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
-   "time": "화요일(18:00)",
-   "description": null,
-   "genre": "서양음악(클래식)",
-   "age": "만 5세 이상",
-   "host": "계성초등학교",
-   "booking": [
-    {
-     "name": "NHN티켓링크",
-     "url": "http://www.ticketlink.co.kr/product/67248"
-    }
-   ],
-   "tel": "053-666-3300"
-  },
-  {
-   "id": "kopis-PF306519",
-   "source": "KOPIS",
-   "title": "제5회 아츠앤라이프 SSP 정기연주회: COSMOS",
-   "category": "공연",
-   "start": "2026-12-15",
-   "end": "2026-12-15",
-   "place": "예술의전당 [서울]",
-   "address": "서울특별시 서초구 남부순환로 2406 (서초동)",
-   "region": "서울특별시",
-   "lat": 37.47869,
-   "lng": 127.011824,
-   "is_free": false,
-   "price": "전석 20,000원",
-   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF306519_261116_141730.gif",
-   "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015788",
-   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
-   "time": "화요일(19:30)",
-   "description": null,
-   "genre": "서양음악(클래식)",
-   "age": "만 7세 이상",
-   "host": "SSP사운드앤사일런스 프로덕션, 아츠앤라이프",
-   "booking": [
-    {
-     "name": "놀유니버스",
-     "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015788"
-    },
-    {
-     "name": "예스24",
-     "url": "https://ticket.yes24.com/Perf/61400"
-    }
-   ],
-   "tel": "02-580-1300"
-  },
-  {
-   "id": "kopis-PF308291",
-   "source": "KOPIS",
-   "title": "제6회 건축! 음악을 품다",
-   "category": "공연",
-   "start": "2026-12-15",
-   "end": "2026-12-15",
-   "place": "아트센터 인천",
-   "address": "인천광역시 연수구 아트센터대로 222 (송도동)",
-   "region": "인천광역시",
-   "lat": 37.393484,
-   "lng": 126.630959,
-   "is_free": false,
-   "price": "R석 100,000원, S석 70,000원, A석 50,000원",
-   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF308291_261207_114056.gif",
-   "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017109",
-   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
-   "time": "화요일(19:00)",
-   "description": null,
-   "genre": "서양음악(클래식)",
-   "age": "8세 이상",
-   "host": "(사)꿈꾸는 마을, 건축! 음악을 품다협회, 이든예술기획(주)",
-   "booking": [
-    {
-     "name": "놀유니버스",
-     "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017109"
-    }
-   ],
-   "tel": "032-453-7700"
-  },
-  {
-   "id": "kopis-PF307575",
-   "source": "KOPIS",
-   "title": "제9회 아트랑 오케스트라 정기연주회 [창원]",
-   "category": "공연",
-   "start": "2026-12-15",
-   "end": "2026-12-15",
-   "place": "성산아트홀",
-   "address": "경상남도 창원시 성산구 중앙대로 181 (용호동)",
-   "region": "경상남도",
-   "lat": 35.229387,
-   "lng": 128.683119,
-   "is_free": true,
-   "price": "전석무료",
-   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF307575_261126_154452.jpg",
-   "url": "https://booking.naver.com/booking/12/bizes/922164",
-   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
-   "time": "화요일(19:30)",
-   "description": null,
-   "genre": "복합",
-   "age": "만 7세 이상",
-   "host": "(주)아트랑",
-   "booking": [
-    {
-     "name": "네이버N예약",
-     "url": "https://booking.naver.com/booking/12/bizes/922164"
-    }
-   ],
-   "tel": "055-268-7900"
-  },
-  {
-   "id": "kopis-PF305778",
-   "source": "KOPIS",
-   "title": "컴포저 하이라이트: 리스트, 결 [대구]",
-   "category": "공연",
-   "start": "2026-12-15",
-   "end": "2026-12-15",
-   "place": "대구콘서트하우스",
-   "address": "대구광역시 중구 태평로 141 (태평로2가)",
-   "region": "대구광역시",
-   "lat": 35.876047,
-   "lng": 128.593844,
-   "is_free": false,
-   "price": "전석 10,000원",
-   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF305778_261109_135427.gif",
-   "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26014382",
-   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
-   "time": "화요일(19:30)",
-   "description": null,
-   "genre": "서양음악(클래식)",
-   "age": "만 7세 이상",
-   "host": "대구광역시청, 대구문화예술진흥원, 대구콘서트하우스",
-   "booking": [
-    {
-     "name": "놀유니버스",
-     "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26014382"
-    }
-   ],
-   "tel": "053-250-1400"
-  },
-  {
-   "id": "kopis-PF307036",
-   "source": "KOPIS",
-   "title": "코리안윈드오케스트라 정기연주회",
-   "category": "공연",
-   "start": "2026-12-15",
-   "end": "2026-12-15",
-   "place": "마포아트센터",
-   "address": "서울특별시 마포구 대흥로20길 28 (대흥동)",
-   "region": "서울특별시",
-   "lat": 37.549905,
-   "lng": 126.945527,
-   "is_free": false,
-   "price": "전석 20,000원",
-   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF307036_261120_104430.gif",
-   "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016821",
-   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
-   "time": "화요일(19:00)",
-   "description": null,
-   "genre": "서양음악(클래식)",
-   "age": "전체 관람가",
-   "host": "코리안윈드오케스트라",
-   "booking": [
-    {
-     "name": "놀유니버스",
-     "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016821"
-    }
-   ],
-   "tel": "02-3274-8500"
-  },
-  {
-   "id": "kopis-PF307833",
-   "source": "KOPIS",
-   "title": "평택 아트 커넥트 콘서트",
-   "category": "공연",
-   "start": "2026-12-15",
-   "end": "2026-12-15",
-   "place": "평택시남부문예회관",
-   "address": "경기도 평택시 중앙로 277 (비전동)",
-   "region": "경기도",
-   "lat": 36.990922,
-   "lng": 127.114276,
-   "is_free": false,
-   "price": "전석 5,000원",
-   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF307833_261130_160251.jpg",
-   "url": "https://booking.naver.com/booking/12/bizes/1789880",
-   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
-   "time": "화요일(19:30)",
-   "description": null,
-   "genre": "서양음악(클래식)",
-   "age": "5세 이상",
-   "host": "(재)김포문화재단, (재)평택시문화재단",
-   "booking": [
-    {
-     "name": "네이버N예약",
-     "url": "https://booking.naver.com/booking/12/bizes/1789880"
-    },
-    {
-     "name": "예스24",
-     "url": "https://ticket.yes24.com/Perf/61305"
-    }
-   ],
-   "tel": "031-8024-5411"
-  },
-  {
-   "id": "kopis-PF307578",
-   "source": "KOPIS",
-   "title": "포페아: 네로 황제의 사랑 쇼케이스",
-   "category": "공연",
-   "start": "2026-12-15",
-   "end": "2026-12-15",
-   "place": "세종문화회관",
-   "address": "서울특별시 종로구 세종대로 175 (세종로)",
-   "region": "서울특별시",
-   "lat": 37.572525,
-   "lng": 126.975643,
-   "is_free": true,
-   "price": "전석무료",
-   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF307578_261126_154822.jpg",
-   "url": "https://booking.naver.com/booking/12/bizes/1387815",
-   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
-   "time": "화요일(19:30)",
-   "description": "[공연소개]\n고대 로마, 절대 권력을 가진 황제 네로와 그의 운명을 뒤흔든 여인 포페아.\n사랑을 위해 모든 것을 버리려는 네로와 황후의 자리를 향해 욕망을 품은 포페아. 두 사람의 사랑은 권력과 질투, 배신 속에서 점차 파멸을 향해 치닫는다.\n클라우디오 몬테베르디의 에서 영감을 받아 탄생한 이머시브 오페라 은 역사 속 사랑과 욕망을 현대적 감각으로 재해석한다.\n사랑은 구원인가, 파멸인가?\n관객은 권력과 사랑이 충돌하는 로마의 한가운데서 인간의 가장 뜨겁고 위험한 욕망을 마주하게 된다.",
-   "genre": "서양음악(클래식)",
-   "age": "14세 이상",
-   "host": null,
-   "booking": [
-    {
-     "name": "네이버N예약",
-     "url": "https://booking.naver.com/booking/12/bizes/1387815"
-    },
-    {
-     "name": "세종문화회관",
-     "url": "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?performIdx=37941&menuNo=200320"
-    }
-   ],
-   "tel": "02-399-1000"
-  },
-  {
-   "id": "kopis-PF307596",
-   "source": "KOPIS",
-   "title": "피아니스트 맹가은, Eigene Sprache : 바로크부터 현대까지",
-   "category": "공연",
-   "start": "2026-12-15",
-   "end": "2026-12-15",
-   "place": "콘서트홀 나누",
-   "address": "서울특별시 마포구 망원로 66 (망원동)",
-   "region": "서울특별시",
-   "lat": 37.557063,
-   "lng": 126.904213,
-   "is_free": false,
-   "price": "전석 20,000원",
-   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF307596_261126_164439.jpg",
-   "url": "https://booking.naver.com/booking/12/bizes/1269745",
-   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
-   "time": "화요일(19:30)",
-   "description": null,
-   "genre": "서양음악(클래식)",
-   "age": "전체 관람가",
-   "host": "콘서트홀 나누",
-   "booking": [
-    {
-     "name": "네이버N예약",
-     "url": "https://booking.naver.com/booking/12/bizes/1269745"
-    }
-   ],
-   "tel": null
   },
   {
    "id": "kopis-PF308435",
@@ -16438,70 +15300,6 @@
     }
    ],
    "tel": "00-1833-3755"
-  },
-  {
-   "id": "kopis-PF304865",
-   "source": "KOPIS",
-   "title": "홍유진 반주 리사이틀",
-   "category": "공연",
-   "start": "2026-12-15",
-   "end": "2026-12-15",
-   "place": "세종문화회관",
-   "address": "서울특별시 종로구 세종대로 175 (세종로)",
-   "region": "서울특별시",
-   "lat": 37.572525,
-   "lng": 126.975643,
-   "is_free": false,
-   "price": "전석 20,000원",
-   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF304865_261029_151453.png",
-   "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=P0004883",
-   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
-   "time": "화요일(19:30)",
-   "description": null,
-   "genre": "서양음악(클래식)",
-   "age": "만 7세 이상",
-   "host": "조인클래식",
-   "booking": [
-    {
-     "name": "놀유니버스",
-     "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=P0004883"
-    },
-    {
-     "name": "세종문화회관",
-     "url": "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?performIdx=37772&menuNo=200320"
-    }
-   ],
-   "tel": "02-399-1000"
-  },
-  {
-   "id": "kopis-PF306879",
-   "source": "KOPIS",
-   "title": "화요국악무대, 열두 달의 정취 [대구]",
-   "category": "공연",
-   "start": "2026-12-15",
-   "end": "2026-12-15",
-   "place": "대구문화예술회관",
-   "address": "대구광역시 달서구 공원순환로 201 (성당동)",
-   "region": "대구광역시",
-   "lat": 35.844659,
-   "lng": 128.558741,
-   "is_free": false,
-   "price": "전석 2,000원",
-   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF306879_261118_162746.gif",
-   "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016628",
-   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
-   "time": "화요일(19:30)",
-   "description": null,
-   "genre": "한국음악(국악)",
-   "age": "만 7세 이상",
-   "host": "대구문화예술회관",
-   "booking": [
-    {
-     "name": "놀유니버스",
-     "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016628"
-    }
-   ],
-   "tel": "053-606-6114"
   },
   {
    "id": "seoul-2026제11회서화공예명장대전20261216",
@@ -16711,6 +15509,46 @@
    ]
   },
   {
+   "id": "seoul-관악문화재단2026관악아트페어미술에진심305020261216",
+   "source": "서울시",
+   "title": "[관악문화재단] 2026 관악아트페어 [미술에 진심 3050]",
+   "category": "전시",
+   "start": "2026-12-16",
+   "end": "2026-12-16",
+   "place": "관천로 문화플랫폼 S1472 / 관악아트홀 전시실",
+   "address": null,
+   "region": "서울 관악구",
+   "lat": 37.484113,
+   "lng": 126.925775,
+   "is_free": true,
+   "price": null,
+   "image": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=90215eaa4a8f4fbd9c5da163061cbfb3&thumb=Y",
+   "url": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160557&menuNo=200009",
+   "attribution": "출처: 서울특별시 서울문화포털 (서울 열린데이터광장)",
+   "time": null,
+   "description": null
+  },
+  {
+   "id": "seoul-동작문화재단2026본동어울마당아트홀정기기획공연본동세레나데12회차라이프이즈재즈의JazzinTheMovies20",
+   "source": "서울시",
+   "title": "[동작문화재단] 2026 본동어울마당 아트홀 정기 기획공연 '본동 세레나데' 12회차 [라이프 이즈 재즈의 Jazz in The Movies]",
+   "category": "공연",
+   "start": "2026-12-16",
+   "end": "2026-12-16",
+   "place": "본동어울마당 아트홀 (노량진로 32길 79 지하 1층)",
+   "address": null,
+   "region": "서울 마포구",
+   "lat": 37.510531,
+   "lng": 126.956895,
+   "is_free": true,
+   "price": null,
+   "image": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=a8e5a3954d4f4e348f0eb1ae9dd690ff&thumb=Y",
+   "url": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160564&menuNo=200008",
+   "attribution": "출처: 서울특별시 서울문화포털 (서울 열린데이터광장)",
+   "time": null,
+   "description": null
+  },
+  {
    "id": "seoul-미림아트갤러리김지현수채화개인전DAYSINTHELIGHT20261216",
    "source": "서울시",
    "title": "[미림아트갤러리] 김지현 수채화 개인전 [DAYS IN THE LIGHT]",
@@ -16786,6 +15624,26 @@
    "price": "무료",
    "image": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=ce49df97de6046638e869d291fc34168&thumb=Y",
    "url": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160224&menuNo=200008",
+   "attribution": "출처: 서울특별시 서울문화포털 (서울 열린데이터광장)",
+   "time": null,
+   "description": null
+  },
+  {
+   "id": "seoul-성북문화재단제10회성북미술대전성북예술과꿈을그리는동네수상작전시20261216",
+   "source": "서울시",
+   "title": "[성북문화재단] 제10회 성북미술대전 [성북, 예술과 꿈을 그리는 동네] 수상작 전시",
+   "category": "전시",
+   "start": "2026-12-16",
+   "end": "2026-12-19",
+   "place": "성북예술창작터 (서울시 성북구 성북로 23)",
+   "address": null,
+   "region": "서울 성북구",
+   "lat": 37.590052,
+   "lng": 127.004123,
+   "is_free": true,
+   "price": null,
+   "image": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=2fa78793015f43e8968a5268cbb6ffd4&thumb=Y",
+   "url": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160569&menuNo=200009",
    "attribution": "출처: 서울특별시 서울문화포털 (서울 열린데이터광장)",
    "time": null,
    "description": null
@@ -17690,10 +16548,10 @@
    "start": "2026-12-16",
    "end": "2026-12-16",
    "place": "무신사 개러지 (구. 왓챠홀)",
-   "address": "서울특별시 마포구 잔다리로 32(서교동)",
+   "address": null,
    "region": "서울특별시",
-   "lat": 37.551579,
-   "lng": 126.919828,
+   "lat": null,
+   "lng": null,
    "is_free": true,
    "price": "전석무료",
    "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF307322_261124_114053.png",
@@ -17709,8 +16567,7 @@
      "name": "29CM",
      "url": "https://ticket.29cm.co.kr/catalog/4377127"
     }
-   ],
-   "tel": "02-3144-0409"
+   ]
   },
   {
    "id": "kopis-PF306078",
@@ -17738,6 +16595,10 @@
     {
      "name": "놀유니버스",
      "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016031"
+    },
+    {
+     "name": "예스24",
+     "url": "https://ticket.yes24.com/Perf/61401"
     }
    ],
    "tel": "02-580-1300"
@@ -18093,6 +16954,36 @@
     }
    ],
    "tel": "02-3668-0007"
+  },
+  {
+   "id": "kopis-PF309013",
+   "source": "KOPIS",
+   "title": "제14회 GAHS Strings Concert",
+   "category": "공연",
+   "start": "2026-12-16",
+   "end": "2026-12-16",
+   "place": "수성아트피아",
+   "address": "대구광역시 수성구 무학로 180 (지산동)",
+   "region": "대구광역시",
+   "lat": 35.829543,
+   "lng": 128.628415,
+   "is_free": true,
+   "price": "전석무료",
+   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF309013_261216_155625.jpg",
+   "url": "http://www.ticketlink.co.kr/product/67589",
+   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
+   "time": "수요일(19:00)",
+   "description": null,
+   "genre": "서양음악(클래식)",
+   "age": null,
+   "host": "경북예술고등학교",
+   "booking": [
+    {
+     "name": "NHN티켓링크",
+     "url": "http://www.ticketlink.co.kr/product/67589"
+    }
+   ],
+   "tel": "053-666-3300"
   },
   {
    "id": "kopis-PF280845",
@@ -19059,6 +17950,26 @@
     }
    ],
    "tel": null
+  },
+  {
+   "id": "seoul-돌곶이생활예술문화센터화랑로32마켓20261217",
+   "source": "서울시",
+   "title": "[돌곶이생활예술문화센터] 화랑로32 마켓",
+   "category": "마켓",
+   "start": "2026-12-17",
+   "end": "2026-12-19",
+   "place": "돌곶이생활예술문화센터 1층 라운지 및 지하 움직임실",
+   "address": null,
+   "region": "서울 성북구",
+   "lat": 37.606269,
+   "lng": 127.058753,
+   "is_free": true,
+   "price": null,
+   "image": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=cee8d239b27b47a685bc106072ed19c6&thumb=Y",
+   "url": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160568&menuNo=200013",
+   "attribution": "출처: 서울특별시 서울문화포털 (서울 열린데이터광장)",
+   "time": null,
+   "description": null
   },
   {
    "id": "seoul-서울디자인재단서울라이트DDP2026겨울20261217",
@@ -20954,11 +19865,11 @@
    "lng": 128.628415,
    "is_free": false,
    "price": "전석 10,000원",
-   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF308696_261210_151023.jpg",
+   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF308696_261216_135510.jpg",
    "url": "http://www.ticketlink.co.kr/product/67355",
    "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
    "time": "목요일(19:30)",
-   "description": "[프로그램]\n Three, in One Breath(2026)\nI. 첫 숨 - First Breath \nII. 숨과 숨 사이 - Between Breaths\nIII. 숨바꼭질 - Hide and Seek",
+   "description": null,
    "genre": "서양음악(클래식)",
    "age": "만 7세 이상",
    "host": "예술기획 유진 [대구]",
@@ -20966,6 +19877,10 @@
     {
      "name": "NHN티켓링크",
      "url": "http://www.ticketlink.co.kr/product/67355"
+    },
+    {
+     "name": "네이버N예약",
+     "url": "https://booking.naver.com/booking/12/bizes/1788368"
     }
    ],
    "tel": "053-666-3300"
@@ -21690,10 +20605,10 @@
    "start": "2026-12-17",
    "end": "2027-01-03",
    "place": "소극장 공유",
-   "address": null,
+   "address": "서울특별시 종로구 창경궁로 303 (혜화동)",
    "region": "서울특별시",
-   "lat": null,
-   "lng": null,
+   "lat": 37.587572,
+   "lng": 127.003201,
    "is_free": false,
    "price": "전석 30,000원",
    "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF306608_261116_170819.gif",
@@ -21713,7 +20628,8 @@
      "name": "타임티켓",
      "url": "https://timeticket.co.kr/product/7551"
     }
-   ]
+   ],
+   "tel": "010-4879-0255"
   },
   {
    "id": "kopis-PF308048",
@@ -21966,7 +20882,7 @@
    "lat": 35.147057,
    "lng": 126.920031,
    "is_free": true,
-   "price": "무료 (단, 회전목마 탑승비용 1,000원 유료, 코스튬 복장 대여 1,000원)",
+   "price": "무료 (단, 회전목마 탑승비용 1,000원 유료, 코스튬 복장 대여 2,000원)",
    "image": "https://tong.visitkorea.or.kr/cms/resource/52/4271052_image2_1.png",
    "url": "https://www.acc.go.kr/",
    "attribution": "출처: 한국관광공사 (TourAPI)",
@@ -22020,7 +20936,7 @@
    "lat": 37.54267,
    "lng": 127.059465,
    "is_free": false,
-   "price": "얼리버드 1차 35,000원",
+   "price": "얼리버드 1차 35,000원, 얼리버드 2차 55,000원",
    "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF308935_261214_164917.jpg",
    "url": "https://kream.co.kr/products/1223832",
    "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
@@ -23971,7 +22887,7 @@
    "is_free": false,
    "price": "전석 40,000원",
    "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF307082_261120_133305.gif",
-   "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016735",
+   "url": "https://www.nanumticket.or.kr/pe/detail.html?p_marking=&p_new=&start2=0&page_no2=&p_idx=14264",
    "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
    "time": "화요일 ~ 목요일(19:30), HOL(15:00), 토요일 ~ 일요일(15:00)",
    "description": null,
@@ -23979,6 +22895,10 @@
    "age": "만 13세 이상",
    "host": "창작집단 상상두목",
    "booking": [
+    {
+     "name": "나눔티켓",
+     "url": "https://www.nanumticket.or.kr/pe/detail.html?p_marking=&p_new=&start2=0&page_no2=&p_idx=14264"
+    },
     {
      "name": "놀유니버스",
      "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016735"
@@ -24814,10 +23734,10 @@
    "start": "2026-12-18",
    "end": "2026-12-18",
    "place": "무신사 개러지 (구. 왓챠홀)",
-   "address": "서울특별시 마포구 잔다리로 32(서교동)",
+   "address": null,
    "region": "서울특별시",
-   "lat": 37.551579,
-   "lng": 126.919828,
+   "lat": null,
+   "lng": null,
    "is_free": false,
    "price": "스탠딩 88,000원",
    "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF306924_261119_102012.jpg",
@@ -24837,8 +23757,7 @@
      "name": "놀유니버스",
      "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016951"
     }
-   ],
-   "tel": "02-3144-0409"
+   ]
   },
   {
    "id": "kopis-PF302858",
@@ -25176,10 +24095,10 @@
    "start": "2026-12-18",
    "end": "2026-12-18",
    "place": "부산콘서트홀",
-   "address": null,
+   "address": "부산광역시 부산진구 동평로 250 (연지동)",
    "region": "부산광역시",
-   "lat": null,
-   "lng": null,
+   "lat": 35.169373,
+   "lng": 129.054253,
    "is_free": false,
    "price": "R석 30,000원, S석 20,000원, A석 10,000원",
    "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF303965_261130_132847.jpg",
@@ -25195,7 +24114,8 @@
      "name": "부산콘서트홀",
      "url": "https://classicbusan.busan.go.kr/product/performance/253331"
     }
-   ]
+   ],
+   "tel": "051-640-8888"
   },
   {
    "id": "kopis-PF306940",
@@ -25317,6 +24237,10 @@
     {
      "name": "NHN티켓링크",
      "url": "http://www.ticketlink.co.kr/product/66460"
+    },
+    {
+     "name": "네이버N예약",
+     "url": "https://booking.naver.com/booking/12/bizes/1761244"
     }
    ],
    "tel": "010-6533-2985"
@@ -25501,6 +24425,10 @@
     {
      "name": "공기",
      "url": "https://dash.gongki.com/reserve?eventId=1789559494"
+    },
+    {
+     "name": "나눔티켓",
+     "url": "https://www.nanumticket.or.kr/pe/detail.html?p_marking=&p_new=&start2=0&page_no2=&p_idx=14258"
     },
     {
      "name": "놀유니버스",
@@ -26522,6 +25450,30 @@
    "tel": null
   },
   {
+   "id": "tour-4275371",
+   "source": "한국관광공사",
+   "title": "K-MASK ON : 시크릿 랑데뷰 in 전주",
+   "category": "축제",
+   "start": "2026-12-19",
+   "end": "2026-12-19",
+   "place": "금성당 / 금성문고 / 전주한옥마을 / 웨리단길 및 풍남문길 일대",
+   "address": "전북특별자치도 전주시 완산구 전라감영4길 13-7 (중앙동2가)",
+   "region": "전북특별자치도",
+   "lat": 35.816269,
+   "lng": 127.144325,
+   "is_free": false,
+   "price": "- 입장료 무료\n- 가면·음료1잔 9,900원\n- 가면·매장이용권 29,900원\n- 가면·매장이용권·의상대여 및 분장 49,900원\n※ 제휴 매장별 무료 음료 및 결제 금액 20% 할인 혜택 제공",
+   "image": "https://tong.visitkorea.or.kr/cms/resource/73/4275373_image2_1.jpg",
+   "url": "http://www.k-maskon.kr",
+   "attribution": "출처: 한국관광공사 (TourAPI)",
+   "time": "13:00~22:00",
+   "description": "K-MASK ON : 시크릿 랑데뷰 in 전주는 한국의 전통문화와 현대의 가면무도회를 결합한 야간 문화관광 행사이다. 전주 구도심 금성당을 중심으로 전주한옥마을과 웨리단길, 풍남문길 일대에서 개최되는 지역 상권 연계 축제이다.\n주요 프로그램은 가면을 착용한 공연팀의 거리 퍼레이드, 국악과 EDM을 결합한 가면무도회, 전통 의상과 가면을 활용한 패션쇼 및 콘테스트, 관객이 함께 가면을 벗는 피날레 행사이다.\n금성당에서는 전북 관광기업의 관광상품과 기념품 전시, 전통주 및 지역 먹거리 시음·시식, 전통 문양 가면 만들기 체험, 홀로그램과 미디어아트 전시를 운영한다. 가면을 매개로 새로운 인연을 만나는 미스터리 소개팅과 연인·부부 등 기존 일행을 위한 프라이빗 데이트 프로그램은 금성문고에서 운영한다. 웨리단길과 풍남문길의 제휴 매장을 연계한 스탬프 및 가면 매칭 미션과 골목 버스킹도 진행되는 행사이다.",
+   "program": "- 주요 프로그램 : 국악×EDM 가면무도회 및 DJ 공연 / 오프닝 댄스 퍼포먼스 / 가면·전통 의상 패션쇼 및 콘테스트 / 가면 해제 피날레(MASK OFF)\n- 부대 행사 및 프로그램 : 가면 거리 퍼레이드(전주한옥마을~웨리단길) / 전북 관광기업 관광상품·기념품 전시 / 전통주 및 지역 먹거리 무료 시음·시식 / 전통 문양 가면 만들기 체험 / 홀로그램·미디어아트 전시 / 대형 트리 포토존 / 골목 버스킹 / 제휴 매장 스탬프·가면 매칭 미션 / 외국인 골목 해설 투어 / 미스터리 소개팅 / 프라이빗 데이트 / 전통주 시음 및 대화 프로그램\n※ 참가 안내\n- 가면 착용 필수\n- 전통 의상·소품·분장 등 한국적 요소 활용 권장\n- 주류 시음 시 성인 신분증 확인 필수",
+   "host": "전북특별자치도문화관광재단(전북관광기업지원센터), 전북문화관광얼라이언스",
+   "tel": "070-4571-7287",
+   "age": null
+  },
+  {
    "id": "kopis-PF303328",
    "source": "KOPIS",
    "title": "KBS교향악단 송년음악회 with 피아니스트 손민수 [창원 진해]",
@@ -26623,10 +25575,10 @@
    "start": "2026-12-19",
    "end": "2026-12-20",
    "place": "무신사 개러지 (구. 왓챠홀)",
-   "address": "서울특별시 마포구 잔다리로 32(서교동)",
+   "address": null,
    "region": "서울특별시",
-   "lat": 37.551579,
-   "lng": 126.919828,
+   "lat": null,
+   "lng": null,
    "is_free": false,
    "price": "SVIP석 198,000원, VIP석 154,000원, 일반석 99,000원",
    "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF302334_261002_125741.jpg",
@@ -26646,8 +25598,7 @@
      "name": "멜론티켓",
      "url": "https://ticket.melon.com/performance/index.htm?prodId=213903"
     }
-   ],
-   "tel": "02-3144-0409"
+   ]
   },
   {
    "id": "kopis-PF306431",
@@ -28743,6 +27694,36 @@
    "tel": "031-290-3578"
   },
   {
+   "id": "kopis-PF309069",
+   "source": "KOPIS",
+   "title": "락 다이브 [울산]",
+   "category": "공연",
+   "start": "2026-12-19",
+   "end": "2026-12-19",
+   "place": "로얄앵커 [울산]",
+   "address": "울산광역시 중구 문화의거리 9 (성남동)",
+   "region": "울산광역시",
+   "lat": 35.555761,
+   "lng": 129.321583,
+   "is_free": false,
+   "price": "사전예약 15,000원, 현장판매 20,000원",
+   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF309069_261216_134031.gif",
+   "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017629",
+   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
+   "time": "토요일(19:30)",
+   "description": null,
+   "genre": "대중음악",
+   "age": "전체 관람가",
+   "host": "온유어사이드(On your side)",
+   "booking": [
+    {
+     "name": "놀유니버스",
+     "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017629"
+    }
+   ],
+   "tel": null
+  },
+  {
    "id": "kopis-PF292734",
    "source": "KOPIS",
    "title": "로데아트센터 개관 2주년 기념 FRIENDS 시리즈: 피피남 & Friends",
@@ -28780,10 +27761,10 @@
    "start": "2026-12-19",
    "end": "2026-12-20",
    "place": "대전평송청소년문화센터",
-   "address": "대전광역시 서구 둔산대로 201 (만년동)",
+   "address": null,
    "region": "대전광역시",
-   "lat": 36.365688,
-   "lng": 127.391574,
+   "lat": null,
+   "lng": null,
    "is_free": false,
    "price": "전석 66,000원",
    "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF300841_260914_142952.gif",
@@ -28811,8 +27792,7 @@
      "name": "클립서비스주식회사",
      "url": "https://ticket.clipservice.co.kr/Clipservice/Ticket/ShowDetail?playNum=79573"
     }
-   ],
-   "tel": "042-480-1622"
+   ]
   },
   {
    "id": "kopis-PF299866",
@@ -29538,10 +28518,10 @@
    "start": "2026-12-19",
    "end": "2026-12-20",
    "place": "대전평송청소년문화센터",
-   "address": "대전광역시 서구 둔산대로 201 (만년동)",
+   "address": null,
    "region": "대전광역시",
-   "lat": 36.365688,
-   "lng": 127.391574,
+   "lat": null,
+   "lng": null,
    "is_free": false,
    "price": "전석 50,000원",
    "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF302030_260929_155925.png",
@@ -29561,8 +28541,7 @@
      "name": "예스24",
      "url": "https://ticket.yes24.com/Perf/60328"
     }
-   ],
-   "tel": "042-480-1622"
+   ]
   },
   {
    "id": "kopis-PF307054",
@@ -30971,7 +29950,7 @@
    "is_free": false,
    "price": "전석 50,000원",
    "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF304032_261021_142308.gif",
-   "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26014827",
+   "url": "https://www.nanumticket.or.kr/pe/detail.html?p_marking=&p_new=&start2=0&page_no2=1&p_idx=14260",
    "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
    "time": "토요일(19:30)",
    "description": null,
@@ -30979,6 +29958,10 @@
    "age": "만 7세 이상",
    "host": "(재) 영등포문화재단(영등포아트홀)",
    "booking": [
+    {
+     "name": "나눔티켓",
+     "url": "https://www.nanumticket.or.kr/pe/detail.html?p_marking=&p_new=&start2=0&page_no2=1&p_idx=14260"
+    },
     {
      "name": "놀유니버스",
      "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26014827"
@@ -31004,8 +29987,8 @@
    "url": null,
    "attribution": "출처: 한국관광공사 (TourAPI)",
    "time": "10:00~18:00",
-   "description": "‘영주로와 시간여행 페스타’는 영주 원도심 자율상권의 역사와 문화, 상권의 특색을 바탕으로 과거와 현재, 미래를 경험할 수 있도록 기획된 상권 연계형 문화축제이다. 영주로 분수대 일원과 후생시장 등 원도심 상권을 중심으로 공간을 과거·현재·미래의 세 가지 테마로 구성하여 방문객이 골목과 상점을 직접 탐방하며 다양한 공연과 체험을 즐길 수 있도록 운영한다. 과거 구역에서는 추억의 골목놀이, 옛날 먹거리, 레트로 다방, 소원나무 등 세대 간 추억을 공유할 수 있는 프로그램을 운영하며, 현재 구역에서는 실팔찌 만들기, 모루인형 만들기, AI 오목 등 참여형 체험을 진행한다. 미래 구역에서는 AI 배지 만들기와 우주식량 및 미래식량 전시를 운영한다. 또한 영주로 상권 곳곳을 탐방하는 야외 방탈출 프로그램과 보물찾기, 영수증 이벤트, 복고댄스 배틀, 노래자랑, 버스킹 공연, 시간여행 콘서트 등 다양한 프로그램을 마련한다. 축제 공간에서 지역의 역사와 문화를 경험하고, 상권 내 다양한 먹거리와 즐길 거리를 만날 수 있는 상권 축제이다.",
-   "program": "1. 메인프로그램\n- 시간상점 : 사라진 시간을 찾아라 영주로 상권 곳곳을 탐방하며 과거·현재·미래의 시간 조각을 찾는 야외 방탈출 프로그램\n- 시간여행 콘서트 : 다양한 음악을 즐길 수 있는 무대 공연\n- 춤신춤왕 : 복고댄스 배틀 및 관람객 참여형 랜덤플레이댄스\n- 시간노래자랑 : 방문객이 직접 참여하는 노래 경연 프로그램\n- 버스킹 공연 : 축제장 내 라이브 음악 공연\n- 타임캡슐 매설식 : 시민들의 소원과 상권의 기록을 미래에 전하는 기념행사\n2. 부대프로그램\n1) 과거 구역\n- 추억의 골목놀이터 : 딱지치기, 공기놀이, 제기차기, 고무줄놀이 등 추억의 놀이 체험\n- 영주로 시간사진관 : 영주로의 옛 모습을 담은 사진 전시 및 골목 탐방\n- 영주로 청춘다방 : 옛날 음악과 레트로 감성을 즐길 수 있는 휴식 공간\n- 영주로 추억포차 : 따뜻한 어묵 등 겨울철 먹거리 판매\n- 시간을 담는 소원나무 : 크리스마스 소원 오너먼트 작성 및 포토존\n- 영주로 행운 전당포 : 고민을 맡기고 행운의 메시지를 받는 참여형 체험\n- 도전! 추억의 퀴즈왕 : 추억의 초성퀴즈, 세대공감 퀴즈 및 미션 체험\n- 영주로 시간여행 안내소 : 축제 안내, 영수증 사진 포토부스 및 포토월 운영\n2) 현재 구역\n- 영주로 지금상점 : 실팔찌 만들기, 모루인형 만들기, AI 오목 체험\n3) 미래 구역간\n- 영주로 미래연구소 : AI 배지 만들기, 우주식량 및 미래식량 전시\n3. 소비자 참여 프로그램\n- 영수증 한 장으로 만나는 행운! : 축제 기간 내 참여 점포 구매 영수증 인증을 통한 경품 증정 이벤트\n- 보물찾기 영주로-또! : 영주로 상권 곳곳에 숨겨진 보물 스티커를 찾아 경품으로 교환하는 이벤트\n- 시간선물 랜덤뽑기 : 야외 방탈출 미션 완료자를 대상으로 진행하는 경품 뽑기 이벤트\n- 상권 소비 연계 경품 추첨 : 참여 점포에서 3만 원 이상 소비한 방문객을 대상으로 금 2돈, 생활가전 등 경품 추첨 진행",
+   "description": "‘영주로와 시간여행 페스타’는 영주 원도심 자율상권의 역사와 문화, 상권의 특색을 바탕으로 과거와 현재, 미래를 경험할 수 있도록 기획된 상권 연계형 문화축제이다. 영주로 분수대 일원과 후생시장 등 원도심 상권을 중심으로 공간을 과거·현재·미래의 세 가지 테마로 구성하여 방문객이 골목과 상점을 직접 탐방하며 다양한 공연과 체험을 즐길 수 있도록 운영한다. 과거 구역에서는 추억의 골목놀이, 문방구, 옛날 먹거리, 레트로 다방, 소원나무 등 세대 간 추억을 공유할 수 있는 프로그램을 운영하며, 현재 구역에서는 실팔찌 만들기, 모루인형 만들기, AI 오목 대결 등 참여형 체험을 진행한다. 미래 구역에서는 AI 배지 만들기와 미래식량 전시를 운영한다. 또한 AI를 활용해 미래의 내 모습을 만나보는 시간상점 기억 수집소, 상권 곳곳을 탐방하는 야외 방탈출, 지역 음식점을 소개하는 오늘의 메뉴판, 보물찾기 및 소비 연계 경품 이벤트를 운영한다. 복고댄스 배틀, 노래자랑, 버스킹 공연, 시간여행 콘서트 등 다양한 무대 프로그램을 통해 즐거움을 더하며, 지역의 역사와 문화, 상권의 먹거리와 즐길 거리를 함께 만날 수 있는 겨울 축제이다.",
+   "program": "1. 메인 프로그램\n- 시간상점:사라진 시간을 찾아라 : 스마트폰을 활용해 영주로 상권 곳곳을 탐방하며 다섯 가지 시간의 조각을 찾는 야외 방탈출 프로그램\n- 시간상점 기억 수집소 : 과거 구역에서 현재의 모습을 촬영하고, 미래 구역에서 AI로 구현한 미래의 내 모습을 사진으로 받아보는 구역 연계형 체험\n- 시간여행 콘서트 : 초대가수 히든싱어 이문세편 우승자 김정훈과 함께하는 추억의 음악 공연\n- 춤신춤왕 복고댄스 배틀 : 복고댄스 배틀 및 관람객 참여형 랜덤플레이댄스\n- 시간노래자랑 : 사전 신청 참가자들이 펼치는 추억의 노래 경연 프로그램\n- 버스킹 공연 : 김성욱, 지훈, 송현섭과 함께하는 라이브 음악 공연\n- 영주로와 미래약속 타임캡슐 매설식 : 시민들의 소원과 상권 및 축제의 기록을 미래에 전하는 기념행사\n2. 부대 프로그램\n1) 과거 구역\n- 추억의 골목 놀이터 : 딱지치기, 공기놀이, 제기차기, 고무줄놀이 등 추억의 놀이 체험\n- 영주로 시간사진관 : 영주로의 옛 모습을 담은 사진 전시 및 근대역사체험관 연계 골목 탐방\n- 영주네 문방구 : 추억의 간식 판매, 달고나 만들기 및 쫀디기 구워 먹기 체험\n- 영주로 청춘다방 : 옛날 음악과 레트로 감성을 즐길 수 있는 휴식 공간\n- 영주로 추억포차 : 따뜻한 어묵을 즐길 수 있는 겨울철 먹거리 공간\n- 시간을 담는 소원나무 : 크리스마스 소원 오너먼트 작성 및 타임캡슐 연계 포토존\n- 영주로 행운 전당포 : 고민을 맡기고 가챠를 통해 행운의 메시지를 받는 참여형 체험\n- 도전! 추억의 퀴즈왕 : 추억의 초성 퀴즈, 세대 공감 퀴즈 및 랜덤 미션 체험\n- 영주로 시간여행 안내소 : 축제 안내, 경품 수령, 영수증 사진 포토부스 및 포토월 운영\n2) 현재 구역\n- 영주로 지금상점 : 실팔찌 만들기, 모루인형 만들기 및 AI 오목 로봇과의 대결 체험\n3) 미래 구역\n- 영주로 미래연구소 : 나만의 AI 배지 만들기 및 식용곤충, 수생식물, 동결건조 식품 등 미래식량 전시\n3. 상권 연계 및 소비자 참여 프로그램\n- 영주로 오늘의 메뉴판 : QR코드를 통해 상권 내 음식점의 대표 메뉴, 가격 및 위치 정보를 확인할 수 있는 모바일 웹 프로그램\n- 영수증 한 장으로 만나는 행운! : 행사 당일 참여 점포의 구매 영수증 인증 시 영주 사과즙 또는 청춘다방 음료 이용권 증정\n- 보물찾기 영주로-또! : 영주로 상권 곳곳에 숨겨진 보물 스티커를 찾아 경품으로 교환하는 이벤트\n- 시간선물 랜덤뽑기 : 야외 방탈출 미션 완주자를 대상으로 진행하는 가챠 경품 뽑기 이벤트\n- 상권 소비 연계 경품 추첨 : 12월 16일부터 20일 16시까지 참여 점포에서 1만 원 이상 소비한 방문객을 대상으로 금 2돈, 생활가전 등 다양한 경품 추첨 진행",
    "host": "영주원도심자율상권조합",
    "tel": "054-631-299902-2135-8505",
    "age": null
@@ -33342,10 +32325,10 @@
    "start": "2026-12-19",
    "end": "2026-12-19",
    "place": "부산콘서트홀",
-   "address": null,
+   "address": "부산광역시 부산진구 동평로 250 (연지동)",
    "region": "부산광역시",
-   "lat": null,
-   "lng": null,
+   "lat": 35.169373,
+   "lng": 129.054253,
    "is_free": false,
    "price": "R석 100,000원, S석 80,000원, A석 60,000원, B석 40,000원",
    "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF306576_261116_161228.jpg",
@@ -33369,7 +32352,8 @@
      "name": "예스24",
      "url": "https://ticket.yes24.com/Perf/61336"
     }
-   ]
+   ],
+   "tel": "051-640-8888"
   },
   {
    "id": "kopis-PF307368",
@@ -33652,6 +32636,36 @@
    "tel": "02-6212-1747"
   },
   {
+   "id": "kopis-PF308940",
+   "source": "KOPIS",
+   "title": "헤아린 영유아 음악회: 헤아린 멜로디, SERIES 02. 겨울 튤립 콘서트 [안양]",
+   "category": "공연",
+   "start": "2026-12-19",
+   "end": "2026-12-19",
+   "place": "마마랜드",
+   "address": "경기도 안양시 동안구 갈산로 64 (호계동)",
+   "region": "경기도",
+   "lat": 37.377703,
+   "lng": 126.960471,
+   "is_free": false,
+   "price": "전석 30,000원",
+   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF308940_261215_101047.png",
+   "url": "https://booking.naver.com/booking/5/bizes/1651468",
+   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
+   "time": "토요일(16:00)",
+   "description": "[공연소개]\n튤립 장난감 속 익숙한 동요를 \n생생한 플루트 연주로 감상해봐요.\n튤립 장난감에 \n클래식부터 캐롤까지 있는거 아시나요?! \n재미있는 프로그램 가득!! \n주말 오후에 어디가지 고민하셨다면\n놀러오세요~\n육아하는 엄마들이 직접 연주해요.\n음악 들으며, \n직접 실로폰, 드럼을 두드리고 바이올린 켜보고 \n돌아다녀도 되는 콘서트 입니다.",
+   "genre": "서양음악(클래식)",
+   "age": "전체 관람가",
+   "host": "헤아린 앙상블(Hearin Ensemble)",
+   "booking": [
+    {
+     "name": "네이버N예약",
+     "url": "https://booking.naver.com/booking/5/bizes/1651468"
+    }
+   ],
+   "tel": null
+  },
+  {
    "id": "kopis-PF305691",
    "source": "KOPIS",
    "title": "현대카드 Curated 110, ADOY",
@@ -33786,7 +32800,7 @@
    "category": "공연",
    "start": "2026-12-19",
    "end": "2026-12-19",
-   "place": "안동시청 대동관(구. 안동시민회관)",
+   "place": "안동시민회관",
    "address": "경상북도 안동시 퇴계로 115 (명륜동)",
    "region": "경상북도",
    "lat": 36.568295,
@@ -34239,10 +33253,10 @@
    "start": "2026-12-20",
    "end": "2026-12-20",
    "place": "부산콘서트홀",
-   "address": null,
+   "address": "부산광역시 부산진구 동평로 250 (연지동)",
    "region": "부산광역시",
-   "lat": null,
-   "lng": null,
+   "lat": 35.169373,
+   "lng": 129.054253,
    "is_free": false,
    "price": "전석 70,000원",
    "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF305845_261109_155122.gif",
@@ -34262,7 +33276,8 @@
      "name": "부산콘서트홀",
      "url": "https://classicbusan.busan.go.kr/product/performance/253350"
     }
-   ]
+   ],
+   "tel": "051-640-8888"
   },
   {
    "id": "seoul-서울시립과학관과학교양진로북토크과학공학과애니메이션을연결하다20261220",
@@ -34292,10 +33307,10 @@
    "start": "2026-12-20",
    "end": "2026-12-20",
    "place": "채널 1969",
-   "address": null,
+   "address": "서울특별시 마포구 연희로 35 (연남동)",
    "region": "서울특별시",
-   "lat": null,
-   "lng": null,
+   "lat": 37.561954,
+   "lng": 126.926974,
    "is_free": false,
    "price": "전석 55,000원",
    "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF308075_261203_104309.jpg",
@@ -34311,7 +33326,8 @@
      "name": "멜론티켓",
      "url": "https://ticket.melon.com/performance/index.htm?prodId=214448"
     }
-   ]
+   ],
+   "tel": "010-5581-1112"
   },
   {
    "id": "kopis-PF306651",
@@ -34703,14 +33719,14 @@
    "lng": 126.930447,
    "is_free": false,
    "price": "현장판매 44,000원, 사전예약 33,000원",
-   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF308319_261207_132111.gif",
+   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF308319_261216_085512.png",
    "url": "https://booking.naver.com/booking/5/bizes/1795043",
    "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
    "time": "일요일(17:00)",
    "description": "[공연소개]\n팬데믹의 긴 시간 동안, 저는 내면의 독백에 깊이 귀 기울이며 수많은 시간을 보냈습니다. 그 과정에서 음악을 바라보는 제 시선은 서서히 변하기 시작했습니다.\n더 이상 단순히 '나'를 표현하는 음악이 아니라, 어떻게 하면 음악을 통해 이 세계를 담아내고 듣는 이에게 오래 남을 울림을 전할 수 있을까라는 질문을 던지게 되었습니다.\n세상과 음악을 바라보는 관점은 이전과는 전혀 다르게 느껴졌습니다. 그 낯섦은 때때로 두려움을 동반했지만, 저는 그 두려움마저 새로운 힘으로 받아들이며 Wellspring, 즉 '원천'을 구상하게 되었습니다.\nWellspring은 내 안의 가장 원초적인 힘이 일으킨 떨림과, 그로부터 흘러나온 가장 순수한 감정들을 담은 음악입니다. 깊은 내면에서 일어난 각성의 순간을 어떤 관습적인 표현이나 지적인 해석으로 덧씌우지 않고, 있는 그대로 음악 안에 담아내고자 했습니다.\n저에게 Wellspring은 다시 태어나는 행위이자, 세상과 나누는 새로운 첫 대화입니다.\n이번 공연에서는 가야금과 보컬을 연주하는 김도연을 중심으로, 이형진(색소폰), 김영후(베이스), 석다연(드럼), 이일영(대담) 과 함께합니다. \n이 음악이 여러분의 마음에도 흘러들어, 잔잔하면서도 끊임없이 솟아오르는 회복의 원천이 되기를 바랍니다.\n[PROGRAM]\n1. Deong-Gung-Tta\n2. Sun Shower\n3. Walking in the Dream\n4. The Beats of Distant Thunder\n5. Linear System\n6. Calculus of Our Souls",
    "genre": "대중음악",
    "age": "전체 관람가",
-   "host": "프로덕션 이끼",
+   "host": null,
    "booking": [
     {
      "name": "네이버N예약",
@@ -35859,10 +34875,10 @@
    "start": "2026-12-20",
    "end": "2026-12-20",
    "place": "부산콘서트홀",
-   "address": null,
+   "address": "부산광역시 부산진구 동평로 250 (연지동)",
    "region": "부산광역시",
-   "lat": null,
-   "lng": null,
+   "lat": 35.169373,
+   "lng": 129.054253,
    "is_free": false,
    "price": "R석 70,000원, S석 50,000원, A석 30,000원",
    "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF307269_261123_163639.gif",
@@ -35882,7 +34898,8 @@
      "name": "부산콘서트홀",
      "url": "https://classicbusan.busan.go.kr/product/performance/253359"
     }
-   ]
+   ],
+   "tel": "051-640-8888"
   },
   {
    "id": "kopis-PF306783",
@@ -36671,6 +35688,36 @@
     }
    ],
    "tel": "010-8738-7721"
+  },
+  {
+   "id": "kopis-PF309059",
+   "source": "KOPIS",
+   "title": "제1회 서울 사운드 필하모닉 오케스트라 정기연주회, Momentum",
+   "category": "공연",
+   "start": "2026-12-20",
+   "end": "2026-12-20",
+   "place": "꿈의숲아트센터",
+   "address": "서울특별시 강북구 월계로 173 (번동)",
+   "region": "서울특별시",
+   "lat": 37.621431,
+   "lng": 127.040625,
+   "is_free": true,
+   "price": "전석무료",
+   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF309059_261216_132043.jpg",
+   "url": "https://www.sejongpac.or.kr/dfac/dfacPerformance/dfacPerformance/performTicket.do?performIdx=38010&menuNo=1200007",
+   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
+   "time": "일요일(17:00)",
+   "description": "[PROGRAM]\n1. F. Mendelssohn – 서곡 「아름다운 멜루지네의 전설」 Op.32\n2. C. M. von Weber – 클라리넷 협주곡 제1번 바단조 Op.73\n3. L. v. Beethoven – 교향곡 제7번 가장조 Op.92",
+   "genre": "서양음악(클래식)",
+   "age": "8세 이상",
+   "host": "서울 사운드 필하모닉 오케스트라",
+   "booking": [
+    {
+     "name": "세종문화회관",
+     "url": "https://www.sejongpac.or.kr/dfac/dfacPerformance/dfacPerformance/performTicket.do?performIdx=38010&menuNo=1200007"
+    }
+   ],
+   "tel": "02-2289-5401"
   },
   {
    "id": "kopis-PF308902",
@@ -38227,6 +37274,26 @@
    "tel": null
   },
   {
+   "id": "seoul-강남문화재단강남합창단제49회정기연주회Winterwonderland20261222",
+   "source": "서울시",
+   "title": "[강남문화재단] 강남합창단 제49회 정기연주회 [Winter wonderland]",
+   "category": "공연",
+   "start": "2026-12-22",
+   "end": "2026-12-22",
+   "place": "광림아트센터 장천홀",
+   "address": null,
+   "region": "서울 강남구",
+   "lat": 37.524262,
+   "lng": 127.026543,
+   "is_free": false,
+   "price": "전석 10,000원",
+   "image": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=dc3019398666471e86791417c6c38404&thumb=Y",
+   "url": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160556&menuNo=200008",
+   "attribution": "출처: 서울특별시 서울문화포털 (서울 열린데이터광장)",
+   "time": null,
+   "description": null
+  },
+  {
    "id": "seoul-구립증산도서관개관시간연장지원사업내마음의색色을읽다컬러테라피20261222",
    "source": "서울시",
    "title": "[구립증산도서관] 개관시간 연장지원사업 [내 마음의 색色을 읽다 : 컬러테라피]",
@@ -38621,6 +37688,36 @@
    "tel": "042-270-8333"
   },
   {
+   "id": "kopis-PF308820",
+   "source": "KOPIS",
+   "title": "두리춤터 크리에이터 프로젝트, 변수민: 머뭇 (murmoot)",
+   "category": "공연",
+   "start": "2026-12-22",
+   "end": "2026-12-22",
+   "place": "두리춤터",
+   "address": "서울특별시 서초구 동광로19길 15 (방배동)",
+   "region": "서울특별시",
+   "lat": 37.493064,
+   "lng": 126.989133,
+   "is_free": false,
+   "price": "전석 30,000원",
+   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF308820_261214_102245.png",
+   "url": "https://booking.naver.com/booking/5/bizes/1260695",
+   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
+   "time": "화요일(19:30)",
+   "description": null,
+   "genre": "무용(서양/한국무용)",
+   "age": "만 7세 이상",
+   "host": "두리춤터",
+   "booking": [
+    {
+     "name": "네이버N예약",
+     "url": "https://booking.naver.com/booking/5/bizes/1260695"
+    }
+   ],
+   "tel": "02-533-2141"
+  },
+  {
    "id": "kopis-PF307720",
    "source": "KOPIS",
    "title": "두리춤터 크리에이터 프로젝트, 유희원: GLITCH",
@@ -38741,6 +37838,36 @@
    "attribution": "출처: 서울특별시 서울문화포털 (서울 열린데이터광장)",
    "time": null,
    "description": null
+  },
+  {
+   "id": "kopis-PF309030",
+   "source": "KOPIS",
+   "title": "뮤지컬 갈라콘서트: 세 남자의 하모니 [문경]",
+   "category": "공연",
+   "start": "2026-12-22",
+   "end": "2026-12-23",
+   "place": "문경문화예술회관",
+   "address": "경상북도 문경시 신흥로 85 (점촌동)",
+   "region": "경상북도",
+   "lat": 36.590233,
+   "lng": 128.197991,
+   "is_free": false,
+   "price": "전석 3,000원",
+   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF309030_261216_104513.png",
+   "url": "http://gbmgticket.moonhwain.kr/rsvc/rsv_pm.html?b_id=gbmg&p_idx=374",
+   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
+   "time": "화요일 ~ 수요일(19:30)",
+   "description": null,
+   "genre": "뮤지컬",
+   "age": "14세 이상",
+   "host": "문경시",
+   "booking": [
+    {
+     "name": "문경문화예술회관",
+     "url": "http://gbmgticket.moonhwain.kr/rsvc/rsv_pm.html?b_id=gbmg&p_idx=374"
+    }
+   ],
+   "tel": "054-550-8949"
   },
   {
    "id": "kopis-PF308416",
@@ -39073,6 +38200,66 @@
    "attribution": "출처: 서울특별시 서울문화포털 (서울 열린데이터광장)",
    "time": null,
    "description": null
+  },
+  {
+   "id": "kopis-PF308726",
+   "source": "KOPIS",
+   "title": "오늘도 아이돌 vol.40",
+   "category": "공연",
+   "start": "2026-12-22",
+   "end": "2026-12-22",
+   "place": "옥타바리움 라이브홀",
+   "address": "서울특별시 마포구 와우산로18길 16 (서교동)",
+   "region": "서울특별시",
+   "lat": 37.550916,
+   "lng": 126.923894,
+   "is_free": false,
+   "price": "전석 20,000원, 현장판매 22,000원",
+   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF308726_261211_103001.jpg",
+   "url": "https://booking.naver.com/booking/5/bizes/1092609",
+   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
+   "time": "화요일(18:50)",
+   "description": null,
+   "genre": "대중음악",
+   "age": "전체 관람가",
+   "host": "옥타바리움",
+   "booking": [
+    {
+     "name": "네이버N예약",
+     "url": "https://booking.naver.com/booking/5/bizes/1092609"
+    }
+   ],
+   "tel": null
+  },
+  {
+   "id": "kopis-PF309064",
+   "source": "KOPIS",
+   "title": "오르페우스오페라단 10주년기념: 푸치니, 라 보엠",
+   "category": "공연",
+   "start": "2026-12-22",
+   "end": "2026-12-22",
+   "place": "꿈의숲아트센터",
+   "address": "서울특별시 강북구 월계로 173 (번동)",
+   "region": "서울특별시",
+   "lat": 37.621431,
+   "lng": 127.040625,
+   "is_free": false,
+   "price": "전석 25,000원",
+   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF309064_261216_133130.png",
+   "url": "https://www.sejongpac.or.kr/dfac/dfacPerformance/dfacPerformance/performTicket.do?performIdx=38009&menuNo=1200007",
+   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
+   "time": "화요일(19:30)",
+   "description": "[시놉시스]\n제1막 – 운명적인 만남\n크리스마스이브, 파리 라틴 지구의 낡은 다락방에는 시인 로돌포와 화가 마르첼로가 가난하지만 유쾌한 삶을 이어가고 있다. 철학자 콜리네와 음악가 쇼나르까지 합류한 네 친구는 크리스마스의 즐거움을 찾아 카페로 향한다.\n홀로 남은 로돌포 앞에 이웃집 처녀 미미가 촛불을 빌리러 찾아온다. 어둠 속에서 우연히 손이 맞닿은 두 사람은 서로에게 마음을 빼앗기고 사랑을 노래한다. 그렇게 아름다운 사랑이 시작된다.\n제2막 – 크리스마스 카페 모뮈스 거리\n카페 모뮈스에서 로돌포와 미미는 친구들과 함께 즐거운 시간을 보낸다. 마르첼로의 옛 연인 무제타가 부유한 노인 알친도로와 함께 나타난다. 무제타는 여전히 마르첼로를 사랑하고 있음을 드러내며 그를 유혹하고, 두 사람은 다시 사랑을 확인한다. 거리에는 젊은 연인들의 웃음과 사랑의 노래가 가득하다.\n제3막 – 사랑과 이별\n겨울이 깊어가는 어느 날, 파리 외곽의 한 주점 앞. 미미는 자신의 병이 점점 깊어지고 있음을 고백한다. 로돌포는 가난 때문에 미미를 행복하게 해줄 수 없다는 괴로움에 그녀와 헤어지기로 결심한다.\n마르첼로와 무제타 역시 사랑과 질투로 다투며 갈등을 겪는다. 결국 두 쌍의 연인은 각자의 길을 선택하고, 아름다웠던 사랑은 이별의 아픔으로 남는다.\n제4막 – 마지막 사랑\n다시 낡은 다락방. 로돌포와 마르첼로는 옛 연인들을 그리워하며 쓸쓸한 시간을 보내고 있다. 그때 무제타가 병든 미미를 데리고 찾아온다. 미미를 위해 친구들은 약과 따뜻한 털토시를 마련하려 애쓰고, 로돌포는 그녀와 함께했던 행복한 순간들을 떠올린다. 그러나 가난과 병마를 이겨내지 못한 미미는 사랑하는 로돌포의 곁에서 조용히 눈을 감는다.\n뒤늦게 미미의 죽음을 알아차린 로돌포의 절규 속에, 젊은 예술가들의 아름답고도 슬픈 사랑 이야기는 막을 내린다.",
+   "genre": "서양음악(클래식)",
+   "age": "7세 이상",
+   "host": "오르페우스 오페라단",
+   "booking": [
+    {
+     "name": "세종문화회관",
+     "url": "https://www.sejongpac.or.kr/dfac/dfacPerformance/dfacPerformance/performTicket.do?performIdx=38009&menuNo=1200007"
+    }
+   ],
+   "tel": "02-2289-5401"
   },
   {
    "id": "kopis-PF302842",
@@ -39548,10 +38735,10 @@
    "start": "2026-12-22",
    "end": "2026-12-23",
    "place": "부산콘서트홀",
-   "address": null,
+   "address": "부산광역시 부산진구 동평로 250 (연지동)",
    "region": "부산광역시",
-   "lat": null,
-   "lng": null,
+   "lat": 35.169373,
+   "lng": 129.054253,
    "is_free": false,
    "price": "VIP석 120,000원, R석 100,000원, S석 70,000원, A석 50,000원",
    "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF303767_261019_143810.gif",
@@ -39575,7 +38762,8 @@
      "name": "예스24",
      "url": "https://ticket.yes24.com/Perf/60962"
     }
-   ]
+   ],
+   "tel": "051-640-8888"
   },
   {
    "id": "kopis-PF295295",
@@ -40771,6 +39959,36 @@
    "also_in": [
     "KOPIS"
    ]
+  },
+  {
+   "id": "kopis-PF308817",
+   "source": "KOPIS",
+   "title": "두리춤터 우수작가전, 강지혜댄스컴퍼니: 이방인",
+   "category": "공연",
+   "start": "2026-12-23",
+   "end": "2026-12-23",
+   "place": "두리춤터",
+   "address": "서울특별시 서초구 동광로19길 15 (방배동)",
+   "region": "서울특별시",
+   "lat": 37.493064,
+   "lng": 126.989133,
+   "is_free": false,
+   "price": "전석 30,000원",
+   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF308817_261215_102649.jpg",
+   "url": "https://booking.naver.com/booking/5/bizes/1260695",
+   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
+   "time": "수요일(19:30)",
+   "description": null,
+   "genre": "무용(서양/한국무용)",
+   "age": "만 7세 이상",
+   "host": "두리춤터",
+   "booking": [
+    {
+     "name": "네이버N예약",
+     "url": "https://booking.naver.com/booking/5/bizes/1260695"
+    }
+   ],
+   "tel": "02-533-2141"
   },
   {
    "id": "kopis-PF307278",
@@ -42800,10 +42018,10 @@
    "start": "2026-12-24",
    "end": "2026-12-24",
    "place": "대전평송청소년문화센터",
-   "address": "대전광역시 서구 둔산대로 201 (만년동)",
+   "address": null,
    "region": "대전광역시",
-   "lat": 36.365688,
-   "lng": 127.391574,
+   "lat": null,
+   "lng": null,
    "is_free": false,
    "price": "VIP석 40,000원",
    "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF308313_261207_130446.png",
@@ -42819,8 +42037,7 @@
      "name": "네이버N예약",
      "url": "https://booking.naver.com/booking/12/bizes/1015842"
     }
-   ],
-   "tel": "042-480-1622"
+   ]
   },
   {
    "id": "kopis-PF308423",
@@ -43189,6 +42406,26 @@
     }
    ],
    "tel": "032-289-4275"
+  },
+  {
+   "id": "seoul-노원문화재단2026노원문화예술회관공동기획호두까기인형20261224",
+   "source": "서울시",
+   "title": "[노원문화재단] 2026 노원문화예술회관 공동기획 [호두까기 인형]",
+   "category": "공연",
+   "start": "2026-12-24",
+   "end": "2026-12-26",
+   "place": "노원문화예술회관 대공연장",
+   "address": null,
+   "region": "서울 노원구",
+   "lat": 37.650237,
+   "lng": 127.080267,
+   "is_free": false,
+   "price": "1층 80,000원 / 2층 60,000원",
+   "image": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=01db7399aaa84a2f8bdc23b2f8a64286&thumb=Y",
+   "url": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160559&menuNo=200008",
+   "attribution": "출처: 서울특별시 서울문화포털 (서울 열린데이터광장)",
+   "time": null,
+   "description": null
   },
   {
    "id": "seoul-마포문화재단2026김동하StandupComedyTourLifeGoesOn서울2026MapoWinterEdit",
@@ -43829,6 +43066,36 @@
    "tel": "02-747-9139"
   },
   {
+   "id": "kopis-PF306856",
+   "source": "KOPIS",
+   "title": "대구콘서트하우스 특별연주회: 크리스마스 콘서트 Merry GREEN Christmas!",
+   "category": "공연",
+   "start": "2026-12-24",
+   "end": "2026-12-24",
+   "place": "대구콘서트하우스",
+   "address": "대구광역시 중구 태평로 141 (태평로2가)",
+   "region": "대구광역시",
+   "lat": 35.876047,
+   "lng": 128.593844,
+   "is_free": false,
+   "price": "R석 50,000원, S석 30,000원",
+   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF306856_261118_154020.gif",
+   "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016572",
+   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
+   "time": "목요일(19:30)",
+   "description": "[프로그램]\nN. Paganini - Caprice No.24\n파가니니 – 카프리스 24번\nE. Séjourné - Concerto for Marimba and String orchetsra\n세죠네 – 마림바 협주곡\nⅢ. Rythmique, Energique\nC. Debussy- Clair de lune\n드뷔시 – 달빛\nJ. Massenet – Méditation from Thaïs\n마스네 – 타이스의 명상곡\nP. Sarasate – Zigeunerweisen\n사라사테 – 지고이네바이젠\nC. Saint-Saëns- Danse Bacchanale from Opera \n생상스 – 오페라 중 바카날레 춤\nL. Anderson- Sleigh Ride\n르로이 앤더슨 – 썰매 타기\nL. Anderson- A Christmas Festival\n르로이 앤더슨 – 크리스마스 페스티벌\n본 공연의 프로그램은 연주자의 사정에 의해 사전 공지 없이 변경될 수 있습니다.",
+   "genre": "서양음악(클래식)",
+   "age": "만 7세 이상",
+   "host": "대구광역시청",
+   "booking": [
+    {
+     "name": "놀유니버스",
+     "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016572"
+    }
+   ],
+   "tel": "053-250-1400"
+  },
+  {
    "id": "kopis-PF303502",
    "source": "KOPIS",
    "title": "대니 구 크리스마스 콘서트: HOME [서울 송파]",
@@ -43923,6 +43190,36 @@
     }
    ],
    "tel": "010-4605-0334"
+  },
+  {
+   "id": "kopis-PF308947",
+   "source": "KOPIS",
+   "title": "두잇아카펠라 크리스마스 특별 공연",
+   "category": "공연",
+   "start": "2026-12-24",
+   "end": "2026-12-25",
+   "place": "두잇아카펠라 Abar",
+   "address": "서울특별시 종로구 성균관로 18 (명륜2가)",
+   "region": "서울특별시",
+   "lat": 37.584397,
+   "lng": 126.997654,
+   "is_free": false,
+   "price": "전석 55,000원",
+   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF308947_261215_103658.png",
+   "url": "https://booking.naver.com/booking/5/bizes/18762",
+   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
+   "time": "목요일(19:30), 금요일(16:00)",
+   "description": "[공연소개]\n국내 최초, 국내 유일의 아카펠라 라이브 바 크리스마스 특별 공연!\n이번 크리스마스, 혜화에 위치한 아카펠라 라이브 공연장 두잇아카펠라에서 특별한 무대가 펼쳐집니다. 감미로운 하모니로 가득한 이번 공연은 성탄절의 따스한 분위기를 선사하며, 관객 여러분과 함께 즐거운 시간을 나누고자 합니다. 크리스마스 캐럴과 겨울 분위기가 물씬 풍기는 선곡들로 구성된 이번 공연에서, 아름다운 아카펠라 음색을 가득 채우는 두잇아카펠라의 멤버들이 소중한 추억을 만들어 드릴 예정입니다. 가족, 친구, 연인과 함께 따뜻한 공연을 감상하며 올 한 해를 뜻깊게 마무리해 보세요!\n대한민국 아카펠라의 메카 두잇아카펠라는 공연 예술의 중심지 혜화동에 위치하고 있습니다.",
+   "genre": "대중음악",
+   "age": "전체 관람가",
+   "host": "두잇아카펠라",
+   "booking": [
+    {
+     "name": "네이버N예약",
+     "url": "https://booking.naver.com/booking/5/bizes/18762"
+    }
+   ],
+   "tel": "010-7367-7788"
   },
   {
    "id": "kopis-PF307673",
@@ -44677,7 +43974,7 @@
    "description": null,
    "genre": "무용(서양/한국무용)",
    "age": "48개월 이상",
-   "host": "(사)서울시티발레단, (재)노원문화재단(노원문화예술회관)",
+   "host": "(사) 서울시티발레단, (재)노원문화재단(노원문화예술회관)",
    "booking": [
     {
      "name": "놀유니버스",
@@ -45053,6 +44350,48 @@
     }
    ],
    "tel": "00-1899-5566"
+  },
+  {
+   "id": "kopis-PF307221",
+   "source": "KOPIS",
+   "title": "어바웃타임 [대전]",
+   "category": "공연",
+   "start": "2026-12-24",
+   "end": "2026-12-25",
+   "place": "충남대학교 정심화국제문화회관",
+   "address": "대전광역시 유성구 대학로 99",
+   "region": "대전광역시",
+   "lat": 36.367938,
+   "lng": 127.344299,
+   "is_free": false,
+   "price": "전석 40,000원",
+   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF307221_261123_144733.gif",
+   "url": "http://www.ticketlink.co.kr/product/67199",
+   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
+   "time": "목요일(17:00,19:30), 금요일(14:00,17:00,19:30)",
+   "description": null,
+   "genre": "연극",
+   "age": "만 13세 이상",
+   "host": "피비컴퍼니",
+   "booking": [
+    {
+     "name": "NHN티켓링크",
+     "url": "http://www.ticketlink.co.kr/product/67199"
+    },
+    {
+     "name": "네이버N예약",
+     "url": "https://booking.naver.com/booking/12/bizes/1783858"
+    },
+    {
+     "name": "놀유니버스",
+     "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016787"
+    },
+    {
+     "name": "멜론티켓",
+     "url": "https://ticket.melon.com/performance/index.htm?prodId=214418"
+    }
+   ],
+   "tel": "042-821-8081"
   },
   {
    "id": "kopis-PF307191",
@@ -46410,10 +45749,10 @@
    "start": "2026-12-24",
    "end": "2026-12-25",
    "place": "무신사 개러지 (구. 왓챠홀)",
-   "address": "서울특별시 마포구 잔다리로 32(서교동)",
+   "address": null,
    "region": "서울특별시",
-   "lat": 37.551579,
-   "lng": 126.919828,
+   "lat": null,
+   "lng": null,
    "is_free": false,
    "price": "전석 66,000원",
    "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF307319_261124_112728.jpg",
@@ -46429,8 +45768,7 @@
      "name": "29CM",
      "url": "https://ticket.29cm.co.kr/catalog/4378143"
     }
-   ],
-   "tel": "02-3144-0409"
+   ]
   },
   {
    "id": "kopis-PF308618",
@@ -46552,6 +45890,10 @@
     {
      "name": "고양아람누리(고양문화재단)",
      "url": "http://www.artgy.or.kr/PF/PF0201V.aspx?showid=0000008472"
+    },
+    {
+     "name": "나눔티켓",
+     "url": "https://www.nanumticket.or.kr/pe/detail.html?p_marking=&p_new=&start2=0&page_no2=&p_idx=14261"
     },
     {
      "name": "놀유니버스",
@@ -48048,8 +47390,8 @@
      "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016841"
     },
     {
-     "name": "타임티켓",
-     "url": "https://timeticket.co.kr/product/7602"
+     "name": "멜론티켓",
+     "url": "https://ticket.melon.com/performance/index.htm?prodId=214421"
     }
    ],
    "tel": "054-289-7999"
@@ -49504,10 +48846,10 @@
    "start": "2026-12-25",
    "end": "2026-12-25",
    "place": "대전평송청소년문화센터",
-   "address": "대전광역시 서구 둔산대로 201 (만년동)",
+   "address": null,
    "region": "대전광역시",
-   "lat": 36.365688,
-   "lng": 127.391574,
+   "lat": null,
+   "lng": null,
    "is_free": false,
    "price": "전석 40,000원",
    "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF301946_260929_114655.jpg",
@@ -49527,8 +48869,7 @@
      "name": "네이버N예약",
      "url": "https://booking.naver.com/booking/12/bizes/1744611"
     }
-   ],
-   "tel": "042-480-1622"
+   ]
   },
   {
    "id": "kopis-PF303426",
@@ -49602,10 +48943,10 @@
    "start": "2026-12-25",
    "end": "2026-12-25",
    "place": "대전평송청소년문화센터",
-   "address": "대전광역시 서구 둔산대로 201 (만년동)",
+   "address": null,
    "region": "대전광역시",
-   "lat": 36.365688,
-   "lng": 127.391574,
+   "lat": null,
+   "lng": null,
    "is_free": false,
    "price": "R석 66,000원, S석 44,000원",
    "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF301032_260916_105943.jpg",
@@ -49629,8 +48970,7 @@
      "name": "놀유니버스",
      "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26013206"
     }
-   ],
-   "tel": "042-480-1622"
+   ]
   },
   {
    "id": "kopis-PF306762",
@@ -52792,6 +52132,36 @@
    "description": null
   },
   {
+   "id": "kopis-PF308818",
+   "source": "KOPIS",
+   "title": "morgen we speak music series 6, morgen",
+   "category": "공연",
+   "start": "2026-12-26",
+   "end": "2026-12-26",
+   "place": "보스턴체임버",
+   "address": "서울특별시 강남구 가로수길 65 (신사동)",
+   "region": "서울특별시",
+   "lat": 37.522341,
+   "lng": 127.022477,
+   "is_free": false,
+   "price": "전석 50,000원",
+   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF308818_261214_101517.png",
+   "url": "https://booking.naver.com/booking/5/bizes/1797215",
+   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
+   "time": "토요일(17:00)",
+   "description": "[프로그램]\nRobert Schumann　Widmung\n김효근　\n김효근　\nRichard Strauss　Morgen!\nFrancis Poulenc　Les chemins de l'amour\n김효근　\nFranz Schubert　Seligkeit\n김효근　\nRichard Strauss　Allerseelen\n김효근",
+   "genre": "서양음악(클래식)",
+   "age": "전체 관람가",
+   "host": null,
+   "booking": [
+    {
+     "name": "네이버N예약",
+     "url": "https://booking.naver.com/booking/5/bizes/1797215"
+    }
+   ],
+   "tel": null
+  },
+  {
    "id": "kopis-PF308560",
    "source": "KOPIS",
    "title": "なんキニ ! 진짜開心アジアツアー",
@@ -53845,10 +53215,10 @@
    "start": "2026-12-26",
    "end": "2026-12-27",
    "place": "대전평송청소년문화센터",
-   "address": "대전광역시 서구 둔산대로 201 (만년동)",
+   "address": null,
    "region": "대전광역시",
-   "lat": 36.365688,
-   "lng": 127.391574,
+   "lat": null,
+   "lng": null,
    "is_free": false,
    "price": "전석 40,000원",
    "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF302982_261012_151558.png",
@@ -53868,8 +53238,7 @@
      "name": "예스24",
      "url": "https://ticket.yes24.com/Perf/60538"
     }
-   ],
-   "tel": "042-480-1622"
+   ]
   },
   {
    "id": "kopis-PF300209",
@@ -53917,10 +53286,10 @@
    "start": "2026-12-26",
    "end": "2026-12-27",
    "place": "대전평송청소년문화센터",
-   "address": "대전광역시 서구 둔산대로 201 (만년동)",
+   "address": null,
    "region": "대전광역시",
-   "lat": 36.365688,
-   "lng": 127.391574,
+   "lat": null,
+   "lng": null,
    "is_free": false,
    "price": "전석 40,000원",
    "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF301922_260929_103624.jpg",
@@ -53940,8 +53309,7 @@
      "name": "예스24",
      "url": "https://ticket.yes24.com/Perf/60366"
     }
-   ],
-   "tel": "042-480-1622"
+   ]
   },
   {
    "id": "kopis-PF302932",
@@ -55676,7 +55044,7 @@
    "is_free": false,
    "price": "VIP석 132,000원, R석 121,000원",
    "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF303413_261015_111214.jpg",
-   "url": "https://booking.naver.com/booking/12/bizes/1755224",
+   "url": "https://nanumticket.or.kr/pe/detail.html?p_marking=&p_new=&start2=0&page_no2=1&p_idx=14265",
    "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
    "time": "토요일(18:00)",
    "description": null,
@@ -55684,6 +55052,10 @@
    "age": "만 7세 이상",
    "host": "(주)우리기획",
    "booking": [
+    {
+     "name": "나눔티켓",
+     "url": "https://nanumticket.or.kr/pe/detail.html?p_marking=&p_new=&start2=0&page_no2=1&p_idx=14265"
+    },
     {
      "name": "네이버N예약",
      "url": "https://booking.naver.com/booking/12/bizes/1755224"
@@ -56001,10 +55373,10 @@
    "start": "2026-12-26",
    "end": "2026-12-26",
    "place": "무신사 개러지 (구. 왓챠홀)",
-   "address": "서울특별시 마포구 잔다리로 32(서교동)",
+   "address": null,
    "region": "서울특별시",
-   "lat": 37.551579,
-   "lng": 126.919828,
+   "lat": null,
+   "lng": null,
    "is_free": false,
    "price": "스탠딩석  66,000원",
    "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF308495_261214_143405.png",
@@ -56024,8 +55396,7 @@
      "name": "멜론티켓",
      "url": "https://ticket.melon.com/performance/index.htm?prodId=214507"
     }
-   ],
-   "tel": "02-3144-0409"
+   ]
   },
   {
    "id": "kopis-PF307709",
@@ -57747,10 +57118,10 @@
    "start": "2026-12-27",
    "end": "2026-12-27",
    "place": "부산콘서트홀",
-   "address": null,
+   "address": "부산광역시 부산진구 동평로 250 (연지동)",
    "region": "부산광역시",
-   "lat": null,
-   "lng": null,
+   "lat": 35.169373,
+   "lng": 129.054253,
    "is_free": false,
    "price": "VIP석 120,000원, R석 90,000원, S석 70,000원, A석 50,000원",
    "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF304179_261022_134814.gif",
@@ -57774,7 +57145,38 @@
      "name": "예스24",
      "url": "https://ticket.yes24.com/Perf/60972"
     }
-   ]
+   ],
+   "tel": "051-640-8888"
+  },
+  {
+   "id": "kopis-PF309041",
+   "source": "KOPIS",
+   "title": "불안정한 지반, 조건의 땅에서 [인천]",
+   "category": "공연",
+   "start": "2026-12-27",
+   "end": "2026-12-27",
+   "place": "인천아트플랫폼",
+   "address": "인천광역시 중구 제물량로218번길 3 - 0 인천아트플랫폼",
+   "region": "인천광역시",
+   "lat": 37.472929,
+   "lng": 126.620047,
+   "is_free": false,
+   "price": "전석 20,000원",
+   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF309041_261216_111440.jpg",
+   "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017211",
+   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
+   "time": "일요일(14:00,18:00)",
+   "description": "[공연소개]\n디아스포라적 삶, 경계 너머의 존재.\n우리는 저마다 다른 경계를 건너 오늘의 내가 되었다.\n고려인의 강제이주 역사에서 출발하여 우리가 놓인 환경과 조건,\n그 안에서 형성되는 정체성과 존재의 의미를 신체의 움직임을 통해 탐색합니다.",
+   "genre": "무용(서양/한국무용)",
+   "age": "만 5세 이상",
+   "host": "길프로젝트",
+   "booking": [
+    {
+     "name": "놀유니버스",
+     "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017211"
+    }
+   ],
+   "tel": "032-760-1000"
   },
   {
    "id": "kopis-PF302699",
@@ -58085,7 +57487,7 @@
    "category": "공연",
    "start": "2026-12-27",
    "end": "2026-12-27",
-   "place": "안동시청 대동관(구. 안동시민회관)",
+   "place": "안동시민회관",
    "address": "경상북도 안동시 퇴계로 115 (명륜동)",
    "region": "경상북도",
    "lat": 36.568295,
@@ -58205,6 +57607,36 @@
     }
    ],
    "tel": "042-270-8500"
+  },
+  {
+   "id": "kopis-PF309084",
+   "source": "KOPIS",
+   "title": "와인과 함께하는 연말 청음회, 피아니스트 원현정",
+   "category": "공연",
+   "start": "2026-12-27",
+   "end": "2026-12-27",
+   "place": "콘서트홀 나누",
+   "address": "서울특별시 마포구 망원로 66 (망원동)",
+   "region": "서울특별시",
+   "lat": 37.557063,
+   "lng": 126.904213,
+   "is_free": false,
+   "price": "전석 30,000원",
+   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF309084_261216_143224.jpg",
+   "url": "https://booking.naver.com/booking/12/bizes/1269745",
+   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
+   "time": "일요일(15:00)",
+   "description": null,
+   "genre": "서양음악(클래식)",
+   "age": "전체 관람가",
+   "host": "콘서트홀 나누",
+   "booking": [
+    {
+     "name": "네이버N예약",
+     "url": "https://booking.naver.com/booking/12/bizes/1269745"
+    }
+   ],
+   "tel": null
   },
   {
    "id": "kopis-PF308844",
@@ -59222,27 +58654,18 @@
    "start": "2026-12-28",
    "end": "2026-12-28",
    "place": "하남문화예술회관",
-   "address": "경기도 하남시 신평로 125 (덕풍동)",
+   "address": null,
    "region": "경기도",
-   "lat": 37.544736,
-   "lng": 127.206837,
-   "is_free": false,
-   "price": "전석 10,000원",
+   "lat": null,
+   "lng": null,
+   "is_free": null,
+   "price": null,
    "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF308851_261214_123936.gif",
-   "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017613",
+   "url": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF308851",
    "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
-   "time": "월요일(19:30)",
+   "time": null,
    "description": null,
-   "genre": "복합",
-   "age": "8세 이상",
-   "host": "(재)하남문화재단",
-   "booking": [
-    {
-     "name": "놀유니버스",
-     "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017613"
-    }
-   ],
-   "tel": "031-790-7979"
+   "genre": "복합"
   },
   {
    "id": "kopis-PF308936",
@@ -60247,6 +59670,36 @@
    "description": null
   },
   {
+   "id": "kopis-PF309037",
+   "source": "KOPIS",
+   "title": "유예린 피아노 독주회",
+   "category": "공연",
+   "start": "2026-12-29",
+   "end": "2026-12-29",
+   "place": "일신홀",
+   "address": "서울특별시 용산구 한남대로 98 (한남동)",
+   "region": "서울특별시",
+   "lat": 37.537205,
+   "lng": 127.005523,
+   "is_free": false,
+   "price": "전석 20,000원",
+   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF309037_261216_110540.gif",
+   "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016862",
+   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
+   "time": "화요일(19:30)",
+   "description": null,
+   "genre": "서양음악(클래식)",
+   "age": "8세 이상",
+   "host": "리드예술기획",
+   "booking": [
+    {
+     "name": "놀유니버스",
+     "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016862"
+    }
+   ],
+   "tel": "02-790-3364"
+  },
+  {
    "id": "kopis-PF302976",
    "source": "KOPIS",
    "title": "윤항기 65주년 기념 헌정 공연: 여러분 덕분에 나는 행복합니다",
@@ -60529,6 +59982,36 @@
    "tel": "031-783-8000"
   },
   {
+   "id": "kopis-PF309055",
+   "source": "KOPIS",
+   "title": "제4회 서도삼현육각보존회 정기발표회: 북녘의 소리, 그리고 음악",
+   "category": "공연",
+   "start": "2026-12-29",
+   "end": "2026-12-29",
+   "place": "국립국악원",
+   "address": "서울특별시 서초구 남부순환로 2364 (서초동) 국립국악원",
+   "region": "서울특별시",
+   "lat": 37.478609,
+   "lng": 127.011307,
+   "is_free": false,
+   "price": "전석 10,000원",
+   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF309055_261216_131106.jpg",
+   "url": "https://www.gugak.go.kr/site/program/performance/detail?menuid=001001001&performance_id=37964",
+   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
+   "time": "화요일(19:30)",
+   "description": null,
+   "genre": "한국음악(국악)",
+   "age": "7세 이상",
+   "host": "서도삼현육각보존회",
+   "booking": [
+    {
+     "name": "국립국악원",
+     "url": "https://www.gugak.go.kr/site/program/performance/detail?menuid=001001001&performance_id=37964"
+    }
+   ],
+   "tel": "02-580-3300"
+  },
+  {
    "id": "kopis-PF307389",
    "source": "KOPIS",
    "title": "제5회 케이챔버오케스트라 정기연주회: 송년음악회 [대전]",
@@ -60623,6 +60106,40 @@
    "tel": "053-664-3131"
   },
   {
+   "id": "kopis-PF308951",
+   "source": "KOPIS",
+   "title": "첼리스트 제임스 김 리사이틀: 첼로의 노래",
+   "category": "공연",
+   "start": "2026-12-29",
+   "end": "2026-12-30",
+   "place": "아트센터 림",
+   "address": "서울특별시 종로구 율곡로3길 77 (소격동)",
+   "region": "서울특별시",
+   "lat": 37.579087,
+   "lng": 126.982033,
+   "is_free": false,
+   "price": "전석 50,000원",
+   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF308951_261215_104535.gif",
+   "url": "http://www.ticketlink.co.kr/product/67622",
+   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
+   "time": "화요일 ~ 수요일(19:30)",
+   "description": null,
+   "genre": "서양음악(클래식)",
+   "age": "8세 이상",
+   "host": "(재) 도은",
+   "booking": [
+    {
+     "name": "NHN티켓링크",
+     "url": "http://www.ticketlink.co.kr/product/67622"
+    },
+    {
+     "name": "놀유니버스",
+     "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017610"
+    }
+   ],
+   "tel": null
+  },
+  {
    "id": "kopis-PF306263",
    "source": "KOPIS",
    "title": "춘천예인시리즈 2, 무용편: 어머니의 강 (江)",
@@ -60651,6 +60168,36 @@
     }
    ],
    "tel": "033-259-5841"
+  },
+  {
+   "id": "kopis-PF309067",
+   "source": "KOPIS",
+   "title": "카메라타 안티콰 서울이 전하는 바로크음악 나눔 송년음악회",
+   "category": "공연",
+   "start": "2026-12-29",
+   "end": "2026-12-29",
+   "place": "예술의전당 [서울]",
+   "address": "서울특별시 서초구 남부순환로 2406 (서초동)",
+   "region": "서울특별시",
+   "lat": 37.47869,
+   "lng": 127.011824,
+   "is_free": false,
+   "price": "R석 50,000원, S석 30,000원",
+   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF309067_261216_133941.gif",
+   "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017733",
+   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
+   "time": "화요일(19:30)",
+   "description": "[공연소개]\n카메라타 안티콰 서울이 전하는 바로크음악 나눔 송년 음악회\nSEASONS GREETINGS\nBAROQUE Concert of Sharing\n한 해의 끝자락, 카메라타 안티콰 서울이 바로크 음악으로 따뜻한 인사를 전합니다.\n바로크 시대의 악기와 연주법을 오늘의 무대에 되살려 온 카메라타 안티콰 서울은\n이번 송년음악회에서 섬세하고 따뜻한 선율로 관객과 함께 한 해를 마무리합니다.\n올 한 해 보내주신 응원에 감사드리며, 서울예술상 수상의 기쁨을 이웃과 함께 나누고자\n이번 공연의 수익금 전액을 소외계층을 위해 기부합니다.\n12월의 저녁, 소중한 분과 함께 바로크 음악을 들으며 한 해를 따뜻하게 마무리해 보세요.\n[PROGRAM]\nJ. S. Bach (1685-1750)\nZion hört die Wächter singen\n- from the Cantata ‘Wachet auf, ruft uns die Stimme’ BWV 140, No. 4\nH. Purcell (1659-1695)\nAbdelazer Suite, Z. 570\nG. F. Händel (1685-1759)\nOmbra mai fu\n- from the Opera ‘Serse’\nG. F. Händel (1685-1759)\nEternal Source of Light Divine, HWV 74 \nA. Corelli (1653-1713)\nConcerto Grosso, Op. 6, No. 8 \"Christmas Concerto\"\nM. Corrette (1707-1795)\nSymphonie des Noëls No. 2 in D Major\nI N T E R M I S S I O N \nG. PH. Telemann (1681-1767)\nTrumpet Sonata in D Major, TWV 44:1\nL. Mozart (1719-1787)\nSleigh Ride\nW. A. Mozart (1756-1791)\nDivertimento in F Major, K. 138\nW. A. Mozart (1756-1791)\nGerman Dance",
+   "genre": "서양음악(클래식)",
+   "age": "8세 이상",
+   "host": "카메라타 안티콰 서울",
+   "booking": [
+    {
+     "name": "놀유니버스",
+     "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017733"
+    }
+   ],
+   "tel": "02-580-1300"
   },
   {
    "id": "kopis-PF308107",
@@ -60856,6 +60403,10 @@
     {
      "name": "NHN티켓링크",
      "url": "http://www.ticketlink.co.kr/product/67273"
+    },
+    {
+     "name": "네이버N예약",
+     "url": "https://booking.naver.com/booking/12/bizes/1804070"
     }
    ],
    "tel": "02-2600-8808"
@@ -61285,6 +60836,36 @@
     }
    ],
    "tel": "02-399-1000"
+  },
+  {
+   "id": "kopis-PF309038",
+   "source": "KOPIS",
+   "title": "바리톤 윤오건 독창회: 슈베르트 겨울 나그네 [부산]",
+   "category": "공연",
+   "start": "2026-12-30",
+   "end": "2026-12-30",
+   "place": "부산문화회관",
+   "address": "부산광역시 남구 유엔평화로76번길 1 (대연동)",
+   "region": "부산광역시",
+   "lat": 35.127275,
+   "lng": 129.093614,
+   "is_free": false,
+   "price": "전석 50,000원",
+   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF309038_261216_111043.gif",
+   "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017621",
+   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
+   "time": "수요일(19:30)",
+   "description": null,
+   "genre": "서양음악(클래식)",
+   "age": "8세 이상",
+   "host": null,
+   "booking": [
+    {
+     "name": "놀유니버스",
+     "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017621"
+    }
+   ],
+   "tel": "051-607-6000"
   },
   {
    "id": "kopis-PF304173",
@@ -61721,6 +61302,36 @@
    "tel": "02-399-1000"
   },
   {
+   "id": "kopis-PF308724",
+   "source": "KOPIS",
+   "title": "어바웃매직 연말공연: 연말결산!! 매직 대잔치 [대구]",
+   "category": "공연",
+   "start": "2026-12-30",
+   "end": "2026-12-30",
+   "place": "리틀매직룸",
+   "address": "대구광역시 중구 동성로2길 18-9 (삼덕동1가)",
+   "region": "대구광역시",
+   "lat": 35.866731,
+   "lng": 128.59676,
+   "is_free": false,
+   "price": "전석 60,000원",
+   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF308724_261211_102051.jpg",
+   "url": "https://booking.naver.com/booking/12/bizes/1036492",
+   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
+   "time": "수요일(20:00)",
+   "description": "[공연소개]\n2026 어바웃매직 연말공연\n어바웃매직에서 준비한 2026년을 마무리 하는 선물 같은 공연 !\n출연자는 김효진 , 김태영 , 이종원 , 민현기, 임태홍, 김슬기 등 출연합니다. \n공연뿐만 아니라 마술도구 경매 , 공연이 끝나고 간단한 뒤풀이가 존재합니다. \n다같이 즐겨요!!!",
+   "genre": "서커스/마술",
+   "age": "전체 관람가",
+   "host": "어바웃매직",
+   "booking": [
+    {
+     "name": "네이버N예약",
+     "url": "https://booking.naver.com/booking/12/bizes/1036492"
+    }
+   ],
+   "tel": null
+  },
+  {
    "id": "kopis-PF306761",
    "source": "KOPIS",
    "title": "오방신과 연말 콘서트",
@@ -61728,10 +61339,10 @@
    "start": "2026-12-30",
    "end": "2026-12-30",
    "place": "무신사 개러지 (구. 왓챠홀)",
-   "address": "서울특별시 마포구 잔다리로 32(서교동)",
+   "address": null,
    "region": "서울특별시",
-   "lat": 37.551579,
-   "lng": 126.919828,
+   "lat": null,
+   "lng": null,
    "is_free": false,
    "price": "전석 55,000원",
    "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF306761_261118_102806.gif",
@@ -61751,8 +61362,7 @@
      "name": "놀유니버스",
      "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016479"
     }
-   ],
-   "tel": "02-3144-0409"
+   ]
   },
   {
    "id": "kopis-PF305916",
@@ -62009,6 +61619,36 @@
     }
    ],
    "tel": "02-2289-5401"
+  },
+  {
+   "id": "kopis-PF309063",
+   "source": "KOPIS",
+   "title": "제6회 송도센트럴 오케스트라 정기 연주회: 창단 10주년 기념음악회 [인천]",
+   "category": "공연",
+   "start": "2026-12-30",
+   "end": "2026-12-30",
+   "place": "부평아트센터",
+   "address": "인천광역시 부평구 아트센터로 166 (십정동)",
+   "region": "인천광역시",
+   "lat": 37.481923,
+   "lng": 126.704915,
+   "is_free": false,
+   "price": "전석 10,000원",
+   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF309063_261216_132744.gif",
+   "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017631",
+   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
+   "time": "수요일(19:00)",
+   "description": null,
+   "genre": "서양음악(클래식)",
+   "age": "만 8세 이상",
+   "host": "송도센트럴오케스트라",
+   "booking": [
+    {
+     "name": "놀유니버스",
+     "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017631"
+    }
+   ],
+   "tel": "032-500-2000"
   },
   {
    "id": "kopis-PF280939",
@@ -63023,6 +62663,48 @@
    "tel": "02-3404-4311"
   },
   {
+   "id": "kopis-PF308114",
+   "source": "KOPIS",
+   "title": "멜로에 차질 [대전]",
+   "category": "공연",
+   "start": "2026-12-31",
+   "end": "2027-02-14",
+   "place": "런던스테이지 [대전 중구]",
+   "address": "대전광역시 중구 대종로 460 (대흥동)",
+   "region": "대전광역시",
+   "lat": 36.325739,
+   "lng": 127.427879,
+   "is_free": false,
+   "price": "전석 45,000원",
+   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF308114_261203_132329.jpg",
+   "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017239",
+   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
+   "time": "월요일(19:30), 수요일 ~ 금요일(19:30), 토요일 ~ 일요일(14:00,17:00)",
+   "description": null,
+   "genre": "연극",
+   "age": "14세 이상",
+   "host": "(주)아신아트컴퍼니",
+   "booking": [
+    {
+     "name": "놀유니버스",
+     "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017239"
+    },
+    {
+     "name": "멜론티켓",
+     "url": "https://ticket.melon.com/performance/index.htm?prodId=214450"
+    },
+    {
+     "name": "예스24",
+     "url": "https://ticket.yes24.com/Perf/61375"
+    },
+    {
+     "name": "티켓메이커",
+     "url": "https://ticketmaker.kr/book/0211c50aad30"
+    }
+   ],
+   "tel": null
+  },
+  {
    "id": "kopis-PF298249",
    "source": "KOPIS",
    "title": "무명전설 전국투어 콘서트 [부산 (앵콜) ]",
@@ -63601,6 +63283,36 @@
    "tel": "051-950-6500"
   },
   {
+   "id": "kopis-PF308728",
+   "source": "KOPIS",
+   "title": "이현경의 살롱드같음 시즌2, 앙상블 카타르시스",
+   "category": "공연",
+   "start": "2026-12-31",
+   "end": "2026-12-31",
+   "place": "더같음",
+   "address": "대구광역시 수성구 범안로 14 (범물동)",
+   "region": "대구광역시",
+   "lat": 35.816924,
+   "lng": 128.638631,
+   "is_free": false,
+   "price": "전석 20,000원",
+   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF308728_261211_104151.jpg",
+   "url": "https://booking.naver.com/booking/5/bizes/1696944",
+   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
+   "time": "목요일(19:30)",
+   "description": null,
+   "genre": "서양음악(클래식)",
+   "age": "전체 관람가",
+   "host": "문화예술그룹 더 같음(THE KATEUM)",
+   "booking": [
+    {
+     "name": "네이버N예약",
+     "url": "https://booking.naver.com/booking/5/bizes/1696944"
+    }
+   ],
+   "tel": null
+  },
+  {
    "id": "kopis-PF305856",
    "source": "KOPIS",
    "title": "장종선 클라리넷 독주회",
@@ -63901,6 +63613,36 @@
     }
    ],
    "tel": null
+  },
+  {
+   "id": "kopis-PF309029",
+   "source": "KOPIS",
+   "title": "채수정의 지구씻김굿: 정화의 시작",
+   "category": "공연",
+   "start": "2026-12-31",
+   "end": "2026-12-31",
+   "place": "서울남산국악당",
+   "address": "서울특별시 중구 퇴계로34길 28 (필동2가)",
+   "region": "서울특별시",
+   "lat": 37.559311,
+   "lng": 126.994431,
+   "is_free": false,
+   "price": "전석 30,000원",
+   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF309029_261216_104513.gif",
+   "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017736",
+   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
+   "time": "목요일(19:30)",
+   "description": null,
+   "genre": "한국음악(국악)",
+   "age": "8세 이상",
+   "host": "채수정소리단",
+   "booking": [
+    {
+     "name": "놀유니버스",
+     "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017736"
+    }
+   ],
+   "tel": "02-6358-5500"
   },
   {
    "id": "kopis-PF306299",
@@ -64355,6 +64097,36 @@
    "tel": "02-399-1000"
   },
   {
+   "id": "kopis-PF309078",
+   "source": "KOPIS",
+   "title": "일어나라 팔복아 [서울]",
+   "category": "공연",
+   "start": "2027-01-01",
+   "end": "2027-02-28",
+   "place": "미래아트홀",
+   "address": "서울특별시 종로구 창경궁로35길 26 (혜화동)",
+   "region": "서울특별시",
+   "lat": 37.586948,
+   "lng": 127.002118,
+   "is_free": false,
+   "price": "전석 40,000원",
+   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF309078_261216_140756.gif",
+   "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017730",
+   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
+   "time": "월요일(19:30), 수요일 ~ 금요일(19:30), 토요일 ~ 일요일(15:00,18:00)",
+   "description": null,
+   "genre": "연극",
+   "age": "만 7세 이상",
+   "host": "(주)팀플레이예술기획",
+   "booking": [
+    {
+     "name": "놀유니버스",
+     "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017730"
+    }
+   ],
+   "tel": null
+  },
+  {
    "id": "kopis-PF307150",
    "source": "KOPIS",
    "title": "지브리 & 디즈니 오케스트라 콘서트 (01.01)",
@@ -64431,6 +64203,40 @@
    "attribution": "출처: 서울특별시 서울문화포털 (서울 열린데이터광장)",
    "time": null,
    "description": null
+  },
+  {
+   "id": "kopis-PF309051",
+   "source": "KOPIS",
+   "title": "AI로봇과 함께하는 사이언스 마술쇼 [서울 노원]",
+   "category": "공연",
+   "start": "2027-01-02",
+   "end": "2027-01-02",
+   "place": "노원구민의전당(구. 노원구민회관)",
+   "address": "서울특별시 노원구 동일로 1229 (중계동)",
+   "region": "서울특별시",
+   "lat": 37.638955,
+   "lng": 127.066333,
+   "is_free": false,
+   "price": "현장판매 40,000원, 사전예약 10,000원",
+   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF309051_261216_124816.jpg",
+   "url": "https://booking.naver.com/booking/12/bizes/1803732",
+   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
+   "time": "토요일(11:00,14:00,16:00)",
+   "description": null,
+   "genre": "서커스/마술",
+   "age": "24개월 이상",
+   "host": "극단 국민, 진엔터컴, 해나루공연예술",
+   "booking": [
+    {
+     "name": "네이버N예약",
+     "url": "https://booking.naver.com/booking/12/bizes/1803732"
+    },
+    {
+     "name": "놀유니버스",
+     "url": "https://nol.yanolja.com/ticket/products/26017725"
+    }
+   ],
+   "tel": "02-2289-6841"
   },
   {
    "id": "kopis-PF306004",
@@ -64555,6 +64361,36 @@
     }
    ],
    "tel": "02-325-9660"
+  },
+  {
+   "id": "kopis-PF308944",
+   "source": "KOPIS",
+   "title": "Starlight Orbit : : 지뢰계",
+   "category": "공연",
+   "start": "2027-01-02",
+   "end": "2027-01-02",
+   "place": "옥타바리움 라이브홀",
+   "address": "서울특별시 마포구 와우산로18길 16 (서교동)",
+   "region": "서울특별시",
+   "lat": 37.550916,
+   "lng": 126.923894,
+   "is_free": false,
+   "price": "전석 25,000원, 현장판매 30,000원",
+   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF308944_261215_102218.png",
+   "url": "https://booking.naver.com/booking/5/bizes/1472775",
+   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
+   "time": "토요일(14:30)",
+   "description": null,
+   "genre": "대중음악",
+   "age": "전체 관람가",
+   "host": "옥타바리움",
+   "booking": [
+    {
+     "name": "네이버N예약",
+     "url": "https://booking.naver.com/booking/5/bizes/1472775"
+    }
+   ],
+   "tel": null
   },
   {
    "id": "kopis-PF304555",
@@ -65578,6 +65414,10 @@
     {
      "name": "롯데콘서트홀",
      "url": "https://www.lotteconcerthall.com/product/performance/261234"
+    },
+    {
+     "name": "클립서비스주식회사",
+     "url": "https://ticket.clipservice.co.kr/Clipservice/Ticket/ShowDetail?playNum=79626"
     }
    ],
    "tel": "00-1544-7744"
@@ -66379,6 +66219,36 @@
    "tel": "00-1544-7744"
   },
   {
+   "id": "kopis-PF309035",
+   "source": "KOPIS",
+   "title": "클라비어라움 신년음악회",
+   "category": "공연",
+   "start": "2027-01-04",
+   "end": "2027-01-04",
+   "place": "금호아트홀 연세",
+   "address": "서울특별시 서대문구 연세로 50 (신촌동) 연세대학교 백양누리 B1 금호아트홀 연세",
+   "region": "서울특별시",
+   "lat": 37.564089,
+   "lng": 126.938981,
+   "is_free": false,
+   "price": "전석 20,000원",
+   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF309035_261216_110147.gif",
+   "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017649",
+   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
+   "time": "월요일(19:30)",
+   "description": null,
+   "genre": "서양음악(클래식)",
+   "age": "8세 이상",
+   "host": "이든예술기획(주), 클라비어라움",
+   "booking": [
+    {
+     "name": "놀유니버스",
+     "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017649"
+    }
+   ],
+   "tel": "02-6303-1977"
+  },
+  {
    "id": "kopis-PF307828",
    "source": "KOPIS",
    "title": "PIXEL PARTY vol.4",
@@ -67074,10 +66944,10 @@
    "start": "2027-01-07",
    "end": "2027-01-07",
    "place": "무신사 개러지 (구. 왓챠홀)",
-   "address": "서울특별시 마포구 잔다리로 32(서교동)",
+   "address": null,
    "region": "서울특별시",
-   "lat": 37.551579,
-   "lng": 126.919828,
+   "lat": null,
+   "lng": null,
    "is_free": false,
    "price": "전석 88,000원",
    "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF308081_261203_104954.jpg",
@@ -67097,8 +66967,7 @@
      "name": "예스24",
      "url": "https://ticket.yes24.com/Perf/61347"
     }
-   ],
-   "tel": "02-3144-0409"
+   ]
   },
   {
    "id": "kopis-PF308957",
@@ -67163,6 +67032,40 @@
     }
    ],
    "tel": "042-270-8333"
+  },
+  {
+   "id": "kopis-PF308536",
+   "source": "KOPIS",
+   "title": "보잉보잉 [부산]",
+   "category": "공연",
+   "start": "2027-01-07",
+   "end": "2027-03-14",
+   "place": "BNK부산은행 조은극장",
+   "address": "부산광역시 중구 구덕로34번길 4 (남포동2가)",
+   "region": "부산광역시",
+   "lat": 35.0983,
+   "lng": 129.032325,
+   "is_free": false,
+   "price": "전석 40,000원",
+   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF308536_261209_104708.gif",
+   "url": "https://booking.naver.com/booking/12/bizes/1793790",
+   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
+   "time": "화요일 ~ 금요일(19:30), 토요일(15:00,17:30), 일요일(15:00), HOL(15:00)",
+   "description": null,
+   "genre": "연극",
+   "age": "12세 이상",
+   "host": "BNK부산은행조은극장",
+   "booking": [
+    {
+     "name": "네이버N예약",
+     "url": "https://booking.naver.com/booking/12/bizes/1793790"
+    },
+    {
+     "name": "놀유니버스",
+     "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017436"
+    }
+   ],
+   "tel": "00-1588-2757"
   },
   {
    "id": "kopis-PF308088",
@@ -68034,6 +67937,10 @@
      "url": "http://www.ticketlink.co.kr/product/67636"
     },
     {
+     "name": "네이버N예약",
+     "url": "https://booking.naver.com/booking/12/bizes/1802487"
+    },
+    {
      "name": "놀유니버스",
      "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017656"
     }
@@ -68133,6 +68040,36 @@
     }
    ],
    "tel": "02-3668-0007"
+  },
+  {
+   "id": "kopis-PF309062",
+   "source": "KOPIS",
+   "title": "AOU 신년음악회: ODYSSEY",
+   "category": "공연",
+   "start": "2027-01-09",
+   "end": "2027-01-09",
+   "place": "부천아트센터",
+   "address": "경기도 부천시 소향로 165(중동)",
+   "region": "경기도",
+   "lat": 37.502164,
+   "lng": 126.766398,
+   "is_free": true,
+   "price": "전석무료",
+   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF309062_261216_132721.png",
+   "url": "https://www.bac.or.kr/product/ko/performance/253629",
+   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
+   "time": "토요일(18:00)",
+   "description": null,
+   "genre": "서양음악(클래식)",
+   "age": "8세 이상",
+   "host": "AOU 대학아마추어오케스트라연합 (Amateur Orchestra Union)",
+   "booking": [
+    {
+     "name": "부천아트센터",
+     "url": "https://www.bac.or.kr/product/ko/performance/253629"
+    }
+   ],
+   "tel": "00-1533-0202"
   },
   {
    "id": "kopis-PF301280",
@@ -68682,10 +68619,10 @@
    "start": "2027-01-09",
    "end": "2027-01-09",
    "place": "부산콘서트홀",
-   "address": null,
+   "address": "부산광역시 부산진구 동평로 250 (연지동)",
    "region": "부산광역시",
-   "lat": null,
-   "lng": null,
+   "lat": 35.169373,
+   "lng": 129.054253,
    "is_free": false,
    "price": "R석 70,000원, S석 50,000원, A석 30,000원, 학생석  10,000원",
    "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF308086_261203_110356.gif",
@@ -68705,7 +68642,8 @@
      "name": "부산콘서트홀",
      "url": "https://classicbusan.busan.go.kr/product/performance/253364"
     }
-   ]
+   ],
+   "tel": "051-640-8888"
   },
   {
    "id": "kopis-PF308073",
@@ -70451,10 +70389,10 @@
    "start": "2027-01-09",
    "end": "2027-01-09",
    "place": "무신사 개러지 (구. 왓챠홀)",
-   "address": "서울특별시 마포구 잔다리로 32(서교동)",
+   "address": null,
    "region": "서울특별시",
-   "lat": 37.551579,
-   "lng": 126.919828,
+   "lat": null,
+   "lng": null,
    "is_free": false,
    "price": "전석 77,000원",
    "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF308655_261210_123431.jpg",
@@ -70470,8 +70408,7 @@
      "name": "29CM",
      "url": "https://ticket.29cm.co.kr/catalog/4395869"
     }
-   ],
-   "tel": "02-3144-0409"
+   ]
   },
   {
    "id": "kopis-PF308324",
@@ -70729,10 +70666,10 @@
    "start": "2027-01-09",
    "end": "2027-01-10",
    "place": "대전평송청소년문화센터",
-   "address": "대전광역시 서구 둔산대로 201 (만년동)",
+   "address": null,
    "region": "대전광역시",
-   "lat": 36.365688,
-   "lng": 127.391574,
+   "lat": null,
+   "lng": null,
    "is_free": false,
    "price": "전석 40,000원",
    "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF305945_261110_114200.jpg",
@@ -70752,8 +70689,7 @@
      "name": "예스24",
      "url": "https://ticket.yes24.com/Perf/61034"
     }
-   ],
-   "tel": "042-480-1622"
+   ]
   },
   {
    "id": "kopis-PF308396",
@@ -70848,6 +70784,36 @@
     }
    ],
    "tel": "043-279-3845"
+  },
+  {
+   "id": "kopis-PF309047",
+   "source": "KOPIS",
+   "title": "팥죽할머니와 호랑이 [서울 노원]",
+   "category": "공연",
+   "start": "2027-01-09",
+   "end": "2027-01-09",
+   "place": "노원구민의전당(구. 노원구민회관)",
+   "address": "서울특별시 노원구 동일로 1229 (중계동)",
+   "region": "서울특별시",
+   "lat": 37.638955,
+   "lng": 127.066333,
+   "is_free": false,
+   "price": "전석 30,000원",
+   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF309047_261216_113625.gif",
+   "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017726",
+   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
+   "time": "토요일(11:00,14:00,16:00)",
+   "description": null,
+   "genre": "뮤지컬",
+   "age": "전체 관람가",
+   "host": "아리커뮤니케이션즈",
+   "booking": [
+    {
+     "name": "놀유니버스",
+     "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017726"
+    }
+   ],
+   "tel": "02-2289-6841"
   },
   {
    "id": "kopis-PF308276",
@@ -70955,10 +70921,10 @@
    "start": "2027-01-09",
    "end": "2027-01-17",
    "place": "소극장 공유",
-   "address": null,
+   "address": "서울특별시 종로구 창경궁로 303 (혜화동)",
    "region": "서울특별시",
-   "lat": null,
-   "lng": null,
+   "lat": 37.587572,
+   "lng": 127.003201,
    "is_free": false,
    "price": "전석 33,000원",
    "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF308079_261203_104700.gif",
@@ -70974,7 +70940,8 @@
      "name": "놀유니버스",
      "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017275"
     }
-   ]
+   ],
+   "tel": "010-4879-0255"
   },
   {
    "id": "kopis-PF307083",
@@ -71785,6 +71752,26 @@
    "description": null
   },
   {
+   "id": "seoul-근화원겨울방학특별기획마음성장캠프20270111",
+   "source": "서울시",
+   "title": "근화원 겨울방학 특별기획 [마음 성장 캠프]",
+   "category": "체험",
+   "start": "2027-01-11",
+   "end": "2027-01-14",
+   "place": "육영재단 어린이회관 근화원",
+   "address": null,
+   "region": "서울 광진구",
+   "lat": 37.547246,
+   "lng": 127.078304,
+   "is_free": false,
+   "price": "4일 과정 80,000원 / 1일 과정 30,000원 (점심 포함)",
+   "image": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=5f52c5a9c2ed48f498d521e6ecb4901c&thumb=Y",
+   "url": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160540&menuNo=200011",
+   "attribution": "출처: 서울특별시 서울문화포털 (서울 열린데이터광장)",
+   "time": null,
+   "description": null
+  },
+  {
    "id": "kopis-PF308814",
    "source": "KOPIS",
    "title": "제1208회 하우스콘서트, 신년음악회: 유홍 (대금) , 이원석 (Percussion) , 박창수 (Piano)",
@@ -71999,6 +71986,26 @@
    "tel": null
   },
   {
+   "id": "seoul-돌곶이생활예술문화센터2027년13월프로그램모집20270112",
+   "source": "서울시",
+   "title": "[돌곶이생활예술문화센터] 2027년 1~3월 프로그램 모집",
+   "category": "체험",
+   "start": "2027-01-12",
+   "end": "2027-03-27",
+   "place": "돌곶이생활예술문화센터",
+   "address": null,
+   "region": "서울 성북구",
+   "lat": 37.606269,
+   "lng": 127.058753,
+   "is_free": false,
+   "price": "상세정보 참조",
+   "image": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=abf8e10622e94aa8819b08940651c8f2&thumb=Y",
+   "url": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160570&menuNo=200011",
+   "attribution": "출처: 서울특별시 서울문화포털 (서울 열린데이터광장)",
+   "time": null,
+   "description": null
+  },
+  {
    "id": "seoul-서울시립과학관2027겨울방학교육프로그램겨울방학특강20270112",
    "source": "서울시",
    "title": "[서울시립과학관] 2027 겨울방학 교육 프로그램 [겨울방학] 특강",
@@ -72059,6 +72066,36 @@
     }
    ],
    "tel": "02-580-1300"
+  },
+  {
+   "id": "kopis-PF309004",
+   "source": "KOPIS",
+   "title": "MiX: ON VOL.4",
+   "category": "공연",
+   "start": "2027-01-13",
+   "end": "2027-01-13",
+   "place": "세토리 라이브홀",
+   "address": "서울특별시 마포구 신촌로2안길 30 (동교동)",
+   "region": "서울특별시",
+   "lat": 37.557031,
+   "lng": 126.928562,
+   "is_free": false,
+   "price": "사전예약 18,000원, 현장판매 22,000원",
+   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF309004_261215_142156.jpg",
+   "url": "https://azito.kr/genba/4705",
+   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
+   "time": "수요일(18:50)",
+   "description": null,
+   "genre": "대중음악",
+   "age": "전체 관람가",
+   "host": "META WAVE",
+   "booking": [
+    {
+     "name": "아지토",
+     "url": "https://azito.kr/genba/4705"
+    }
+   ],
+   "tel": null
   },
   {
    "id": "kopis-PF307504",
@@ -72593,6 +72630,36 @@
    "tel": "02-6303-1977"
   },
   {
+   "id": "kopis-PF309066",
+   "source": "KOPIS",
+   "title": "양진산 피아노 독주회 [안산]",
+   "category": "공연",
+   "start": "2027-01-14",
+   "end": "2027-01-14",
+   "place": "안산문화예술의전당",
+   "address": "경기도 안산시 단원구 화랑로 312 (고잔동)",
+   "region": "경기도",
+   "lat": 37.319672,
+   "lng": 126.822556,
+   "is_free": false,
+   "price": "전석 20,000원",
+   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF309066_261216_133452.gif",
+   "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017630",
+   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
+   "time": "목요일(19:00)",
+   "description": null,
+   "genre": "서양음악(클래식)",
+   "age": "만 5세 이상",
+   "host": "고유스튜디오",
+   "booking": [
+    {
+     "name": "놀유니버스",
+     "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017630"
+    }
+   ],
+   "tel": "031-481-4000"
+  },
+  {
    "id": "kopis-PF304185",
    "source": "KOPIS",
    "title": "요네즈 켄시 내한공연",
@@ -72827,6 +72894,26 @@
    "description": null
   },
   {
+   "id": "seoul-재즈클럽그루브내한공연LeeJones영국재즈기타리스트그루브콘서트20270115",
+   "source": "서울시",
+   "title": "[재즈클럽 그루브] 내한공연 [Lee Jones 영국 재즈기타리스트 그루브 콘서트]",
+   "category": "파티",
+   "start": "2027-01-15",
+   "end": "2027-01-15",
+   "place": "재즈클럽 그루브",
+   "address": null,
+   "region": "서울 서초구",
+   "lat": 37.512673,
+   "lng": 127.018453,
+   "is_free": false,
+   "price": "20,000원",
+   "image": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=0a9a1626e4134656b6c90ebfa4fa33b0&thumb=Y",
+   "url": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160539&menuNo=200008",
+   "attribution": "출처: 서울특별시 서울문화포털 (서울 열린데이터광장)",
+   "time": null,
+   "description": null
+  },
+  {
    "id": "kopis-PF308347",
    "source": "KOPIS",
    "title": "강북문화재단 신년음악회: 한빛예술단 x 김덕수패 사물놀이",
@@ -72953,6 +73040,36 @@
     }
    ],
    "tel": "00-1644-4356"
+  },
+  {
+   "id": "kopis-PF309033",
+   "source": "KOPIS",
+   "title": "롤링 32주년 기념공연, Whiteusedsocks 단독 콘서트: as we are",
+   "category": "공연",
+   "start": "2027-01-15",
+   "end": "2027-01-15",
+   "place": "롤링홀",
+   "address": "서울특별시 마포구 어울마당로 35 (서교동) 지하 1층",
+   "region": "서울특별시",
+   "lat": 37.548442,
+   "lng": 126.920106,
+   "is_free": false,
+   "price": "스탠딩 50,000원",
+   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF309033_261216_105537.jpg",
+   "url": "https://ticket.melon.com/performance/index.htm?prodId=214489",
+   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
+   "time": "금요일(20:00)",
+   "description": null,
+   "genre": "대중음악",
+   "age": "전체 관람가",
+   "host": "(주)롤링컬쳐원, 롤링홀",
+   "booking": [
+    {
+     "name": "멜론티켓",
+     "url": "https://ticket.melon.com/performance/index.htm?prodId=214489"
+    }
+   ],
+   "tel": "02-325-6071"
   },
   {
    "id": "kopis-PF304529",
@@ -73321,6 +73438,86 @@
    "tel": "031-250-5300"
   },
   {
+   "id": "kopis-PF309088",
+   "source": "KOPIS",
+   "title": "창작산실 올해의신작 음악: 아트워크 (Art work) , 혀의 메아리",
+   "category": "공연",
+   "start": "2027-01-15",
+   "end": "2027-01-16",
+   "place": "대학로예술극장",
+   "address": "서울특별시 종로구 대학로10길 17 (동숭동)",
+   "region": "서울특별시",
+   "lat": 37.582096,
+   "lng": 127.003179,
+   "is_free": false,
+   "price": "전석 30,000원",
+   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF309088_261216_144957.jpg",
+   "url": "https://theater.arko.or.kr/product/performance/259600",
+   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
+   "time": "금요일(15:00,19:00), 토요일(11:00,16:00)",
+   "description": null,
+   "genre": "서양음악(클래식)",
+   "age": "8세 이상",
+   "host": "한국문화예술위원회",
+   "booking": [
+    {
+     "name": "아르코대학로예술극장(한국문화예술위원회)",
+     "url": "https://theater.arko.or.kr/product/performance/259600"
+    }
+   ],
+   "tel": "02-3668-0007"
+  },
+  {
+   "id": "kopis-PF309075",
+   "source": "KOPIS",
+   "title": "캣츠 내한공연 (Musical CATS) [경주]",
+   "category": "공연",
+   "start": "2027-01-15",
+   "end": "2027-01-17",
+   "place": "경주예술의전당",
+   "address": "경상북도 경주시 알천북로 1 (황성동)",
+   "region": "경상북도",
+   "lat": 35.862587,
+   "lng": 129.205865,
+   "is_free": false,
+   "price": "젤리클석 180,000원, VIP석 180,000원, R석 150,000원, S석 120,000원, A석 90,000원",
+   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF309075_261216_135747.png",
+   "url": "https://booking.naver.com/booking/12/bizes/1800127",
+   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
+   "time": "금요일(19:00), 토요일 ~ 일요일(14:00,19:00)",
+   "description": null,
+   "genre": "뮤지컬",
+   "age": "8세 이상",
+   "host": "(유)캣츠문화산업전문회사, 경주시청, 한국수력원자력(주)",
+   "booking": [
+    {
+     "name": "네이버N예약",
+     "url": "https://booking.naver.com/booking/12/bizes/1800127"
+    }
+   ],
+   "tel": "054-777-2949"
+  },
+  {
+   "id": "seoul-AnEveningofACappellawiththePrincetonKatzenjammers20270116",
+   "source": "서울시",
+   "title": "An Evening of A Cappella with the Princeton Katzenjammers",
+   "category": "공연",
+   "start": "2027-01-16",
+   "end": "2027-01-16",
+   "place": "아트센터 림 아트홀 (지하2층)",
+   "address": null,
+   "region": "서울 종로구",
+   "lat": 37.579092,
+   "lng": 126.982041,
+   "is_free": false,
+   "price": "전석 25,000원 / 학생 18,000원",
+   "image": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=01aa41c4e5f64d119a1df1cdc2a29b8a&thumb=Y",
+   "url": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160519&menuNo=200008",
+   "attribution": "출처: 서울특별시 서울문화포털 (서울 열린데이터광장)",
+   "time": null,
+   "description": null
+  },
+  {
    "id": "kopis-PF308358",
    "source": "KOPIS",
    "title": "CMS ROUND-TABLE의 친절한 클래식: String Variations",
@@ -73673,6 +73870,36 @@
     }
    ],
    "tel": "062-613-8333"
+  },
+  {
+   "id": "kopis-PF308700",
+   "source": "KOPIS",
+   "title": "김혜지 바이올린 독주회",
+   "category": "공연",
+   "start": "2027-01-16",
+   "end": "2027-01-16",
+   "place": "예술의전당 [서울]",
+   "address": "서울특별시 서초구 남부순환로 2406 (서초동)",
+   "region": "서울특별시",
+   "lat": 37.47869,
+   "lng": 127.011824,
+   "is_free": false,
+   "price": "전석 30,000원",
+   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF308700_261216_162023.gif",
+   "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017521",
+   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
+   "time": "토요일(20:00)",
+   "description": null,
+   "genre": "서양음악(클래식)",
+   "age": "8세 이상",
+   "host": "(주) 프로아트매니지먼트(프로아트엔터테인먼트)",
+   "booking": [
+    {
+     "name": "놀유니버스",
+     "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017521"
+    }
+   ],
+   "tel": "02-580-1300"
   },
   {
    "id": "kopis-PF307159",
@@ -74229,7 +74456,7 @@
    "category": "공연",
    "start": "2027-01-16",
    "end": "2027-01-16",
-   "place": "안동시청 대동관(구. 안동시민회관)",
+   "place": "안동시민회관",
    "address": "경상북도 안동시 퇴계로 115 (명륜동)",
    "region": "경상북도",
    "lat": 36.568295,
@@ -74918,10 +75145,10 @@
    "start": "2027-01-16",
    "end": "2027-01-17",
    "place": "대전평송청소년문화센터",
-   "address": "대전광역시 서구 둔산대로 201 (만년동)",
+   "address": null,
    "region": "대전광역시",
-   "lat": 36.365688,
-   "lng": 127.391574,
+   "lat": null,
+   "lng": null,
    "is_free": false,
    "price": "사전예약 10,000원",
    "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF306843_261118_145311.jpg",
@@ -74941,8 +75168,7 @@
      "name": "네이버N예약",
      "url": "https://booking.naver.com/booking/12/bizes/1781157"
     }
-   ],
-   "tel": "042-480-1622"
+   ]
   },
   {
    "id": "kopis-PF304035",
@@ -75364,10 +75590,10 @@
    "start": "2027-01-16",
    "end": "2027-01-16",
    "place": "무신사 개러지 (구. 왓챠홀)",
-   "address": "서울특별시 마포구 잔다리로 32(서교동)",
+   "address": null,
    "region": "서울특별시",
-   "lat": 37.551579,
-   "lng": 126.919828,
+   "lat": null,
+   "lng": null,
    "is_free": false,
    "price": "스탠딩 99,000원",
    "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF307639_261127_110329.jpg",
@@ -75387,8 +75613,7 @@
      "name": "멜론티켓",
      "url": "https://ticket.melon.com/performance/index.htm?prodId=214510"
     }
-   ],
-   "tel": "02-3144-0409"
+   ]
   },
   {
    "id": "kopis-PF306539",
@@ -75994,10 +76219,10 @@
    "start": "2027-01-17",
    "end": "2027-01-17",
    "place": "부산콘서트홀",
-   "address": null,
+   "address": "부산광역시 부산진구 동평로 250 (연지동)",
    "region": "부산광역시",
-   "lat": null,
-   "lng": null,
+   "lat": 35.169373,
+   "lng": 129.054253,
    "is_free": false,
    "price": "VIP석 120,000원, R석 90,000원, S석 70,000원, A석 50,000원",
    "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF307743_261130_123727.gif",
@@ -76017,7 +76242,8 @@
      "name": "부산콘서트홀",
      "url": "https://classicbusan.busan.go.kr/product/performance/253362"
     }
-   ]
+   ],
+   "tel": "051-640-8888"
   },
   {
    "id": "kopis-PF308733",
@@ -76047,16 +76273,16 @@
      "url": "http://www.ticketlink.co.kr/product/67171"
     },
     {
+     "name": "네이버N예약",
+     "url": "https://booking.naver.com/booking/12/bizes/1804763"
+    },
+    {
      "name": "놀유니버스",
      "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017428"
     },
     {
      "name": "예스24",
      "url": "https://ticket.yes24.com/Perf/61526"
-    },
-    {
-     "name": "클립서비스주식회사",
-     "url": "https://ticket.clipservice.co.kr/Clipservice/Ticket/ShowDetail?playNum=79613"
     }
    ],
    "tel": "02-2204-6028"
@@ -76241,6 +76467,10 @@
     {
      "name": "롯데콘서트홀",
      "url": "https://www.lotteconcerthall.com/product/performance/261320"
+    },
+    {
+     "name": "예스24",
+     "url": "https://ticket.yes24.com/Perf/61495"
     }
    ],
    "tel": "00-1544-7744"
@@ -76570,6 +76800,26 @@
    "tel": "02-399-1000"
   },
   {
+   "id": "seoul-강남문화재단강남심포니오케스트라제121회정기연주회2027신년음악회20270120",
+   "source": "서울시",
+   "title": "[강남문화재단] 강남심포니오케스트라 제121회 정기연주회 [2027 신년음악회]",
+   "category": "공연",
+   "start": "2027-01-20",
+   "end": "2027-01-20",
+   "place": "롯데콘서트홀",
+   "address": null,
+   "region": "서울 송파구",
+   "lat": 37.513752,
+   "lng": 127.104447,
+   "is_free": false,
+   "price": "R석 50,000원, S석 30,000원, A석 20,000원",
+   "image": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=74cbb2476e474f3590f2613820e23d8d&thumb=Y",
+   "url": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160555&menuNo=200008",
+   "attribution": "출처: 서울특별시 서울문화포털 (서울 열린데이터광장)",
+   "time": null,
+   "description": null
+  },
+  {
    "id": "tour-2531702",
    "source": "한국관광공사",
    "title": "겨울공주 군밤축제",
@@ -76883,6 +77133,10 @@
     {
      "name": "NHN티켓링크",
      "url": "http://www.ticketlink.co.kr/product/67660"
+    },
+    {
+     "name": "네이버N예약",
+     "url": "https://booking.naver.com/booking/12/bizes/1803022"
     }
    ],
    "tel": "02-2204-6400"
@@ -77069,7 +77323,7 @@
    "time": "화요일 ~ 목요일(19:30), 금요일(14:30,19:30), 토요일 ~ 일요일(14:00,19:00), HOL(14:00,15:00,19:00)",
    "description": null,
    "genre": "뮤지컬",
-   "age": "만 13세 이상",
+   "age": "14세 이상",
    "host": "클립서비스, 해밀턴문화산업전문회사",
    "booking": [
     {
@@ -77090,6 +77344,44 @@
     }
    ],
    "tel": "02-399-1000"
+  },
+  {
+   "id": "kopis-PF309028",
+   "source": "KOPIS",
+   "title": "황홀한 그림자 [대학로]",
+   "category": "공연",
+   "start": "2027-01-21",
+   "end": "2027-04-04",
+   "place": "SH아트홀",
+   "address": "서울특별시 종로구 동숭길 25 (동숭동)",
+   "region": "서울특별시",
+   "lat": 37.579854,
+   "lng": 127.003575,
+   "is_free": false,
+   "price": "R석 66,000원, S석 50,000원",
+   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF309028_261216_104139.gif",
+   "url": "http://www.ticketlink.co.kr/product/67669",
+   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
+   "time": "화요일(20:00), 수요일(16:00,20:00), 목요일 ~ 금요일(20:00), 토요일 ~ 일요일(14:00,18:00), HOL(14:00,18:00)",
+   "description": null,
+   "genre": "뮤지컬",
+   "age": "만 13세 이상",
+   "host": "한국문화예술위원회",
+   "booking": [
+    {
+     "name": "NHN티켓링크",
+     "url": "http://www.ticketlink.co.kr/product/67669"
+    },
+    {
+     "name": "네이버N예약",
+     "url": "https://booking.naver.com/booking/12/bizes/1804846"
+    },
+    {
+     "name": "놀유니버스",
+     "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017658"
+    }
+   ],
+   "tel": "02-747-2265"
   },
   {
    "id": "kopis-PF308031",
@@ -77210,6 +77502,36 @@
     }
    ],
    "tel": "00-1544-6711"
+  },
+  {
+   "id": "kopis-PF309073",
+   "source": "KOPIS",
+   "title": "김대연 첼로 리사이틀",
+   "category": "공연",
+   "start": "2027-01-22",
+   "end": "2027-01-22",
+   "place": "예술의전당 [서울]",
+   "address": "서울특별시 서초구 남부순환로 2406 (서초동)",
+   "region": "서울특별시",
+   "lat": 37.47869,
+   "lng": 127.011824,
+   "is_free": false,
+   "price": "전석 30,000원",
+   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF309073_261216_135036.gif",
+   "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017768",
+   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
+   "time": "금요일(19:30)",
+   "description": null,
+   "genre": "서양음악(클래식)",
+   "age": "8세 이상",
+   "host": "주식회사 원아트",
+   "booking": [
+    {
+     "name": "놀유니버스",
+     "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017768"
+    }
+   ],
+   "tel": "02-580-1300"
   },
   {
    "id": "kopis-PF306675",
@@ -77424,6 +77746,66 @@
    "host": "영동군",
    "tel": "043-745-8922",
    "age": null
+  },
+  {
+   "id": "kopis-PF309040",
+   "source": "KOPIS",
+   "title": "캣츠 내한공연 (Musical CATS) [평택]",
+   "category": "공연",
+   "start": "2027-01-22",
+   "end": "2027-01-24",
+   "place": "평택아트센터",
+   "address": "경기도 평택시 고덕로 310 (고덕동)",
+   "region": "경기도",
+   "lat": 37.039462,
+   "lng": 127.033968,
+   "is_free": false,
+   "price": "젤리클석  180,000원, VIP석 180,000원, R석 150,000원, S석 120,000원, A석 80,000원",
+   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF309040_261216_111439.jpg",
+   "url": "https://ticket.yes24.com/Perf/61502",
+   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
+   "time": "금요일(19:30), 토요일 ~ 일요일(14:00,19:00)",
+   "description": null,
+   "genre": "뮤지컬",
+   "age": "8세 이상",
+   "host": "(유)캣츠문화산업전문회사, (재)평택시문화재단",
+   "booking": [
+    {
+     "name": "예스24",
+     "url": "https://ticket.yes24.com/Perf/61502"
+    }
+   ],
+   "tel": null
+  },
+  {
+   "id": "kopis-PF309050",
+   "source": "KOPIS",
+   "title": "행위가 이루어 진 후, after, 한숨 [대학로]",
+   "category": "공연",
+   "start": "2027-01-22",
+   "end": "2027-01-24",
+   "place": "단막극장(구.대학로단막극장)",
+   "address": "서울특별시 종로구 동숭4길 16-3 (동숭동)",
+   "region": "서울특별시",
+   "lat": 37.583279,
+   "lng": 127.004563,
+   "is_free": false,
+   "price": "전석 30,000원",
+   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF309050_261216_115530.gif",
+   "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017485",
+   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
+   "time": "금요일(20:00), 토요일(16:00,19:00), 일요일(16:00)",
+   "description": null,
+   "genre": "연극",
+   "age": "전체 관람가",
+   "host": "프로젝트 유후",
+   "booking": [
+    {
+     "name": "놀유니버스",
+     "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017485"
+    }
+   ],
+   "tel": "02-765-1544"
   },
   {
    "id": "kopis-PF299233",
@@ -77646,6 +78028,36 @@
     }
    ],
    "tel": "051-620-7181"
+  },
+  {
+   "id": "kopis-PF309085",
+   "source": "KOPIS",
+   "title": "can't be blue concert: BLUE REEL",
+   "category": "공연",
+   "start": "2027-01-23",
+   "end": "2027-01-24",
+   "place": "NOL 씨어터 합정(구, 신한카드 SOL페이 스퀘어)",
+   "address": "서울특별시 마포구 양화로 45 (서교동, 메세나폴리스)",
+   "region": "서울특별시",
+   "lat": 37.551501,
+   "lng": 126.91395,
+   "is_free": false,
+   "price": "스탠딩 99,000원, 지정석 99,000원",
+   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF309085_261216_143225.gif",
+   "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017348",
+   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
+   "time": "토요일 ~ 일요일(18:00)",
+   "description": null,
+   "genre": "대중음악",
+   "age": "만 12세 이상",
+   "host": "(주)라이브네이션코리아, 고양이수염",
+   "booking": [
+    {
+     "name": "놀유니버스",
+     "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017348"
+    }
+   ],
+   "tel": "00-1544-1555"
   },
   {
    "id": "kopis-PF307870",
@@ -78535,10 +78947,10 @@
    "start": "2027-01-23",
    "end": "2027-01-24",
    "place": "대전평송청소년문화센터",
-   "address": "대전광역시 서구 둔산대로 201 (만년동)",
+   "address": null,
    "region": "대전광역시",
-   "lat": 36.365688,
-   "lng": 127.391574,
+   "lat": null,
+   "lng": null,
    "is_free": false,
    "price": "전석 40,000원",
    "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF307479_261126_095744.jpg",
@@ -78554,8 +78966,7 @@
      "name": "네이버N예약",
      "url": "https://booking.naver.com/booking/12/bizes/1786012"
     }
-   ],
-   "tel": "042-480-1622"
+   ]
   },
   {
    "id": "kopis-PF307342",
@@ -78648,7 +79059,7 @@
    "is_free": false,
    "price": "R석 110,000원, S석 80,000원, A석 50,000원",
    "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF309019_261215_153856.gif",
-   "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017564",
+   "url": "https://www.ntok.go.kr/ntok/pm/prfmng/performanceDetail.do?mi=21008&perfId=267255",
    "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
    "time": "화요일(19:30), 수요일(14:30,19:30), 목요일 ~ 금요일(19:30), 토요일(14:00,19:00), 일요일(14:00)",
    "description": null,
@@ -78656,6 +79067,10 @@
    "age": "8세 이상",
    "host": "(재)서울예술단",
    "booking": [
+    {
+     "name": "국립극장",
+     "url": "https://www.ntok.go.kr/ntok/pm/prfmng/performanceDetail.do?mi=21008&perfId=267255"
+    },
     {
      "name": "놀유니버스",
      "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017564"
@@ -78872,6 +79287,36 @@
    "tel": "062-613-8333"
   },
   {
+   "id": "kopis-PF309025",
+   "source": "KOPIS",
+   "title": "어린이과학쇼: 발명왕 세르지오 [인천]",
+   "category": "공연",
+   "start": "2027-01-23",
+   "end": "2027-01-31",
+   "place": "송도 건원테크노큐브",
+   "address": "인천광역시 연수구 송도과학로16번길 13-18 (송도동)",
+   "region": "인천광역시",
+   "lat": 37.381021,
+   "lng": 126.660813,
+   "is_free": false,
+   "price": "전석 40,000원",
+   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF309025_261216_103106.png",
+   "url": "https://booking.naver.com/booking/12/bizes/958547",
+   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
+   "time": "토요일 ~ 일요일(16:00)",
+   "description": null,
+   "genre": "서커스/마술",
+   "age": "만 2세 이상",
+   "host": "메이드인동감",
+   "booking": [
+    {
+     "name": "네이버N예약",
+     "url": "https://booking.naver.com/booking/12/bizes/958547"
+    }
+   ],
+   "tel": null
+  },
+  {
    "id": "kopis-PF306861",
    "source": "KOPIS",
    "title": "엄마까투리: 유치원도, 도시도 처음이야 [울산]",
@@ -78984,7 +79429,7 @@
    "is_free": false,
    "price": "R석 40,000원, S석 30,000원",
    "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF308838_261214_111353.gif",
-   "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017634",
+   "url": "https://booking.naver.com/booking/12/bizes/1799781",
    "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
    "time": "토요일 ~ 일요일(11:00,14:00,16:00)",
    "description": null,
@@ -78992,6 +79437,10 @@
    "age": "전체 관람가",
    "host": "라온, 안녕컴퍼니",
    "booking": [
+    {
+     "name": "네이버N예약",
+     "url": "https://booking.naver.com/booking/12/bizes/1799781"
+    },
     {
      "name": "놀유니버스",
      "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017634"
@@ -79188,6 +79637,40 @@
    "tel": "031-644-2100"
   },
   {
+   "id": "kopis-PF309081",
+   "source": "KOPIS",
+   "title": "장수탕 선녀님 [서울 강동]",
+   "category": "공연",
+   "start": "2027-01-23",
+   "end": "2027-01-24",
+   "place": "강동아트센터",
+   "address": "서울특별시 강동구 동남로 870 (상일동)",
+   "region": "서울특별시",
+   "lat": 37.551262,
+   "lng": 127.157619,
+   "is_free": false,
+   "price": "R석 66,000원, S석 44,000원",
+   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF309081_261216_142238.gif",
+   "url": "https://www.gdfac.or.kr/product/performance/258558",
+   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
+   "time": "토요일 ~ 일요일(11:00,14:00,16:00)",
+   "description": null,
+   "genre": "뮤지컬",
+   "age": "24개월 이상",
+   "host": "강동문화재단(강동아트센터), 할리퀸크리에이션즈(주)",
+   "booking": [
+    {
+     "name": "강동아트센터(강동문화재단)",
+     "url": "https://www.gdfac.or.kr/product/performance/258558"
+    },
+    {
+     "name": "놀유니버스",
+     "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017434"
+    }
+   ],
+   "tel": "02-440-0500"
+  },
+  {
    "id": "kopis-PF300106",
    "source": "KOPIS",
    "title": "재패니메이션 영화음악 콘서트: UNSTOPPABLE [청주]",
@@ -79246,6 +79729,36 @@
     }
    ],
    "tel": "031-783-8000"
+  },
+  {
+   "id": "kopis-PF308607",
+   "source": "KOPIS",
+   "title": "조민솔 귀국 피아노 독주회",
+   "category": "공연",
+   "start": "2027-01-23",
+   "end": "2027-01-23",
+   "place": "세종문화회관",
+   "address": "서울특별시 종로구 세종대로 175 (세종로)",
+   "region": "서울특별시",
+   "lat": 37.572525,
+   "lng": 126.975643,
+   "is_free": false,
+   "price": "전석 20,000원",
+   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF308607_261216_164251.gif",
+   "url": "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?performIdx=37947&menuNo=200320",
+   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
+   "time": "토요일(15:00)",
+   "description": null,
+   "genre": "서양음악(클래식)",
+   "age": "7세 이상",
+   "host": "예인예술기획",
+   "booking": [
+    {
+     "name": "세종문화회관",
+     "url": "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?performIdx=37947&menuNo=200320"
+    }
+   ],
+   "tel": "02-399-1000"
   },
   {
    "id": "kopis-PF308248",
@@ -79322,6 +79835,36 @@
     }
    ],
    "tel": "02-2621-8800"
+  },
+  {
+   "id": "kopis-PF309082",
+   "source": "KOPIS",
+   "title": "치에 아야도 내한공연: Just DO JAZZ",
+   "category": "공연",
+   "start": "2027-01-23",
+   "end": "2027-01-23",
+   "place": "XSCALA(엑스칼라)",
+   "address": "서울특별시 중구 남대문시장10길 2 (회현동1가)",
+   "region": "서울특별시",
+   "lat": 37.560373,
+   "lng": 126.979601,
+   "is_free": false,
+   "price": "R석 99,000원, S석 77,000원",
+   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF309082_261216_142537.gif",
+   "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017673",
+   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
+   "time": "토요일(17:00)",
+   "description": "[공연소개]\n40세의 데뷔, 100만 장의 음반 판매!\n삶을 노래하는 일본의 재즈 디바, 치에 아야도\n허스키한 목소리와 폭발적인 에너지, 유쾌한 입담으로\n재즈의 경계를 넘어 수많은 음악 팬을 사로잡은 치에 아야도.\n재즈와 가스펠, 소울을 넘나드는 그녀만의 음악 세계가 펼쳐진다!\n삶의 희로애락을 담은 깊은 목소리와 자유로운 음악적 표현,\n관객과 소통하는 특유의 무대 매력까지.\n새해의 시작, 오랜만의 내한무대로 재즈의 진정한 즐거움을 만나는 시간!",
+   "genre": "대중음악",
+   "age": "8세 이상",
+   "host": "(주)스톰프뮤직",
+   "booking": [
+    {
+     "name": "놀유니버스",
+     "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017673"
+    }
+   ],
+   "tel": null
   },
   {
    "id": "kopis-PF308226",
@@ -79720,6 +80263,48 @@
    "tel": null
   },
   {
+   "id": "kopis-PF308920",
+   "source": "KOPIS",
+   "title": "김장훈 전국투어 콘서트, 원맨쇼: 김장훈, 다시 날다 [안산]",
+   "category": "공연",
+   "start": "2027-01-24",
+   "end": "2027-01-24",
+   "place": "안산문화예술의전당",
+   "address": "경기도 안산시 단원구 화랑로 312 (고잔동)",
+   "region": "경기도",
+   "lat": 37.319672,
+   "lng": 126.822556,
+   "is_free": false,
+   "price": "R석 77,000원, S석 66,000원",
+   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF308920_261214_153712.jpg",
+   "url": "http://www.ticketlink.co.kr/product/67628",
+   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
+   "time": "일요일(17:00)",
+   "description": null,
+   "genre": "대중음악",
+   "age": "8세 이상",
+   "host": "굿초이스",
+   "booking": [
+    {
+     "name": "NHN티켓링크",
+     "url": "http://www.ticketlink.co.kr/product/67628"
+    },
+    {
+     "name": "네이버N예약",
+     "url": "https://booking.naver.com/booking/12/bizes/1801288"
+    },
+    {
+     "name": "놀유니버스",
+     "url": "https://nol.yanolja.com/ticket/products/26017677"
+    },
+    {
+     "name": "예스24",
+     "url": "https://ticket.yes24.com/Perf/61561"
+    }
+   ],
+   "tel": "031-481-4000"
+  },
+  {
    "id": "kopis-PF308354",
    "source": "KOPIS",
    "title": "라푼젤 [전주]",
@@ -79812,6 +80397,36 @@
     }
    ],
    "tel": "031-687-0500"
+  },
+  {
+   "id": "kopis-PF309057",
+   "source": "KOPIS",
+   "title": "박지현 귀국 바이올린 독주회",
+   "category": "공연",
+   "start": "2027-01-24",
+   "end": "2027-01-24",
+   "place": "예술의전당 [서울]",
+   "address": "서울특별시 서초구 남부순환로 2406 (서초동)",
+   "region": "서울특별시",
+   "lat": 37.47869,
+   "lng": 127.011824,
+   "is_free": false,
+   "price": "전석 20,000원",
+   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF309057_261216_131625.gif",
+   "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017623",
+   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
+   "time": "일요일(14:00)",
+   "description": null,
+   "genre": "서양음악(클래식)",
+   "age": "8세 이상",
+   "host": "지클레프",
+   "booking": [
+    {
+     "name": "놀유니버스",
+     "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017623"
+    }
+   ],
+   "tel": "02-580-1300"
   },
   {
    "id": "kopis-PF305782",
@@ -80136,6 +80751,36 @@
     }
    ],
    "tel": "062-613-8333"
+  },
+  {
+   "id": "kopis-PF309061",
+   "source": "KOPIS",
+   "title": "제2회 앙상블 아리스 정기연주회",
+   "category": "공연",
+   "start": "2027-01-24",
+   "end": "2027-01-24",
+   "place": "예술의전당 [서울]",
+   "address": "서울특별시 서초구 남부순환로 2406 (서초동)",
+   "region": "서울특별시",
+   "lat": 37.47869,
+   "lng": 127.011824,
+   "is_free": false,
+   "price": "전석 20,000원",
+   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF309061_261216_132721.gif",
+   "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017711",
+   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
+   "time": "일요일(14:00)",
+   "description": null,
+   "genre": "서양음악(클래식)",
+   "age": "8세 이상",
+   "host": "앙상블 아리스",
+   "booking": [
+    {
+     "name": "놀유니버스",
+     "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017711"
+    }
+   ],
+   "tel": "02-580-1300"
   },
   {
    "id": "kopis-PF308053",
@@ -80658,6 +81303,36 @@
    "tel": "053-420-8088"
   },
   {
+   "id": "kopis-PF309074",
+   "source": "KOPIS",
+   "title": "부평아트센터 안부시리즈: 신년음악회 [인천]",
+   "category": "공연",
+   "start": "2027-01-29",
+   "end": "2027-01-29",
+   "place": "부평아트센터",
+   "address": "인천광역시 부평구 아트센터로 166 (십정동)",
+   "region": "인천광역시",
+   "lat": 37.481923,
+   "lng": 126.704915,
+   "is_free": false,
+   "price": "R석 30,000원, S석 20,000원, A석 10,000원",
+   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF309074_261216_135632.gif",
+   "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017746",
+   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
+   "time": "금요일(19:30)",
+   "description": null,
+   "genre": "서양음악(클래식)",
+   "age": "만 7세 이상",
+   "host": "(재)인천광역시 부평구문화재단(부평아트센터)",
+   "booking": [
+    {
+     "name": "놀유니버스",
+     "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017746"
+    }
+   ],
+   "tel": "032-500-2000"
+  },
+  {
    "id": "kopis-PF305852",
    "source": "KOPIS",
    "title": "서울 윈터 뮤직 페스티벌: Nova Lux, Masters of Wind Ⅱ. 거장들의 숨결을 만나는 밤 Ⅱ (01.29)",
@@ -80802,6 +81477,66 @@
    "tel": "031-230-3200"
   },
   {
+   "id": "kopis-PF309054",
+   "source": "KOPIS",
+   "title": "창작산실, 초련소신가",
+   "category": "공연",
+   "start": "2027-01-29",
+   "end": "2027-01-31",
+   "place": "아르코예술극장",
+   "address": "서울특별시 종로구 대학로8길 7 (동숭동)",
+   "region": "서울특별시",
+   "lat": 37.581185,
+   "lng": 127.003,
+   "is_free": false,
+   "price": "R석 80,000원, S석 60,000원, A석 40,000원",
+   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF309054_261216_130733.jpg",
+   "url": "https://theater.arko.or.kr/product/ko/performance/259601",
+   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
+   "time": "금요일(19:30), 토요일 ~ 일요일(16:00)",
+   "description": null,
+   "genre": "서양음악(클래식)",
+   "age": "8세 이상",
+   "host": "한국문화예술위원회",
+   "booking": [
+    {
+     "name": "아르코대학로예술극장(한국문화예술위원회)",
+     "url": "https://theater.arko.or.kr/product/ko/performance/259601"
+    }
+   ],
+   "tel": "02-3668-0007"
+  },
+  {
+   "id": "kopis-PF309080",
+   "source": "KOPIS",
+   "title": "최은아 플루트 독주회",
+   "category": "공연",
+   "start": "2027-01-29",
+   "end": "2027-01-29",
+   "place": "금호아트홀 연세",
+   "address": "서울특별시 서대문구 연세로 50 (신촌동) 연세대학교 백양누리 B1 금호아트홀 연세",
+   "region": "서울특별시",
+   "lat": 37.564089,
+   "lng": 126.938981,
+   "is_free": false,
+   "price": "전석 20,000원",
+   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF309080_261216_141950.gif",
+   "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016619",
+   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
+   "time": "금요일(19:30)",
+   "description": null,
+   "genre": "서양음악(클래식)",
+   "age": "8세 이상",
+   "host": "예인예술기획",
+   "booking": [
+    {
+     "name": "놀유니버스",
+     "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016619"
+    }
+   ],
+   "tel": "02-6303-1977"
+  },
+  {
    "id": "kopis-PF308269",
    "source": "KOPIS",
    "title": "캣츠 내한공연 (Musical CATS) [성남]",
@@ -80830,6 +81565,36 @@
     }
    ],
    "tel": "031-783-8000"
+  },
+  {
+   "id": "kopis-PF309087",
+   "source": "KOPIS",
+   "title": "EVAN FAN LIVE: EVERLASTING IN KOREA",
+   "category": "공연",
+   "start": "2027-01-30",
+   "end": "2027-01-31",
+   "place": "네이버 아레나 앳 인스파이어(구. 인스파이어 엔터테인먼트 리조트)",
+   "address": "인천광역시 중구 공항문화로 127 (운서동)",
+   "region": "인천광역시",
+   "lat": 37.46553,
+   "lng": 126.389118,
+   "is_free": false,
+   "price": "M&G석 242,000원, 사운드체크석 198,000원, 일반석  143,000원",
+   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF309087_261216_144316.gif",
+   "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016904",
+   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
+   "time": "토요일(18:00), 일요일(17:00)",
+   "description": null,
+   "genre": "대중음악",
+   "age": "만 9세 이상",
+   "host": "(주)하이브, 빌리프랩(BELIFT LAB)",
+   "booking": [
+    {
+     "name": "놀유니버스",
+     "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016904"
+    }
+   ],
+   "tel": null
   },
   {
    "id": "kopis-PF308413",
@@ -81094,6 +81859,36 @@
     }
    ],
    "tel": "042-821-8081"
+  },
+  {
+   "id": "kopis-PF309079",
+   "source": "KOPIS",
+   "title": "늘근도둑이야기 [이천]",
+   "category": "공연",
+   "start": "2027-01-30",
+   "end": "2027-01-30",
+   "place": "이천아트홀",
+   "address": "경기도 이천시 부악로 40 (중리동)",
+   "region": "경기도",
+   "lat": 37.271192,
+   "lng": 127.434349,
+   "is_free": false,
+   "price": "R석 30,000원, S석 20,000원",
+   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF309079_261216_140757.gif",
+   "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017431",
+   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
+   "time": "토요일(14:00,17:00)",
+   "description": null,
+   "genre": "연극",
+   "age": "12세 이상",
+   "host": "이천문화재단, 이천시",
+   "booking": [
+    {
+     "name": "놀유니버스",
+     "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017431"
+    }
+   ],
+   "tel": "031-644-2100"
   },
   {
    "id": "kopis-PF308886",
@@ -81390,6 +82185,36 @@
    "tel": "02-2621-8890"
   },
   {
+   "id": "kopis-PF309056",
+   "source": "KOPIS",
+   "title": "미녀와 야수 [인천]",
+   "category": "공연",
+   "start": "2027-01-30",
+   "end": "2027-01-30",
+   "place": "청라복합문화센터 블루노바홀",
+   "address": "인천광역시 서구 청라대로 20 (청라동)",
+   "region": "인천광역시",
+   "lat": 37.524013,
+   "lng": 126.634182,
+   "is_free": false,
+   "price": "현장판매 14,900원, 사전예약 9,900원",
+   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF309056_261216_131224.jpg",
+   "url": "https://booking.naver.com/booking/12/bizes/1800732",
+   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
+   "time": "토요일(11:00,14:00)",
+   "description": null,
+   "genre": "뮤지컬",
+   "age": "전체 관람가",
+   "host": null,
+   "booking": [
+    {
+     "name": "네이버N예약",
+     "url": "https://booking.naver.com/booking/12/bizes/1800732"
+    }
+   ],
+   "tel": "032-580-1196"
+  },
+  {
    "id": "kopis-PF307502",
    "source": "KOPIS",
    "title": "박남정 전국투어 콘서트: The Original SuperStar [충주]",
@@ -81636,6 +82461,36 @@
    "tel": "00-1544-1591"
   },
   {
+   "id": "kopis-PF309077",
+   "source": "KOPIS",
+   "title": "신데렐라 [시흥]",
+   "category": "공연",
+   "start": "2027-01-30",
+   "end": "2027-01-30",
+   "place": "시흥ABC행복학습센터",
+   "address": "경기도 시흥시 소래산길 11 (대야동)",
+   "region": "경기도",
+   "lat": 37.449058,
+   "lng": 126.784775,
+   "is_free": false,
+   "price": "전석 40,000원, 사전예약 10,000원",
+   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF309077_261216_140207.jpg",
+   "url": "https://booking.naver.com/booking/12/bizes/1804120",
+   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
+   "time": "토요일(11:00,13:00,15:00)",
+   "description": null,
+   "genre": "뮤지컬",
+   "age": "24개월 이상",
+   "host": null,
+   "booking": [
+    {
+     "name": "네이버N예약",
+     "url": "https://booking.naver.com/booking/12/bizes/1804120"
+    }
+   ],
+   "tel": "031-310-2063"
+  },
+  {
    "id": "kopis-PF307982",
    "source": "KOPIS",
    "title": "신카이 마코토 하이라이트 필름 콘서트 [거제]",
@@ -81796,6 +82651,36 @@
     }
    ],
    "tel": "033-250-7201"
+  },
+  {
+   "id": "kopis-PF309034",
+   "source": "KOPIS",
+   "title": "와라 바다 라이브2 [서울]",
+   "category": "공연",
+   "start": "2027-01-30",
+   "end": "2027-01-30",
+   "place": "연남스페이스",
+   "address": "서울특별시 마포구 성미산로22길 16(연남동)",
+   "region": "서울특별시",
+   "lat": 37.562158,
+   "lng": 126.920882,
+   "is_free": false,
+   "price": "현장판매 25,000원, 사전예약 20,000원",
+   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF309034_261216_105748.jpg",
+   "url": "https://live.linkook.it/live/285",
+   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
+   "time": "토요일(15:00)",
+   "description": null,
+   "genre": "대중음악",
+   "age": "전체 관람가",
+   "host": null,
+   "booking": [
+    {
+     "name": "링꾹",
+     "url": "https://live.linkook.it/live/285"
+    }
+   ],
+   "tel": null
   },
   {
    "id": "kopis-PF308889",
@@ -82128,6 +83013,70 @@
     }
    ],
    "tel": "02-790-3364"
+  },
+  {
+   "id": "kopis-PF309090",
+   "source": "KOPIS",
+   "title": "헬로카봇: 카봇크루가 되어줘! [의정부]",
+   "category": "공연",
+   "start": "2027-01-30",
+   "end": "2027-01-31",
+   "place": "의정부예술의전당",
+   "address": "경기도 의정부시 의정로 1 (의정부동)",
+   "region": "경기도",
+   "lat": 37.733413,
+   "lng": 127.034368,
+   "is_free": false,
+   "price": "전석 70,000원",
+   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF309090_261216_145918.gif",
+   "url": "https://booking.naver.com/booking/12/bizes/1802744",
+   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
+   "time": "토요일(11:00,14:00,16:00), 일요일(11:00,14:00)",
+   "description": null,
+   "genre": "뮤지컬",
+   "age": "24개월 이상",
+   "host": "극단 국민",
+   "booking": [
+    {
+     "name": "네이버N예약",
+     "url": "https://booking.naver.com/booking/12/bizes/1802744"
+    },
+    {
+     "name": "놀유니버스",
+     "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017728"
+    }
+   ],
+   "tel": "031-828-5841"
+  },
+  {
+   "id": "kopis-PF309045",
+   "source": "KOPIS",
+   "title": "호두까기인형 [충남]",
+   "category": "공연",
+   "start": "2027-01-30",
+   "end": "2027-01-30",
+   "place": "충남도청 문예회관",
+   "address": "충청남도 예산군 삽교읍 도청대로 600",
+   "region": "충청남도",
+   "lat": 36.681115,
+   "lng": 126.671012,
+   "is_free": false,
+   "price": "전석 50,000원",
+   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF309045_261216_113305.jpg",
+   "url": "https://booking.naver.com/booking/12/bizes/1802558",
+   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
+   "time": "토요일(11:00,14:00,16:00)",
+   "description": null,
+   "genre": "뮤지컬",
+   "age": "20개월 이상",
+   "host": "더봄엔터테인먼트 (더봄기획)",
+   "booking": [
+    {
+     "name": "네이버N예약",
+     "url": "https://booking.naver.com/booking/12/bizes/1802558"
+    }
+   ],
+   "tel": "041-635-3815"
   },
   {
    "id": "kopis-PF308492",
@@ -82473,10 +83422,10 @@
    "start": "2027-01-31",
    "end": "2027-01-31",
    "place": "대전평송청소년문화센터",
-   "address": "대전광역시 서구 둔산대로 201 (만년동)",
+   "address": null,
    "region": "대전광역시",
-   "lat": 36.365688,
-   "lng": 127.391574,
+   "lat": null,
+   "lng": null,
    "is_free": false,
    "price": "전석 40,000원",
    "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF308650_261210_110738.jpg",
@@ -82496,8 +83445,7 @@
      "name": "네이버N예약",
      "url": "https://booking.naver.com/booking/12/bizes/1798728"
     }
-   ],
-   "tel": "042-480-1622"
+   ]
   },
   {
    "id": "kopis-PF306193",
@@ -82507,10 +83455,10 @@
    "start": "2027-01-31",
    "end": "2027-01-31",
    "place": "부산콘서트홀",
-   "address": null,
+   "address": "부산광역시 부산진구 동평로 250 (연지동)",
    "region": "부산광역시",
-   "lat": null,
-   "lng": null,
+   "lat": 35.169373,
+   "lng": 129.054253,
    "is_free": false,
    "price": "VIP석 100,000원, 시야방해VIP석  80,000원, R석 80,000원, S석 60,000원, 시야방해S석  50,000원, A석 50,000원, 시야방해A석  40,000원",
    "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF306193_261112_105115.gif",
@@ -82530,7 +83478,8 @@
      "name": "부산콘서트홀",
      "url": "https://classicbusan.busan.go.kr/product/performance/253354?q=MDhiMTlhOWZhYzYxNGFiNjhmMjc1MTg2OTkzODFiMDk%3d"
     }
-   ]
+   ],
+   "tel": "051-640-8888"
   },
   {
    "id": "kopis-PF307387",
@@ -82590,10 +83539,10 @@
    "start": "2027-02-03",
    "end": "2027-02-03",
    "place": "무신사 개러지 (구. 왓챠홀)",
-   "address": "서울특별시 마포구 잔다리로 32(서교동)",
+   "address": null,
    "region": "서울특별시",
-   "lat": 37.551579,
-   "lng": 126.919828,
+   "lat": null,
+   "lng": null,
    "is_free": false,
    "price": "전석 99,000원",
    "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF306775_261118_105741.jpg",
@@ -82609,8 +83558,7 @@
      "name": "29CM",
      "url": "https://ticket.29cm.co.kr/catalog/4371847"
     }
-   ],
-   "tel": "02-3144-0409"
+   ]
   },
   {
    "id": "kopis-PF306479",
@@ -82654,10 +83602,10 @@
    "start": "2027-02-03",
    "end": "2027-02-03",
    "place": "무신사 개러지 (구. 왓챠홀)",
-   "address": "서울특별시 마포구 잔다리로 32(서교동)",
+   "address": null,
    "region": "서울특별시",
-   "lat": 37.551579,
-   "lng": 126.919828,
+   "lat": null,
+   "lng": null,
    "is_free": false,
    "price": "전석 99,000원",
    "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF306811_261118_133151.gif",
@@ -82673,8 +83621,7 @@
      "name": "놀유니버스",
      "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016602"
     }
-   ],
-   "tel": "02-3144-0409"
+   ]
   },
   {
    "id": "kopis-PF306606",
@@ -83067,6 +84014,36 @@
    "tel": "02-3290-4097"
   },
   {
+   "id": "kopis-PF309068",
+   "source": "KOPIS",
+   "title": "NABLA9 Live In Seoul with 사령제전2: Ghost Evil Fest 2",
+   "category": "공연",
+   "start": "2027-02-13",
+   "end": "2027-02-13",
+   "place": "JS 아트홀 (JS ART HALL) [서울 양천]",
+   "address": "서울특별시 양천구 등촌로 36 (목동)",
+   "region": "서울특별시",
+   "lat": 37.533199,
+   "lng": 126.863985,
+   "is_free": false,
+   "price": "VIP석 80,000원, 현장판매 70,000원, 사전예약 55,000원",
+   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF309068_261216_134030.gif",
+   "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017669",
+   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
+   "time": "토요일(18:30)",
+   "description": null,
+   "genre": "대중음악",
+   "age": "만 15세 이상",
+   "host": "호프 포 라이프(HOPE FOR LIFE)",
+   "booking": [
+    {
+     "name": "놀유니버스",
+     "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017669"
+    }
+   ],
+   "tel": "02-6734-4666"
+  },
+  {
    "id": "kopis-PF308868",
    "source": "KOPIS",
    "title": "R.CooL 졸업기념 단독콘서트: 졸업했는데 이제 뭐하지?",
@@ -83345,6 +84322,40 @@
     }
    ],
    "tel": "051-740-7300"
+  },
+  {
+   "id": "kopis-PF309070",
+   "source": "KOPIS",
+   "title": "김용빈 전국투어 콘서트: 동행 [전주]",
+   "category": "공연",
+   "start": "2027-02-13",
+   "end": "2027-02-14",
+   "place": "한국소리문화의전당",
+   "address": "전라북도 전주시 덕진구 소리로 31 (덕진동1가) 소리문화전당",
+   "region": "전북특별자치도",
+   "lat": 35.855245,
+   "lng": 127.137667,
+   "is_free": false,
+   "price": "SR석 165,000원, R석 143,000원",
+   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF309070_261216_134415.jpg",
+   "url": "https://booking.naver.com/booking/12/bizes/1801339",
+   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
+   "time": "토요일(17:00), 일요일(15:00)",
+   "description": null,
+   "genre": "대중음악",
+   "age": "8세 이상",
+   "host": "(주) 오네스타컴퍼니, (주)티엠이그룹(TME Group) (구. 하이그라운드)",
+   "booking": [
+    {
+     "name": "네이버N예약",
+     "url": "https://booking.naver.com/booking/12/bizes/1801339"
+    },
+    {
+     "name": "예스24",
+     "url": "https://ticket.yes24.com/Perf/61493"
+    }
+   ],
+   "tel": "063-270-8000"
   },
   {
    "id": "kopis-PF307394",
@@ -83884,10 +84895,10 @@
    "start": "2027-02-13",
    "end": "2027-02-13",
    "place": "대전평송청소년문화센터",
-   "address": "대전광역시 서구 둔산대로 201 (만년동)",
+   "address": null,
    "region": "대전광역시",
-   "lat": 36.365688,
-   "lng": 127.391574,
+   "lat": null,
+   "lng": null,
    "is_free": false,
    "price": "전석 40,000원, 사전예약 10,000원",
    "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF307647_261127_113614.jpg",
@@ -83907,8 +84918,37 @@
      "name": "네이버N예약",
      "url": "https://booking.naver.com/booking/12/bizes/1788505"
     }
+   ]
+  },
+  {
+   "id": "kopis-PF309072",
+   "source": "KOPIS",
+   "title": "신데렐라 [전주]",
+   "category": "공연",
+   "start": "2027-02-13",
+   "end": "2027-02-13",
+   "place": "덕진예술회관",
+   "address": "전라북도 전주시 덕진구 권삼득로 407 (덕진동2가)",
+   "region": "전북특별자치도",
+   "lat": 35.847912,
+   "lng": 127.119641,
+   "is_free": false,
+   "price": "현장판매 35,000원, 사전예약 11,900원",
+   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF309072_261216_134724.jpg",
+   "url": "https://booking.naver.com/booking/12/bizes/1793200",
+   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
+   "time": "토요일(11:00,14:00)",
+   "description": null,
+   "genre": "뮤지컬",
+   "age": "전체 관람가",
+   "host": null,
+   "booking": [
+    {
+     "name": "네이버N예약",
+     "url": "https://booking.naver.com/booking/12/bizes/1793200"
+    }
    ],
-   "tel": "042-480-1622"
+   "tel": "063-254-4354"
   },
   {
    "id": "kopis-PF308933",
@@ -84133,6 +85173,36 @@
    "tel": "032-427-8401"
   },
   {
+   "id": "kopis-PF309048",
+   "source": "KOPIS",
+   "title": "프린세스공주 [서울 강동]",
+   "category": "공연",
+   "start": "2027-02-13",
+   "end": "2027-02-13",
+   "place": "강동구민회관",
+   "address": "서울특별시 강동구 상암로 168 (천호동) 강동구민회관",
+   "region": "서울특별시",
+   "lat": 37.54573,
+   "lng": 127.141204,
+   "is_free": false,
+   "price": "전석 40,000원",
+   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF309048_261216_114042.jpg",
+   "url": "https://booking.naver.com/booking/12/bizes/1802643",
+   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
+   "time": "토요일(12:00,14:00,16:00)",
+   "description": null,
+   "genre": "뮤지컬",
+   "age": "24개월 이상",
+   "host": "극단 국민, 진엔터컴",
+   "booking": [
+    {
+     "name": "네이버N예약",
+     "url": "https://booking.naver.com/booking/12/bizes/1802643"
+    }
+   ],
+   "tel": "02-488-5542"
+  },
+  {
    "id": "kopis-PF308671",
    "source": "KOPIS",
    "title": "피터팬 [용산]",
@@ -84195,6 +85265,100 @@
     }
    ],
    "tel": "053-803-7944"
+  },
+  {
+   "id": "kopis-PF308825",
+   "source": "KOPIS",
+   "title": "영등포아트홀 신년음악회",
+   "category": "공연",
+   "start": "2027-02-14",
+   "end": "2027-02-14",
+   "place": "영등포아트홀",
+   "address": "서울특별시 영등포구 국회대로 596 (당산동3가)",
+   "region": "서울특별시",
+   "lat": 37.526038,
+   "lng": 126.900089,
+   "is_free": false,
+   "price": "전석 35,000원",
+   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF308825_261214_103748.gif",
+   "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017579",
+   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
+   "time": "일요일(16:00)",
+   "description": null,
+   "genre": "서양음악(클래식)",
+   "age": "8세 이상",
+   "host": "(재)영등포문화재단",
+   "booking": [
+    {
+     "name": "놀유니버스",
+     "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017579"
+    }
+   ],
+   "tel": "02-2670-4024"
+  },
+  {
+   "id": "kopis-PF301009",
+   "source": "KOPIS",
+   "title": "지브리 & 디즈니 영화음악 FESTA [대구]",
+   "category": "공연",
+   "start": "2027-02-14",
+   "end": "2027-02-14",
+   "place": "대구콘서트하우스",
+   "address": "대구광역시 중구 태평로 141 (태평로2가)",
+   "region": "대구광역시",
+   "lat": 35.876047,
+   "lng": 128.593844,
+   "is_free": false,
+   "price": "R석 100,000원, S석 80,000원, A석 60,000원",
+   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF301009_261113_175207.gif",
+   "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26012805",
+   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
+   "time": "일요일(14:00)",
+   "description": null,
+   "genre": "서양음악(클래식)",
+   "age": "만 4세 이상",
+   "host": "필뮤직 컴퍼니",
+   "booking": [
+    {
+     "name": "놀유니버스",
+     "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26012805"
+    }
+   ],
+   "tel": "053-250-1400"
+  },
+  {
+   "id": "kopis-PF308289",
+   "source": "KOPIS",
+   "title": "지브리와 사랑에 빠지다: 지브리 영화음악 콘서트 [포항]",
+   "category": "공연",
+   "start": "2027-02-14",
+   "end": "2027-02-14",
+   "place": "포항문화예술회관",
+   "address": "경상북도 포항시 남구 희망대로 850 (대도동)",
+   "region": "경상북도",
+   "lat": 36.009548,
+   "lng": 129.365993,
+   "is_free": false,
+   "price": "전석 40,000원",
+   "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF308289_261207_112957.gif",
+   "url": "https://booking.naver.com/booking/12/bizes/1794648",
+   "attribution": "출처: 예술경영지원센터 공연예술통합전산망(KOPIS)",
+   "time": "일요일(17:00)",
+   "description": null,
+   "genre": "서양음악(클래식)",
+   "age": "5세 이상",
+   "host": "스테이지M(구.프란츠스튜디오), 스테이지M(구.프란츠스튜디오)",
+   "booking": [
+    {
+     "name": "네이버N예약",
+     "url": "https://booking.naver.com/booking/12/bizes/1794648"
+    },
+    {
+     "name": "놀유니버스",
+     "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017306"
+    }
+   ],
+   "tel": "054-289-7999"
   }
  ]
 }
